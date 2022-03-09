@@ -1,29 +1,13 @@
 <p align="center">
- <img alt="WLDOS" src="https://www.wldos.com/store/wldos.svg" width="120" height="120" style="margin-bottom: 10px; background: deepskyblue; border-radius: 60px; ">
+ <img alt="KPayCMS" src="https://www.wldos.com/store/kpaycms.svg" width="120" height="120" style="margin-bottom: 10px; background: deepskyblue; border-radius: 60px; ">
 </p>
-<h3 align="center" style="margin:30px 0 30px;font-weight:bold;font-size:30px;">云应用支撑平台 - 云物互联驱动</h3>
+<h3 align="center" style="margin:30px 0 30px;font-weight:bold;font-size:30px;">内容付费系统 - 云物互联驱动</h3>
 <p align="center">
- <a href="https://wldos.com/" target="__blank"><img alt="WLDOS-V1.0" src="https://img.shields.io/badge/WLDOS-V1.0-deepskyblue.svg"></a>
+ <a href="https://wldos.com/" target="__blank"><img alt="WLDOS-V1.0" src="https://img.shields.io/badge/KPayCMS-V1.0-deepskyblue.svg"></a>
  <a href="https://spring.io/projects/spring-boot#learn" target="__blank"><img alt="SpringBoot-2.5" src="https://img.shields.io/badge/SpringBoot-2.5-bluegreen.svg"></a>
- <a href="https://gitee.com/wldos/wldos/stargazers" target="__blank"><img alt="star" src="https://gitee.com/wldos/wldos/badge/star.svg?theme=dark"></a>
- <a href="https://gitee.com/wldos/wldos/members" target="__blank"><img alt="fork" src="https://gitee.com/wldos/wldos/badge/fork.svg?theme=dark"></a>
+ <a href="https://gitee.com/wldos/wldos/stargazers" target="__blank"><img alt="star" src="https://gitee.com/wldos/kpaycms/badge/star.svg?theme=dark"></a>
+ <a href="https://gitee.com/wldos/wldos/members" target="__blank"><img alt="fork" src="https://gitee.com/wldos/kpaycms/badge/fork.svg?theme=dark"></a>
 </p>    
-
-### WLDOS源起
-
-元宇宙的概念炒得火热，现在发现其中很多理念与曾经的创想不谋而合，身为码农该做点什么——后生晚学奋起直追，犹未为晚。WLDOS（World Operating System）算是为了这样的目标而作的涂鸦，如此拙劣而平凡的“小板凳”，尚需在实际应用中不断打磨和沉淀。在研发过程中，一步步探求我们最引以为傲的“乌托邦”，然后实现它、驱动它，直到托起更美好的世界！
-
-为让此项目更快浮出水面帮助需要的人，请<a href="https://gitee.com/wldos/wldos" style="color: red">star</a>我们，多谢!
-
-### 项目特点
-
-1.干净：框架底层仅引用了springboot等开源包，开发框架会持续优化，在此基础上实现了支撑平台，避免了引入spring全家桶所造成的噪声，按需自研、从零开始有利于开发团队、项目的积累和成长。
-
-2.完整：包含底层到业务应用的完整产品线，是云物互联背景下的小有规模的最佳实践，不迷信业内各种高大上的轮子，崇尚自主研发，为解决实际问题而自研有利于自然成长，虽"土"，但够自由。
-
-3.真实：自主研发、自主运营，研发与运营同时进行的模式更务实，不做KPI，现实应用驱动，用什么，做什么。
-
-项目尚浅陋，会慢慢成熟，You can believe！
 
 #### 技术交流
 
@@ -34,14 +18,15 @@ QQ 群：830355512
 
 ### 项目介绍
 
-WLDOS云应用支撑平台，简称WLDOS平台，本仓库是wldos平台后端工程。基础型新项目，适合新手跟随学习。  
-WLDOS是world operate system的缩写，表示驱动世界的操作系统，理念是简化世界复杂度，用一套系统协助支撑所有业务。  
-WLDOS是类SaaS的云支撑平台，与SaaS的区别在于目标是托起云物互联，基于token认证的前后端分离应用架构，支持多租户、多站点、多应用，是云平台和物联网的融合实现。
+KPayCMS是在WLDOS云应用支撑平台基础上开发的内容付费系统，是WLDOS云物互联解决方案的标杆。
 
-**适合个人建站、企业建站、搭建业务中台的基础、研发平台，适合技术在起步阶段或想在云物互联领域开发项目的团队。**
+关于WLDOS平台的详情，请移步>><a href="https://gitee.com/wldos/wldos">WLDOS平台</a>。
+
+**适合搭建信息发布、知识分享、内容付费平台，用于帮助个人、团队和企业深耕内容创新、创意和知识分享领域。**
 
 关于发音  
-为统一发音，简拼WLDOS采用汉语拼音：[wo'dao'si] 或 [wou da si]。
+
+KPayCMS=Knowledge Payment Content Management System，中文读法：[kai pei cms]。  
 
 演示地址：<a href="http://www.shuxiyuan.com/user/login?redirect=http%3A%2F%2Fshuxiyuan.com%2Fadmin%2Fres%2Fapp">点击前往</a>（演示环境版本略低于社区版）
 
