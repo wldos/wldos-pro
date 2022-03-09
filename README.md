@@ -9,6 +9,10 @@
  <a href="https://gitee.com/wldos/wldos/members" target="__blank"><img alt="fork" src="https://gitee.com/wldos/kpaycms/badge/fork.svg?theme=dark"></a>
 </p>    
 
+### 系统定位
+
+KPayCMS系统，基于WLDOS云应用支撑平台实现的内容付费系统，致力于为内容创作者提供线上创作、内容变现的平台和工具。进一步推动创客时代的发展，重新定义人与人的连接方式。
+
 #### 技术交流
 
 QQ 群：830355512   
