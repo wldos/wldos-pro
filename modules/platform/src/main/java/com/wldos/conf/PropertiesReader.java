@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -54,7 +54,7 @@ public class PropertiesReader implements PropertiesDyn {
 	private void initialDBPropsSrc() {
 		MutablePropertySources propertySources = env.getPropertySources();
 		try {
-			Map<String, String> propertyMap = this.service.getAllByAppType().stream().collect(Collectors.toMap(WoOptions::getKey, WoOptions::getValue, (k1, k2) -> k1));
+			Map<String, String> propertyMap = this.service.getAllByAppType().stream().collect(Collectors.toMap(WoOptions::getOptionKey, WoOptions::getOptionValue, (k1, k2) -> k1));
 
 			Properties properties = new Properties();
 			properties.putAll(propertyMap);
@@ -101,7 +101,7 @@ public class PropertiesReader implements PropertiesDyn {
 	public void reLoadDBPropsSrc() {
 		MutablePropertySources propertySources = env.getPropertySources();
 		try {
-			Map<String, String> propertyMap = this.service.getAllByAppType().stream().collect(Collectors.toMap(WoOptions::getKey, WoOptions::getValue, (k1, k2) -> k1));
+			Map<String, String> propertyMap = this.service.getAllByAppType().stream().collect(Collectors.toMap(WoOptions::getOptionKey, WoOptions::getOptionValue, (k1, k2) -> k1));
 
 			Properties properties = new Properties();
 			properties.putAll(propertyMap);

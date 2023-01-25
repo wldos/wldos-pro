@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -10,6 +10,8 @@ package com.wldos.common.vo;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import com.wldos.common.utils.ObjectUtils;
 
 /**
  * 树结构节点。
@@ -22,6 +24,8 @@ public class TreeNode<T> {
 	protected Long id;
 
 	protected Long parentId;
+	// 排序时必须设置displayOrder
+	protected Long displayOrder;
 
 	protected List<T> children = null;
 
@@ -57,6 +61,14 @@ public class TreeNode<T> {
 
 	public void setParentId(Long parentId) {
 		this.parentId = parentId;
+	}
+
+	public Long getDisplayOrder() {
+		return displayOrder;
+	}
+
+	public void setDisplayOrder(Long displayOrder) {
+		this.displayOrder = displayOrder;
 	}
 
 	public List<T> getChildren() {

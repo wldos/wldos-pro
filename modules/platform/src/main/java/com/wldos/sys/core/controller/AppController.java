@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -29,6 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /**
  * 应用相关controller。
+ * @todo 租户的小程序是应用管理的衍生，相当于开放平台，暂不支持。
  *
  * @author 树悉猿
  * @date 2021/5/2
@@ -76,7 +77,7 @@ public class AppController extends RepoController<AppService, WoApp> {
 	public PageableResult<WoApp> listSelect(@RequestParam Map<String, Object> params) {
 		//查询列表数据
 		PageQuery pageQuery = new PageQuery(params);
-		if (this.isMultiTenancy && !this.service.isAdmin(this.getCurUserId())) { // 租户只能查看、选择app类应用和私有应用，@todo 暂不支持发布私有应用(小程序)，还没有想好如何设计API开放平台
+		if (this.isMultiTenancy && !this.service.isAdmin(this.getCurUserId())) { // @todo 暂不支持发布私有应用(小程序)，还没有想好如何设计API开放平台
 			pageQuery.pushFilter(Constants.COMMON_KEY_APP_TYPE, AppTypeEnum.APP.toString(), AppTypeEnum.PRIVATE.toString());
 		}
 

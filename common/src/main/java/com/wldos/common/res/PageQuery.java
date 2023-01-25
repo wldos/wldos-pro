@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -37,16 +37,12 @@ public class PageQuery {
 
 	// 当前页码
 	private int current = 1;
-
 	// 每页条数
 	private int pageSize = 10;
-
 	// 常规查询条件
 	private Map<String, Object> condition;
-
 	// 排序规则
 	private Sort sorter;
-
 	// 表头筛选值集
 	private Map<String, List<Object>> filter;
 
@@ -210,7 +206,7 @@ public class PageQuery {
 
 	/**
 	 * 追加参数
-	 *  @param key 参数key
+	 * @param key 参数key
 	 * @param value 参数值
 	 * @return PageQuery实例引用
 	 */

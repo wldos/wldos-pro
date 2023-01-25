@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -16,6 +16,12 @@ package com.wldos.auth.model;
  * @version 1.0
  */
 public final class AccountConfigKey {
+	/** 用户群组 */
+	public static final String USER_KEY_GROUP = "group";
+
+	/** 用户标签 */
+	public static final String USER_KEY_TAGS = "tags";
+
 	/** 密码强度 */
 	public static final String SECURITY_KEY_PASS_STATUS = "passStatus";
 

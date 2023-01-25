@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -93,14 +93,9 @@ public class OrgService extends BaseService<OrgRepo, WoOrg, Long> {
 	public OrgRoleTree queryAllRoleTreeByOrgId(long orgId, long userId) {
 		List<WoRole> roles = this.isAdmin(userId) ? this.roleService.findAll() : this.roleService.findAllTenant();
 		List<OrgRole> orgRoles = this.queryAuthRole(orgId);
-		List<AuthRes> authResList = roles.parallelStream().map(role -> {
-			AuthRes authRes = new AuthRes();
-			authRes.setId(role.getId());
-			authRes.setParentId(role.getParentId());
-			authRes.setTitle(role.getRoleName());
-			authRes.setKey(role.getId().toString());
-			return authRes;
-		}).collect(Collectors.toList());
+		List<AuthRes> authResList = roles.parallelStream().map(role ->
+					AuthRes.of(role.getRoleName(), role.getId().toString(), role.getId(), role.getParentId())
+			).collect(Collectors.toList());
 
 		authResList = TreeUtils.build(authResList, Constants.TOP_ROLE_ID);
 

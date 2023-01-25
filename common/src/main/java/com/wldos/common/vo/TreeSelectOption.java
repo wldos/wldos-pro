@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -26,11 +26,15 @@ public class TreeSelectOption extends TreeNode<TreeSelectOption> {
 	public TreeSelectOption() {
 	}
 
-	public TreeSelectOption(Long id, Long parentId, String title, String value, String key) {
+	private TreeSelectOption(Long id, Long parentId, String title, String value, String key) {
 		super(id, parentId);
 		this.title = title;
 		this.value = value;
 		this.key = key;
+	}
+
+	public static TreeSelectOption of (Long id, Long parentId, String title, String value, String key) {
+		return new TreeSelectOption(id, parentId, title, value, key);
 	}
 
 	public String getTitle() {

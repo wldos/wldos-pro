@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -36,8 +36,6 @@ public class OptionsController extends NoRepoController {
 
 	/**
 	 * 刷新配置接口
-	 * 使用@ConfigurationProperties注解的配置类会刷新实例，使用@Value注入的参数值，需要配合@RefreshScope注解才能刷新对应的值。
-	 *
 	 */
 	@GetMapping("refresh")
 	public String refresh() {

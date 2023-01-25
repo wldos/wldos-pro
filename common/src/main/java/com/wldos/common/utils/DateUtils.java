@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -59,6 +59,23 @@ public class DateUtils {
 
 	public static Date parse(String dateString, String pattern) {
 		SimpleDateFormat sdf = new SimpleDateFormat(pattern);
+		Date date;
+		try {
+			date = sdf.parse(dateString);
+		}
+		catch (ParseException ex) {
+			return null;
+		}
+		return date;
+	}
+
+	/**
+	 * 转换格式为"yyyy-MM-dd HH:mm:ss"的日期字符串为Date类型
+	 * @param dateString 日期字符串
+	 * @return 日期类型
+	 */
+	public static Date parse(String dateString) {
+		SimpleDateFormat sdf = new SimpleDateFormat(TIME_PATTER);
 		Date date;
 		try {
 			date = sdf.parse(dateString);

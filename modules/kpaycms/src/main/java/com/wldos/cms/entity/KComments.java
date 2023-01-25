@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -19,7 +19,7 @@ public class KComments {
 	@Id
 	private Long id;
 
-	private Long postId;
+	private Long pubId;
 
 	private String author;
 
@@ -66,12 +66,12 @@ public class KComments {
 		this.id = id;
 	}
 
-	public Long getPostId() {
-		return postId;
+	public Long getPubId() {
+		return pubId;
 	}
 
-	public void setPostId(Long postId) {
-		this.postId = postId;
+	public void setPubId(Long pubId) {
+		this.pubId = pubId;
 	}
 
 	public String getAuthor() {

@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -17,8 +17,9 @@ package com.wldos.common.enums;
  */
 public enum FileAccessPolicyEnum {
 
+	/** 公开访问 */
 	PUBLIC("store"),
-
+	/** 私密文件 */
 	PRIVATE("oss");
 
 	private final String enumName;

@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -12,7 +12,8 @@ import java.math.BigDecimal;
 import java.util.List;
 
 /**
- * 知识元模型定义。
+ * 在CMS-Pub基础上的知识元模型定义。知识内容模型包括两部分：数据和行为。数据定义了结构，行为定义了流程、逻辑和展现，本系统以相对固定的行为和数据模板实现一种模式，
+ * 基于数据和行为的扩展同样遵循这个模式。
  *
  * @author 树悉猿
  * @date 2021/6/19

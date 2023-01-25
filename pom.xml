@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   ~ Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
-  ~ Licensed under the Apache License, Version 2.0 or a commercial license.
-  ~ For Apache see License in the project root for license information.
+  ~ Licensed under the AGPL or a commercial license.
+  ~ For AGPL see License in the project root for license information.
   ~ For commercial licenses see term.md or https://www.wldos.com
   ~
   -->
@@ -19,13 +19,13 @@
 	</parent>
 	<groupId>com.wldos</groupId>
 	<artifactId>wldos-parent</artifactId>
-	<version>1.0</version>
+	<version>1.5</version>
 	<packaging>pom</packaging>
 	<name>wldos-parent</name>
 	<description>
-		WLDOS®平台，基于springboot实现的轻量级快速开发框架，SaaS应用架构。默认支持多租户运行模式，同时支持关闭以单租户模式运行。
+		WLDOS®平台，云物互联解决方案。默认支持多租户运行模式，同时支持关闭以单租户模式运行。
 		默认单实例运行，在分布式部署方面支持融入serviceMesh架构或者传统中心化分布式架构。WLDOS®寓意：世界的，未来的，开放的系统。
-		读音：汉['wo'dao'si]。
+		读音：[wou da si]。
 	</description>
 	<properties>
 		<java.version>1.8</java.version>
@@ -42,13 +42,15 @@
 			<name>树悉猿</name>
 			<email>306991142@qq.com</email>
 			<roles><role>leader</role></roles>
-			<organizationUrl>http://www.wldos.com</organizationUrl>
 		</developer>
 	</developers>
 	<modules>
 		<module>common</module>
+		<module>framework</module>
+		<module>modules/base</module>
 		<module>modules/platform</module>
 		<module>modules/kpaycms</module>
+		<module>modules/oauth2</module>
 		<module>wldos-web</module>
 	</modules>
 	<dependencies>

@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -12,10 +12,6 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Version;
 import org.springframework.data.relational.core.mapping.Table;
 
-/**
- * 组织机构。
- *
- */
 @Table
 public class WoOrg {
 	@Id
@@ -24,6 +20,8 @@ public class WoOrg {
 	private String orgCode;
 
 	private String orgName;
+
+	private String orgLogo;
 
 	private String orgType;
 
@@ -91,6 +89,13 @@ public class WoOrg {
 		this.orgName = orgName;
 	}
 
+	public String getOrgLogo() {
+		return orgLogo;
+	}
+
+	public void setOrgLogo(String orgLogo) {
+		this.orgLogo = orgLogo;
+	}
 
 	public String getOrgType() {
 		return orgType;

@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -9,7 +9,7 @@
 package com.wldos.common.dto;
 
 /**
- * 分级树节点。
+ * 分级树节点。用于在数据库中查询指定父节点的所有字节点，包含父节点本身作为根节点。
  *
  * @author 树悉猿
  * @date 2021/8/29

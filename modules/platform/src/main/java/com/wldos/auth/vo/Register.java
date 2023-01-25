@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -36,6 +36,19 @@ public class Register {
 	private String confirm;
 
 	private String prefix;
+
+	public Register() {}
+
+	public static Register of(Long uid, String loginName, String nickname, String registerIp) {
+		return new Register(uid, loginName, nickname, registerIp);
+	}
+
+	private Register(Long uid, String loginName, String nickname, String registerIp) {
+		this.id = uid;
+		this.loginName = loginName;
+		this.nickname = nickname;
+		this.registerIp = registerIp;
+	}
 
 	public long getId() {
 		return id;

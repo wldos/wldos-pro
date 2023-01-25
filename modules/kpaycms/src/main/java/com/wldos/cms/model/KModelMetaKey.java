@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -10,6 +10,10 @@ package com.wldos.cms.model;
 
 /**
  * 系统统一内容模型key。
+ * key前缀：PUB_、ATT_、EXT_分别对应公共扩展属性、附件扩展属性、自定义扩展属性。
+ * 公共扩展属性：特点是全局唯一、确定。
+ * 附件扩展属性：特点是一个实体可以拥有多个附件，表达附件扩展属性的key相同。
+ * 自定义扩展属性：二次开发者追加扩展属性，特点是绑定具体的行业门类，由开发者决定何时输入、何时输出以及处理、展现的逻辑。
  *
  * @author 树悉猿
  * @date 2021/6/19
@@ -81,7 +85,7 @@ public final class KModelMetaKey {
 
 	public static final String EXT_META_KEY_EXT_ENUM_VALUE = "enumValue";
 
-	public static final String EXT_META_KEY_EXT_CONT_ID = "contentId";
+	public static final String EXT_META_KEY_EXT_PUB_TYPE = "pubType";
 
 	// 内容通配符前缀
 	public static final String CONT_FILTER_SIGN_PREFIX = "wos-";
@@ -89,7 +93,7 @@ public final class KModelMetaKey {
 	// 侧边栏配置域
 	public static final String SIDECAR_CONF_LIST_NUM = "pageSize";
 
-	public static final String SIDECAR_CONF_TYPE = "postType";
+	public static final String SIDECAR_CONF_TYPE = "pubType";
 
 	public static final String SIDECAR_CONF_SORTER = "sorter";
 

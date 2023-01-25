@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -14,9 +14,9 @@ import java.util.stream.Collectors;
 
 import com.wldos.base.controller.RepoController;
 import com.wldos.common.Constants;
+import com.wldos.common.res.PageQuery;
 import com.wldos.common.res.PageableResult;
 import com.wldos.common.utils.ObjectUtils;
-import com.wldos.common.res.PageQuery;
 import com.wldos.sys.base.entity.WoDomain;
 import com.wldos.sys.base.entity.WoDomainResource;
 import com.wldos.sys.base.service.DomainService;
@@ -196,6 +196,6 @@ public class DomainController extends RepoController<DomainService, WoDomain> {
 	protected void postDeletes(List<Object> ids) {
 		ids.parallelStream().forEach(id ->
 				this.service.refreshDomain(this.service.findById((Long) id))
-				);
+		);
 	}
 }

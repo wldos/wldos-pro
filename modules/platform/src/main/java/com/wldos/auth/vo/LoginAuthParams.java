@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -18,19 +18,24 @@ import java.io.Serializable;
  * @version 1.0
  */
 public class LoginAuthParams implements Serializable {
-
+	/** 登录用户名 */
 	private String username;
 
 	private String password;
 
+	/** 验证码: 图形验证码+uuid */
 	private String verifyCode;
 
+	/** 手机号 */
 	private String mobile;
 
+	/** 手机验证码 */
 	private String captcha;
 
+	/** 自动登录 */
 	private String autoLogin;
 
+	/** 登录方式：账号密码、手机 */
 	private String type;
 
 	public String getUsername() {

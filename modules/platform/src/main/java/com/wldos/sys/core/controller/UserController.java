@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -39,12 +39,22 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 public class UserController extends RepoController<UserService, WoUser> {
 	
+	/**
+	 * 通过用户访问token获取用户信息、权限和菜单
+	 *
+	 * @return 用户信息
+	 */
 	@GetMapping("currentUser")
 	public User currentUser() {
 
 		return this.service.queryUser(this.getDomainId(), this.request, this.getTenantId(), this.getCurUserId());
 	}
 	
+	/**
+	 * 通过用户访问token获取用户账户设置信息，必须登录
+	 *
+	 * @return 账户信息
+	 */
 	@GetMapping("curAccount")
 	public AccountInfo currentAccount() {
 
@@ -53,25 +63,30 @@ public class UserController extends RepoController<UserService, WoUser> {
 
 	@PostMapping("uploadAvatar")
 	public String uploadAvatar(@RequestParam("avatar") MultipartFile file) throws IOException {
-
-		FileInfo fileInfo = this.store.storeFile(this.request, this.response, file, new int[]{144, 144});
-
-		WoUser user = new WoUser();
-		Long userId = this.getCurUserId();
-		user.setId(userId);
-		user.setAvatar(fileInfo.getPath());
-		EntityAssists.beforeUpdated(user, userId, this.getUserIp());
-		this.service.update(user);
+		// 头像尺寸一般规定144x144px
+		this.service.uploadAvatar(this.request, this.response, file, new int[]{144, 144}, this.getCurUserId(), this.getUserIp());
 
 		return this.resJson.ok("ok");
 	}
 	
+	/**
+	 * 用户信息配置,含头像设置
+	 *
+	 * @param user 基本信息
+	 */
 	@PostMapping("conf")
 	public String userConfig(@RequestBody WoUser user) {
 		Long userId = this.getCurUserId();
 		EntityAssists.beforeUpdated(user, userId, this.getUserIp());
 		user.setId(userId);
 		this.service.update(user);
+
+		return this.resJson.ok("ok");
+	}
+
+	@PostMapping("conf/tags")
+	public String tagsConfig(@RequestBody String tags) {
+		this.service.tagsConfig(tags, this.getCurUserId());
 
 		return this.resJson.ok("ok");
 	}
@@ -103,12 +118,22 @@ public class UserController extends RepoController<UserService, WoUser> {
 		return this.resJson.ok("ok");
 	}
 	
+	/**
+	 * 取回请求域的seo信息
+	 *
+	 * @return 请求域的信息
+	 */
 	@GetMapping("curDomain")
 	public Domain curDomain() {
 
 		return this.service.findByDomain(this.getDomain());
 	}
 	
+	/**
+	 * 取回请求域的slogan
+	 *
+	 * @return 请求域的slogan信息
+	 */
 	@GetMapping("slogan")
 	public String curDomainSlogan() {
 		String slogan = this.service.querySloganByDomain(this.getDomain());

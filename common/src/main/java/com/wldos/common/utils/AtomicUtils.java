@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -25,6 +25,9 @@ public final class AtomicUtils {
 		throw new IllegalStateException("Utility class");
 	}
 
+	/**
+	 * 分页场景下的原子计数操作，保证每次计数都从正确记录数开始
+	 */
 	public static AtomicInteger count(int currentPage, int pageSize) {
 
 		int num = (currentPage - 1) * pageSize;
@@ -32,6 +35,9 @@ public final class AtomicUtils {
 		return new AtomicInteger(num);
 	}
 
+	/**
+	 * 分页场景下的原子计数操作，保证每次计数都从正确的记录数开始
+	 */
 	public static AtomicInteger count(PageQuery pageQuery) {
 		int currentPage = pageQuery.getCurrent();
 		int pageSize = pageQuery.getPageSize();

@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -37,10 +37,10 @@ import org.springframework.web.bind.annotation.RestController;
 public class CommentController extends RepoController<CommentService, KComments> {
 
 
-	@GetMapping("/{postId:\\d+}")
-	public List<Comment> queryPostComments(@PathVariable Long postId) {
+	@GetMapping("/{pubId:\\d+}")
+	public List<Comment> queryPubComments(@PathVariable Long pubId) {
 
-		return this.service.queryPostComments(postId, DeleteFlagEnum.NORMAL.toString(), ApproveStatusEnum.APPROVED.getValue());
+		return this.service.queryPubComments(pubId, DeleteFlagEnum.NORMAL.toString(), ApproveStatusEnum.APPROVED.getValue());
 	}
 
 	@PostMapping("commit")

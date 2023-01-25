@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -95,6 +95,18 @@ public final class ObjectUtils {
 		if (isBlank(o))
 			return "0";
 		return o.toString();
+	}
+
+	public static Integer nvlToZero(Integer o) {
+		if (o == null)
+			return 0;
+		return o;
+	}
+
+	public static Long nvlToZero(Long o) {
+		if (o == null)
+			return 0L;
+		return o;
 	}
 
 	/**

@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
@@ -176,7 +176,6 @@ public class OrgController extends RepoController<OrgService, WoOrg> {
 	 */
 	@GetMapping("type")
 	public List<Map<String, Object>> fetchEnumAppType() {
-		// 只有平台侧可以操作、查看系统用户组
 		return (this.isPlatformAdmin(this.getTenantId()) ?
 					Arrays.stream(OrgTypeEnum.values())
 					: Arrays.stream(OrgTypeEnum.values()).filter(v -> !v.getValue().equals(Constants.ENUM_TYPE_ORG_PLAT))).map(item -> {

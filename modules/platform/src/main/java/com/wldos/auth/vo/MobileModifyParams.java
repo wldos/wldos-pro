@@ -1,12 +1,14 @@
 /*
  * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
- * Licensed under the Apache License, Version 2.0 or a commercial license.
- * For Apache see License in the project root for license information.
+ * Licensed under the AGPL or a commercial license.
+ * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
  *
  */
 
 package com.wldos.auth.vo;
+
+import com.wldos.auth.model.ModifyParams;
 
 /**
  * 密保手机修改参数。
@@ -15,8 +17,8 @@ package com.wldos.auth.vo;
  * @date 2021/4/29
  * @version 1.0
  */
-public class MobileModifyParams {
-
+public class MobileModifyParams implements ModifyParams {
+	/** 登录用户id */
 	private Long id;
 
 	private String oldMobile;
@@ -45,5 +47,15 @@ public class MobileModifyParams {
 
 	public void setMobile(String mobile) {
 		this.mobile = mobile;
+	}
+
+	@Override
+	public String getOld() {
+		return this.oldMobile;
+	}
+
+	@Override
+	public String getNew() {
+		return this.mobile;
 	}
 }
