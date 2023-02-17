@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
+ * Copyright (c) 2020 - 2023 wldos.com. All rights reserved.
  * Licensed under the AGPL or a commercial license.
  * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
@@ -36,6 +36,7 @@ public class OptionsService  extends BaseService<OptionsRepo, WoOptions, Long> {
 	 * @return 配置属性
 	 */
 	public String findSettingsByKey(String key) {
+		// 配置应进缓存 todo 根据key值设置 修改此配置项时删掉对应key的缓存
 		List<WoOptions> optionsList = this.entityRepo.findAllByOptionKey(key);
 		if (ObjectUtils.isBlank(optionsList))
 			return "";

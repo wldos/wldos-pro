@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
+ * Copyright (c) 2020 - 2023 wldos.com. All rights reserved.
  * Licensed under the AGPL or a commercial license.
  * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
@@ -67,6 +67,9 @@ public class Base {
 	/** 平台域名 */
 	@Value("${wldos.platform.domain:wldos.com}")
 	protected String wldosDomain;
+	/** 平台url */
+	@Value("${wldos.platform.url:https://www.wldos.com}")
+	protected String wldosUrl;
 	/** 平台前端请求协议 */
 	@Value("${wldos.req.protocol:https}")
 	protected String reqProtocol;

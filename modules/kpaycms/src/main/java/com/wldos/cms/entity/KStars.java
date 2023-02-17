@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
+ * Copyright (c) 2020 - 2023 wldos.com. All rights reserved.
  * Licensed under the AGPL or a commercial license.
  * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
@@ -36,7 +36,10 @@ public class KStars {
 	public KStars() {
 	}
 
-	public KStars(Long id, Long objectId, Long userId, String stars, String likes) {
+	public static KStars of(Long id, Long objectId, Long userId, String stars, String likes) {
+		return new KStars(id, objectId, userId, stars, likes);
+	}
+	private KStars(Long id, Long objectId, Long userId, String stars, String likes) {
 		this.id = id;
 		this.objectId = objectId;
 		this.userId = userId;

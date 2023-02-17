@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
+ * Copyright (c) 2020 - 2023 wldos.com. All rights reserved.
  * Licensed under the AGPL or a commercial license.
  * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
@@ -10,6 +10,10 @@ package com.wldos.auth2.entity;
 
 
 import java.sql.Timestamp;
+
+import com.wldos.auth2.model.OAuthUser;
+import com.wldos.base.entity.EntityAssists;
+import com.wldos.sys.core.entity.WoUser;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Version;

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
+ * Copyright (c) 2020 - 2023 wldos.com. All rights reserved.
  * Licensed under the AGPL or a commercial license.
  * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
@@ -11,6 +11,7 @@ package com.wldos.sys.base.service;
 import java.lang.reflect.Field;
 import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -23,6 +24,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wldos.base.entity.EntityAssists;
 import com.wldos.common.dto.LevelNode;
 import com.wldos.common.enums.BoolEnum;
+import com.wldos.common.vo.TreeNode;
 import com.wldos.sys.base.dto.Term;
 import com.wldos.sys.base.dto.TermObject;
 import com.wldos.sys.base.enums.TermTypeEnum;
@@ -37,11 +39,9 @@ import com.wldos.common.utils.ChineseUtils;
 import com.wldos.common.utils.ObjectUtils;
 import com.wldos.common.res.PageQuery;
 import com.wldos.common.Constants;
-import com.wldos.sys.base.entity.KModelIndustry;
 import com.wldos.sys.base.entity.KTermObject;
 import com.wldos.sys.base.entity.KTermType;
 import com.wldos.sys.base.entity.KTerms;
-import com.wldos.sys.base.repo.IndustryRepo;
 import com.wldos.common.utils.NameConvert;
 import com.wldos.common.utils.TreeUtils;
 import com.wldos.common.vo.SelectOption;
@@ -76,15 +76,12 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 
 	private final TermTypeRepo termTypeRepo;
 
-	private final IndustryRepo industryRepo;
-
 	private final TermObjectRepo termObjectRepo;
 
 	private final TermObjectService termObjectService;
 
-	public TermService(TermTypeRepo termTypeRepo, IndustryRepo industryRepo, TermObjectRepo termObjectRepo, TermObjectService termObjectService) {
+	public TermService(TermTypeRepo termTypeRepo, TermObjectRepo termObjectRepo, TermObjectService termObjectService) {
 		this.termTypeRepo = termTypeRepo;
-		this.industryRepo = industryRepo;
 		this.termObjectRepo = termObjectRepo;
 		this.termObjectService = termObjectService;
 	}
@@ -105,7 +102,7 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 		Map<String, Object> condition = pageQuery.getCondition();
 
 		List<Object> params = new ArrayList<>(); // @todo 此处应考虑term metadata扩展
-		StringBuilder sql = new StringBuilder(50).append("select a.*, o.id term_type_id, o.class_type, o.industry_id, o.description,")
+		StringBuilder sql = new StringBuilder(50).append("select a.*, o.id term_type_id, o.class_type, o.description,")
 				.append(" o.parent_id, o.count from k_terms a join k_term_type o on a.id=o.term_id where 1=1 ");
 		if (!condition.isEmpty()) {
 			StringBuilder finalSql1 = new StringBuilder();
@@ -267,7 +264,7 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 				// 全站分类树，为了规避不需要在门户展现的分类过滤
 				List<Category> viewNodes = allTerms.parallelStream().filter(v -> BoolEnum.YES.toString().equals(v.getInfoFlag()))
 						.map(res ->
-						new Category(res.getId(), res.getParentId(), res.getName(), res.getId().toString(), res.getSlug(), res.getIndustryType())).collect(Collectors.toList());
+						Category.of(res.getId(), res.getParentId(), res.getName(), res.getId().toString(), res.getSlug(), res.getDisplayOrder())).collect(Collectors.toList());
 
 				viewNodes = TreeUtils.buildFlatTree(viewNodes, Constants.TOP_TERM_ID);
 				// 没有孩子的无效，过滤掉
@@ -310,12 +307,12 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 				// 全站分类树
 				List<TreeSelectOption> infoCats = allTerms.parallelStream().map(term -> {
 					Long termTypeId = term.getTermTypeId();
-					return TreeSelectOption.of(termTypeId, term.getParentId(), term.getName(), termTypeId.toString(), termTypeId.toString());
+					return TreeSelectOption.of(termTypeId, term.getParentId(), term.getName(), termTypeId.toString(), termTypeId.toString(), term.getDisplayOrder());
 				}).collect(Collectors.toList());
 
 				String topTermId = String.valueOf(Constants.TOP_TERM_ID);
 				// 新增根分类
-				TreeSelectOption infoCate = TreeSelectOption.of(Constants.TOP_TERM_ID, Constants.TOP_VIR_ID, "根分类", topTermId, topTermId);
+				TreeSelectOption infoCate = TreeSelectOption.of(Constants.TOP_TERM_ID, Constants.TOP_VIR_ID, "根分类", topTermId, topTermId, 0L);
 
 				infoCats.add(0, infoCate);
 
@@ -349,15 +346,23 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 	public List<Category> queryCategoriesFromPid(Long parentId) {
 		List<LevelNode> nodes = this.queryTermTreeByParentId(parentId);
 		// 分类类型id用于从对象分类关联表[存档]中作筛选分类条件，filter: termTypeIds ? {termTypeId: termTypeIds} : {}
-		List<Long> typeIds = nodes.parallelStream().map(LevelNode::getId).collect(Collectors.toList());
+		List<Long> typeIds = nodes.stream().map(LevelNode::getId).collect(Collectors.toList());
 		if (ObjectUtils.isBlank(typeIds))
 			return new ArrayList<>();
 		List<Term> terms = this.entityRepo.queryAllTermsByTermTypeIds(typeIds);
 		if (terms == null)
 			return new ArrayList<>();
 
-		return terms.parallelStream().map(res ->
-				new Category(res.getId(), res.getParentId(), res.getName(), res.getId().toString(), res.getSlug(), res.getIndustryType())).collect(Collectors.toList());
+		// 排序
+		return terms.stream().map(res -> {
+			Category c = Category.of(res.getTermTypeId(), res.getParentId(), res.getName(), res.getTermTypeId().toString(), res.getSlug(), res.getDisplayOrder());
+			if (c.getId().equals(parentId)) { // 父节点居首位
+				c.setDisplayOrder(0L);
+			}
+			return c;
+		}).sorted(Comparator.nullsLast(
+				Comparator.comparing(
+						TreeNode::getDisplayOrder, Comparator.nullsLast(Long::compareTo)))).collect(Collectors.toList());
 	}
 
 	/**
@@ -368,9 +373,11 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 	 */
 	public List<Category> queryCategoriesFromPlug(String slugTerm) {
 		Term term = this.entityRepo.queryTermBySlugTerm(slugTerm);
+		if (term == null)
+			return new ArrayList<>();
 		List<LevelNode> nodes = this.queryTermTreeByParentId(term.getTermTypeId());
 		// 分类类型id用于从对象分类关联表[存档]中作筛选分类条件，filter: termTypeIds ? {termTypeId: termTypeIds} : {}
-		List<Long> typeIds = nodes.parallelStream().map(LevelNode::getId).collect(Collectors.toList());
+		List<Long> typeIds = nodes.stream().map(LevelNode::getId).collect(Collectors.toList());
 		if (ObjectUtils.isBlank(typeIds))
 			return new ArrayList<>();
 
@@ -378,8 +385,16 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 		if (terms == null)
 			return new ArrayList<>();
 
-		return terms.parallelStream().map(res ->
-				new Category(res.getId(), res.getParentId(), res.getName(), res.getId().toString(), res.getSlug(), res.getIndustryType())).collect(Collectors.toList());
+		// 排序
+		return terms.stream().map(res -> {
+			Category c = Category.of(res.getTermTypeId(), res.getParentId(), res.getName(), res.getTermTypeId().toString(), res.getSlug(), res.getDisplayOrder());
+			if (c.getId().equals(term.getTermTypeId())) { // 父节点居首位
+				c.setDisplayOrder(0L);
+			}
+			return c;
+		}).sorted(Comparator.nullsLast(
+				Comparator.comparing(
+						TreeNode::getDisplayOrder, Comparator.nullsLast(Long::compareTo)))).collect(Collectors.toList());
 	}
 
 	/**
@@ -389,7 +404,7 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 	 */
 	public List<SelectOption> queryTopCategories() {
 		List<Term> terms = this.findAllCategory();
-		return terms.parallelStream().filter(t -> t.getParentId().equals(Constants.TOP_TERM_ID)).map(term -> new SelectOption(term.getName(), term.getSlug())).collect(Collectors.toList());
+		return terms.parallelStream().filter(t -> t.getParentId().equals(Constants.TOP_TERM_ID)).map(term -> SelectOption.of(term.getName(), term.getTermTypeId().toString())).collect(Collectors.toList());
 	}
 
 	/**
@@ -408,7 +423,7 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 				List<Term> allTerms = this.findAllTag();
 
 				// 全站标签, 标签特殊处理(label、value相等)
-				List<SelectOption> options = allTerms.parallelStream().map(term -> new SelectOption(term.getName(), term.getName())).collect(Collectors.toList());
+				List<SelectOption> options = allTerms.parallelStream().map(term -> SelectOption.of(term.getName(), term.getName())).collect(Collectors.toList());
 
 				if (options.isEmpty())
 					return options;
@@ -528,28 +543,6 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 	}
 
 	/**
-	 * 查询某行业门类下的所有分类
-	 *
-	 * @param industryType 行业门类
-	 * @return 分类项集合
-	 */
-	public List<Term> findCategoryByIndustryType(String industryType) {
-		KModelIndustry modelIndustry = this.industryRepo.findByIndustryType(industryType);
-		return this.entityRepo.findByContType(TermTypeEnum.CATEGORY.toString(), modelIndustry.getId());
-	}
-
-	/**
-	 * 查询某行业门类下的所有标签
-	 *
-	 * @param industryType 行业门类编码
-	 * @return 分类项集合
-	 */
-	public List<Term> findTagByIndustryType(String industryType) {
-		KModelIndustry modelIndustry = this.industryRepo.findByIndustryType(industryType);
-		return this.entityRepo.findByContType(TermTypeEnum.TAG.toString(), modelIndustry.getId());
-	}
-
-	/**
 	 * 后台管理员新增一个分类或标签
 	 *
 	 * @param term 分类项
@@ -558,8 +551,7 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 	 */
 	public String addTerm(Term term, Long userId, String userIp) {
 
-		if (this.entityRepo.existsSameTermByName(term.getName())
-				|| this.entityRepo.existsDifTermBySlugAndName(term.getSlug(), term.getName()))
+		if (this.entityRepo.existsTermBySlugOrName(term.getName(), term.getSlug()))
 			return "同名或同别名的分类项已存在"; // 简单处理：分类和标签也不能重名，无论名字还是别名
 
 		// 新增term
@@ -584,8 +576,7 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 	 * @param userIp 操作人ip
 	 */
 	public String updateTerm(Term term, Long userId, String userIp) {
-		if (this.entityRepo.existsSameTermByNameAndId(term.getName(), term.getId())
-				|| this.entityRepo.existsDifTermBySlugAndName(term.getSlug(), term.getName()))
+		if (this.entityRepo.existsDifTermByNameOrSlugAndId(term.getName(), term.getSlug(), term.getId()))
 			return "同名或同别名的分类项已存在"; // 简单处理：分类和标签也不能重名，无论名字还是别名
 		KTerms kTerms = new KTerms();
 		this.termCopier.copy(term, kTerms, null);
@@ -670,26 +661,6 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 		this.insertOtherEntitySelective(termObject);
 		// 计数+1
 		this.termTypeRepo.countPlus(termObject.getTermTypeId());
-	}
-
-	/**
-	 * 根据分类类型id获取对应的行业门类
-	 *
-	 * @param termTypeId 分类类型id
-	 * @return 内容模型
-	 */
-	public KModelIndustry queryIndustryTypeByTermType(Long termTypeId) {
-		return this.termTypeRepo.queryIndustryTypeByTermType(termTypeId);
-	}
-
-	/**
-	 * 根据行业门类编码获取对应的行业门类
-	 *
-	 * @param industryType 行业门类编码
-	 * @return 内容模型
-	 */
-	public KModelIndustry queryModelIndustryByTypeCode(String industryType) {
-		return this.industryRepo.findByIndustryType(industryType);
 	}
 
 	/**
@@ -861,7 +832,7 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 	 */
 	public List<LevelNode> queryTermTreeByParentId(Object pId) { // 可以改造为从所有分类的缓存中使用搜索算法查找，需要比较性能再取舍
 		String table = "k_term_type";
-		String key = RedisKeyEnum.WLDOS_TERM.toString() + table + pId + ":child";
+		String key = RedisKeyEnum.WLDOS_TERM + table + pId + ":child";
 		String value = ObjectUtils.string(this.cache.get(key));
 
 		try {
@@ -954,45 +925,25 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 	}
 
 	/**
-	 * 判断多个分类目录是否类型同源，用于新增作品分类
+	 * 判断多个分类目录是否合法数据，用于新增作品分类
 	 *
 	 * @param termTypeIds 分类目录id
 	 * @return 是否
 	 */
-	public boolean isSameIndustryType(List<Long> termTypeIds) {
-		if (ObjectUtils.isBlank(termTypeIds) || termTypeIds.size() == 1)
-			return true;
+	public boolean isValidTerm(List<Long> termTypeIds) {
 		List<KTermType> termTypes = (List<KTermType>) this.termTypeRepo.findAllById(termTypeIds);
 
-		if (ObjectUtils.isBlank(termTypes) || termTypes.size() < termTypeIds.size()) // 非法数据，返回false,用于防止真假数据试探
-			return false;
-		Long cId0 = termTypes.get(0).getIndustryId();
-		return termTypes.stream().allMatch(t -> t.getIndustryId().equals(cId0));
-	}
-
-	/**
-	 * 判断多个分类目录是否同行业，用于更新作品分类
-	 *
-	 * @param termTypeIds 分类目录id
-	 * @param industryId 待更新作品所归属的行业门类id
-	 * @return 是否
-	 */
-	public boolean isSameIndustryType(List<Long> termTypeIds, Long industryId) {
-		if (ObjectUtils.isBlank(termTypeIds))
-			return true;
-		List<KTermType> termTypes = (List<KTermType>) this.termTypeRepo.findAllById(termTypeIds);
-
-		return termTypes.stream().allMatch(t -> t.getIndustryId().equals(industryId));
+		// 非法数据，返回false,用于防止真假数据试探
+		return !ObjectUtils.isBlank(termTypes) && termTypes.size() >= termTypeIds.size();
 	}
 
 	/**
 	 * 批量处理前端自定义标签的保存，已存在的直接返回，不存在的创建新标签返回
 	 *
 	 * @param tagNames 用户设置的标签
-	 * @param industryId 待设置标签的归属行业id
 	 * @return 设置标签的id
 	 */
-	public List<Long> handleTag(List<String> tagNames, Long industryId, Long userId, String userIp) {
+	public List<Long> handleTag(List<String> tagNames, Long userId, String userIp) {
 		if (ObjectUtils.isBlank(tagNames))
 			return new ArrayList<>();
 		// 批量查询标签项
@@ -1009,7 +960,7 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 			tagIds = terms.stream().map(Term::getTermTypeId).collect(Collectors.toList());
 
 			// 不存在的标签先保存，再合并返回
-			List<Long> newTags = this.addNewTags(noTagNames, industryId, userId, userIp);
+			List<Long> newTags = this.addNewTags(noTagNames, userId, userIp);
 
 			tagIds.addAll(newTags);
 
@@ -1017,26 +968,29 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 		}
 
 		// 全部新增
-		return this.addNewTags(tagNames, industryId, userId, userIp);
+		return this.addNewTags(tagNames, userId, userIp);
 	}
 
 	@Value("${wldos.cms.tag.tagLength}")
 	private int tagLength;
 
-	public String existsAndDifSlugByTermSlug(String slug, String name) {
+	/*
+	 * 新增标签时系统已存在别名则自动加1去重
+	 */
+	private String existsAutoDifSlugBySlugAndName(String slug, String name) {
 		// 同名标签且别名相同，保持原样
 		if (this.entityRepo.existsSameTermBySlugAndName(slug, name))
 			return slug;
 		// 不同标签，别名冲突，必须处理
 		if (this.entityRepo.existsDifTermBySlugAndName(slug, name))
 			// 存在，自动加1再判断
-			return existsAndDifSlugByTermSlug(slug + "1", name);
+			return existsAutoDifSlugBySlugAndName(slug + "1", name);
 		// 不重复的别名
 		return slug;
 	}
 
-	// 到这里来的都是库里不存在的标签，但是自动生成的拼音别名可能是重复的
-	private List<Long> addNewTags(List<String> tagNames, Long industryId, Long userId, String userIp) {
+	// 到这里来的都是库里名字不存在的标签，但是自动生成的拼音别名可能是重复的
+	private List<Long> addNewTags(List<String> tagNames, Long userId, String userIp) {
 		List<Term> newTerms = tagNames.stream().map(n -> {
 			// 标签超长，抛弃
 			if (ObjectUtils.isOutBounds(n, this.tagLength)) {
@@ -1044,10 +998,10 @@ public class TermService extends BaseService<TermRepo, KTerms, Long> {
 				return null;
 			}
 			// 别名存在的标签，别名自动加1消除冲突
-			String slug = this.existsAndDifSlugByTermSlug(ChineseUtils.hanZi2Pinyin(n, true), n);
+			String slug = this.existsAutoDifSlugBySlugAndName(ChineseUtils.hanZi2Pinyin(n, true), n);
 
 			Long id = this.nextId();
-			return Term.of(id, id, TermTypeEnum.TAG.toString(), Constants.TOP_TERM_ID, industryId, n, slug);
+			return Term.of(id, id, TermTypeEnum.TAG.toString(), Constants.TOP_TERM_ID, n, slug);
 		}).filter(Objects::nonNull).collect(Collectors.toList());
 
 		if (newTerms.isEmpty())

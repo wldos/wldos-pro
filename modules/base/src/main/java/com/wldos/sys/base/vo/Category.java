@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020 - 2022 wldos.com. All rights reserved.
+ * Copyright (c) 2020 - 2023 wldos.com. All rights reserved.
  * Licensed under the AGPL or a commercial license.
  * For AGPL see License in the project root for license information.
  * For commercial licenses see term.md or https://www.wldos.com
@@ -18,7 +18,7 @@ import com.wldos.common.vo.TreeNode;
  * @date 2022/1/1
  * @version 1.0
  */
-@JsonIgnoreProperties({"id", "parentId"})
+@JsonIgnoreProperties({"id", "parentId", "displayOrder"})
 public class Category extends TreeNode<Category> {
 
 	private String title;
@@ -27,17 +27,18 @@ public class Category extends TreeNode<Category> {
 
 	private String slug;
 
-	private String conType;
-
 	public Category() {
 	}
 
-	public Category(Long id, Long parentId, String title, String key, String slug, String conType) {
-		super(id, parentId);
+	public static Category of(Long id, Long parentId, String title, String key, String slug, Long displayOrder) {
+		return new Category(id, parentId, title, key, slug, displayOrder);
+	}
+
+	private Category(Long id, Long parentId, String title, String key, String slug, Long displayOrder) {
+		super(id, parentId, displayOrder);
 		this.title = title;
 		this.key = key;
 		this.slug = slug;
-		this.conType = conType;
 	}
 
 	public String getTitle() {
@@ -50,9 +51,5 @@ public class Category extends TreeNode<Category> {
 
 	public String getSlug() {
 		return slug;
-	}
-
-	public String getConType() {
-		return conType;
 	}
 }
