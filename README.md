@@ -1,9 +1,9 @@
 <p align="center">
- <img alt="WLDOS" src="https://www.wldos.com/store/2023/02/23122613vILAeORu.svg" width="120" height="120" style="margin-bottom: 10px; background: deepskyblue; border-radius: 60px; ">
+ <img alt="KPayCMS" src="https://www.kpaycms.com/store/2023/02/23122613vILAeORu.svg" width="120" height="120" style="margin-bottom: 10px; background: deepskyblue; border-radius: 60px; ">
 </p>
 <h3 align="center" style="margin:30px 0 30px;font-weight:bold;font-size:30px;">WLDOS云物互联驱动 - 内容付费系统</h3>
 <p align="center">
- <a href="https://wldos.com/" target="__blank"><img alt="WLDOS-V1.9" src="https://img.shields.io/badge/KPayCMS-V1.9-deepskyblue.svg"></a>
+ <a href="https://www.kpaycms.com/" target="__blank"><img alt="KPayCMS-V1.9" src="https://img.shields.io/badge/KPayCMS-V1.9-deepskyblue.svg"></a>
  <a href="https://spring.io/projects/spring-boot#learn" target="__blank"><img alt="SpringBoot-2.7" src="https://img.shields.io/badge/SpringBoot-2.7-bluegreen.svg"></a>
  <a href="https://gitee.com/wldos/wldos/stargazers" target="__blank"><img alt="star" src="https://gitee.com/wldos/wldos/badge/star.svg?theme=dark"></a>
  <a href="https://gitee.com/wldos/wldos/members" target="__blank"><img alt="fork" src="https://gitee.com/wldos/wldos/badge/fork.svg?theme=dark"></a>
@@ -34,6 +34,11 @@ QQ 群：830355512
 公众号：wldos
 
 ![公众号：wldos](https://gitee.com/wldos/wldos/raw/master/wldos.jpg)
+
+**适合个人建站、企业建站。**
+
+关于发音  
+KPayCMS采用汉语拼音：[kai pei cms]。
 
 演示地址：<a href="http://www.wldos.com/user/login?redirect=http%3A%2F%2Fwldos.com%2Fadmin%2Fres%2Fapp">点击前往</a>（官网即演示环境）
 
