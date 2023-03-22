@@ -10,8 +10,9 @@ package com.wldos.sys.base.repo;
 
 import java.util.List;
 
-import com.wldos.sys.base.entity.WoResource;
-import com.wldos.sys.base.vo.AuthInfo;
+import com.wldos.support.resource.ResourceOpener;
+import com.wldos.support.resource.entity.WoResource;
+import com.wldos.support.resource.vo.AuthInfo;
 
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,7 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @SuppressWarnings("unused")
 @Transactional(readOnly = true) // 接口层面开启只读事务，防止死锁，写方法直接用@Transactional注解覆盖只读属性
-public interface ResourceJdbc {
+public interface ResourceJdbc extends ResourceOpener {
 	/**
 	 * 查询SaaS平台某个用户在某应用(模块)下的所有资源，并拼装成权限信息。
 	 *

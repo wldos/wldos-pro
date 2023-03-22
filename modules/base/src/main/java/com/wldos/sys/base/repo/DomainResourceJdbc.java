@@ -11,7 +11,8 @@ package com.wldos.sys.base.repo;
 import java.util.List;
 
 import com.wldos.common.enums.RedisKeyEnum;
-import com.wldos.sys.base.vo.DomainResource;
+import com.wldos.support.domain.DomainResourceOpener;
+import com.wldos.support.domain.vo.DomainResource;
 
 /**
  * 域资源jdbc扩展。
@@ -20,7 +21,7 @@ import com.wldos.sys.base.vo.DomainResource;
  * @date 2021/12/23
  * @version 1.0
  */
-public interface DomainResourceJdbc {
+public interface DomainResourceJdbc extends DomainResourceOpener {
 	/**
 	 * 查询某域的动态路由资源，获取指定域的动态路由资源，路由共享，组件专有，业务分类专有。
 	 * 不共享组件是为了多域应用隔离，应用包括视图、API两个层面，1.0仅考虑视图层面。
