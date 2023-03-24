@@ -8,6 +8,8 @@
 
 package com.wldos.support;
 
+import com.wldos.base.BaseWrap;
+
 /**
  * @author 树悉猿
  * @date 2022/2/8

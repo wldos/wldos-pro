@@ -9,7 +9,7 @@
 package com.wldos.sys.base.service;
 
 import com.wldos.sys.base.entity.KTermObject;
-import com.wldos.base.service.BaseService;
+import com.wldos.base.RepoService;
 import com.wldos.sys.base.repo.TermObjectRepo;
 
 import org.springframework.stereotype.Service;
@@ -24,5 +24,5 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional(rollbackFor = Exception.class)
-public class TermObjectService extends BaseService<TermObjectRepo, KTermObject, Long> {
+public class TermObjectService extends RepoService<TermObjectRepo, KTermObject, Long> {
 }
