@@ -1,19 +1,59 @@
-/*
-Navicat MySQL Data Transfer
 
-Source Server         : 192.168.1.24
-Source Server Version : 50729
-Source Host           : 192.168.1.24:3306
-Source Database       : wldos
-
-Target Server Type    : MYSQL
-Target Server Version : 50729
-File Encoding         : 65001
-
-Date: 2023-04-02 17:19:31
-*/
+set names utf8mb4;
 
 SET FOREIGN_KEY_CHECKS=0;
+
+-- ----------------------------
+-- Table structure for `k_commentmeta`
+-- ----------------------------
+DROP TABLE IF EXISTS `k_commentmeta`;
+CREATE TABLE `k_commentmeta` (
+                                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+                                 `comment_id` bigint(20) unsigned NOT NULL DEFAULT '0',
+                                 `meta_key` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                 `meta_value` longtext COLLATE utf8mb4_unicode_ci,
+                                 PRIMARY KEY (`id`),
+                                 KEY `comment_id` (`comment_id`),
+                                 KEY `meta_key` (`meta_key`(191))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------
+-- Records of k_commentmeta
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `k_comments`
+-- ----------------------------
+DROP TABLE IF EXISTS `k_comments`;
+CREATE TABLE `k_comments` (
+                              `id` bigint(20) unsigned NOT NULL,
+                              `pub_id` bigint(20) unsigned NOT NULL DEFAULT '0',
+                              `author` tinytext COLLATE utf8mb4_unicode_ci,
+                              `author_email` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `author_url` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `author_ip` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `content` text COLLATE utf8mb4_unicode_ci,
+                              `karma` int(11) NOT NULL DEFAULT '0',
+                              `approved` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `user_agent` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `comment_type` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `parent_id` bigint(20) unsigned NOT NULL DEFAULT '0',
+                              `create_by` bigint(20) unsigned DEFAULT '0',
+                              `create_time` datetime DEFAULT NULL,
+                              `create_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `update_by` bigint(20) unsigned DEFAULT NULL,
+                              `update_time` datetime DEFAULT NULL,
+                              `update_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `delete_flag` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `versions` int(10) DEFAULT NULL,
+                              PRIMARY KEY (`id`),
+                              KEY `comment_post_ID` (`pub_id`),
+                              KEY `comment_approved_date_gmt` (`approved`),
+                              KEY `comment_parent` (`parent_id`),
+                              KEY `comment_author_email` (`author_email`(10)),
+                              KEY `comment_delete_flag` (`delete_flag`) USING BTREE,
+                              KEY `comment_create_by` (`create_by`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of k_comments
@@ -51,6 +91,49 @@ INSERT INTO `k_comments` VALUES ('1541173859747282952', '1529498101626880001', '
 INSERT INTO `k_comments` VALUES ('1541176621235093514', '1525843966499143682', '龙神', null, null, null, '牛逼', '0', '1', null, null, '0', '1', '2021-08-23 20:05:40', '192.168.1.23', '1', '2021-08-23 20:05:40', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_comments` VALUES ('1549902403000254465', '33', '龙神', null, null, null, '你好', '0', '1', null, null, '0', '1', '2021-09-16 21:58:49', '192.168.1.23', '1', '2021-09-16 21:58:49', '192.168.1.23', 'normal', '1');
 
+-- ----------------------------
+-- Table structure for `k_links`
+-- ----------------------------
+DROP TABLE IF EXISTS `k_links`;
+CREATE TABLE `k_links` (
+                           `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+                           `link_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `link_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `link_image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `link_target` varchar(25) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `link_description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `link_visible` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `link_owner` bigint(20) unsigned NOT NULL DEFAULT '1',
+                           `link_rating` int(11) NOT NULL DEFAULT '0',
+                           `link_updated` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+                           `link_rel` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `link_notes` mediumtext COLLATE utf8mb4_unicode_ci,
+                           `link_rss` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           PRIMARY KEY (`id`),
+                           KEY `link_visible` (`link_visible`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------
+-- Records of k_links
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `k_model_pub_type_ext`
+-- ----------------------------
+DROP TABLE IF EXISTS `k_model_pub_type_ext`;
+CREATE TABLE `k_model_pub_type_ext` (
+                                        `id` bigint(20) unsigned NOT NULL,
+                                        `meta_key` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                        `meta_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                        `meta_desc` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                        `data_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                        `enum_value` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+                                        `pub_type` varchar(20) DEFAULT NULL,
+                                        PRIMARY KEY (`id`),
+                                        UNIQUE KEY `uni_meta_key` (`pub_type`,`meta_key`) USING BTREE,
+                                        KEY `k_model_content_id` (`pub_type`),
+                                        KEY `k_model_data_type` (`data_type`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Records of k_model_pub_type_ext
@@ -63,6 +146,20 @@ INSERT INTO `k_model_pub_type_ext` VALUES ('10', 'privacy_level', '隐私级别'
 INSERT INTO `k_model_pub_type_ext` VALUES ('11', 'prov', '省分', '', null, null, 'annual');
 INSERT INTO `k_model_pub_type_ext` VALUES ('12', 'city', '地市', '', null, null, 'annual');
 INSERT INTO `k_model_pub_type_ext` VALUES ('13', 'county', '区县', '', null, null, 'annual');
+
+-- ----------------------------
+-- Table structure for `k_pubmeta`
+-- ----------------------------
+DROP TABLE IF EXISTS `k_pubmeta`;
+CREATE TABLE `k_pubmeta` (
+                             `id` bigint(20) unsigned NOT NULL,
+                             `pub_id` bigint(20) unsigned NOT NULL DEFAULT '0',
+                             `meta_key` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `meta_value` longtext COLLATE utf8mb4_unicode_ci,
+                             PRIMARY KEY (`id`),
+                             KEY `meta_key` (`meta_key`(191)) USING BTREE,
+                             KEY `post_id` (`pub_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of k_pubmeta
@@ -110,7 +207,7 @@ INSERT INTO `k_pubmeta` VALUES ('81101003266113546', '81101003052204043', 'provi
 INSERT INTO `k_pubmeta` VALUES ('81101003266113547', '81101003052204043', 'city', '370200');
 INSERT INTO `k_pubmeta` VALUES ('81101003266113548', '81101003052204043', 'telephone', '15552852719');
 INSERT INTO `k_pubmeta` VALUES ('81101003266113549', '81101003052204043', 'mainPic1', '/202110/27134409OwZqEzrc.jpg');
-INSERT INTO `k_pubmeta` VALUES ('81101029346295811', '81101003052204043', 'views', '104');
+INSERT INTO `k_pubmeta` VALUES ('81101029346295811', '81101003052204043', 'views', '107');
 INSERT INTO `k_pubmeta` VALUES ('81129178398375940', '38', 'views', '10');
 INSERT INTO `k_pubmeta` VALUES ('81145962375593986', '71090908285288456', 'views', '3');
 INSERT INTO `k_pubmeta` VALUES ('81146063550595073', '41', 'views', '9');
@@ -226,7 +323,7 @@ INSERT INTO `k_pubmeta` VALUES ('95634448910565387', '95634448897982464', 'attac
 INSERT INTO `k_pubmeta` VALUES ('95634448914759687', '95634448897982464', 'attachPath', '/202112/06161456g3YiQTKp.png');
 INSERT INTO `k_pubmeta` VALUES ('95634681446973448', '95634681434390530', 'attachMetadata', '{\"width\":3840,\"height\":2114,\"path\":\"/202112/06161551XtgywxDj.png\",\"srcset\":[{\"type\":\"thumbnail\",\"width\":150,\"height\":83,\"path\":\"/202112/06161551XtgywxDj-150x150.png\",\"mimeType\":\"image/png\"},{\"type\":\"medium\",\"width\":300,\"height\":165,\"path\":\"/202112/06161551XtgywxDj-300x300.png\",\"mimeType\":\"image/png\"},{\"type\":\"large\",\"width\":1024,\"height\":564,\"path\":\"/202112/06161551XtgywxDj-1024x1024.png\",\"mimeType\":\"image/png\"}]}');
 INSERT INTO `k_pubmeta` VALUES ('95634681446973449', '95634681434390530', 'attachPath', '/202112/06161551XtgywxDj.png');
-INSERT INTO `k_pubmeta` VALUES ('95998983718748171', '83320962197143557', 'views', '17');
+INSERT INTO `k_pubmeta` VALUES ('95998983718748171', '83320962197143557', 'views', '18');
 INSERT INTO `k_pubmeta` VALUES ('96473821503733764', '96473821474373639', 'ornPrice', '12');
 INSERT INTO `k_pubmeta` VALUES ('96473821503733765', '96473821474373639', 'mainPic1', '/202112/08235009RJTY9EIP.png');
 INSERT INTO `k_pubmeta` VALUES ('96473821503733766', '96473821474373639', 'privacyLevel', 'public');
@@ -294,7 +391,7 @@ INSERT INTO `k_pubmeta` VALUES ('100716409224085509', '100716409064701963', 'tel
 INSERT INTO `k_pubmeta` VALUES ('100716409224085510', '100716409064701963', 'mainPic1', '/202112/20163511EFXCjUf4.jpg');
 INSERT INTO `k_pubmeta` VALUES ('100716409224085511', '100716409064701963', 'subTitle', '这是一个测试数据，输入50个字，继续输入。1');
 INSERT INTO `k_pubmeta` VALUES ('100716409224085512', '100716409064701963', 'province', '360000');
-INSERT INTO `k_pubmeta` VALUES ('100716481022181379', '100716409064701963', 'views', '2');
+INSERT INTO `k_pubmeta` VALUES ('100716481022181379', '100716409064701963', 'views', '3');
 INSERT INTO `k_pubmeta` VALUES ('100717380041883655', '100717380033495049', 'views', '0');
 INSERT INTO `k_pubmeta` VALUES ('100717505564819464', '100717505548042250', 'views', '0');
 INSERT INTO `k_pubmeta` VALUES ('100771756731187208', '100717505548042250', 'privacyLevel', 'public');
@@ -374,7 +471,7 @@ INSERT INTO `k_pubmeta` VALUES ('101013606289293313', '98260087136239626', 'priv
 INSERT INTO `k_pubmeta` VALUES ('101013606293487621', '98260087136239626', 'cover', '/noPic.jpg');
 INSERT INTO `k_pubmeta` VALUES ('101016014578958339', '100717380033495049', 'privacyLevel', 'public');
 INSERT INTO `k_pubmeta` VALUES ('101016014583152647', '100717380033495049', 'cover', '/noPic.jpg');
-INSERT INTO `k_pubmeta` VALUES ('102062618710818822', '100784898597109765', 'views', '19');
+INSERT INTO `k_pubmeta` VALUES ('102062618710818822', '100784898597109765', 'views', '26');
 INSERT INTO `k_pubmeta` VALUES ('102084367871557632', '102084367846391813', 'attachMetadata', '{\"width\":450,\"height\":166,\"path\":\"/202112/24112439wk5s5bFe.png\",\"srcset\":[{\"type\":\"thumbnail\",\"width\":150,\"height\":55,\"path\":\"/202112/24112439wk5s5bFe-150x150.png\",\"mimeType\":\"image/png\"},{\"type\":\"medium\",\"width\":300,\"height\":111,\"path\":\"/202112/24112439wk5s5bFe-300x300.png\",\"mimeType\":\"image/png\"},{\"type\":\"large\",\"width\":1024,\"height\":378,\"path\":\"/202112/24112439wk5s5bFe-1024x1024.png\",\"mimeType\":\"image/png\"}]}');
 INSERT INTO `k_pubmeta` VALUES ('102084367875751943', '102084367846391813', 'attachPath', '/202112/24112439wk5s5bFe.png');
 INSERT INTO `k_pubmeta` VALUES ('108315677002743813', '108315676512010250', 'city', '370100');
@@ -612,7 +709,7 @@ INSERT INTO `k_pubmeta` VALUES ('249778133180006401', '249778133171617796', 'vie
 INSERT INTO `k_pubmeta` VALUES ('249778134136307720', '249778134123724800', 'views', '0');
 INSERT INTO `k_pubmeta` VALUES ('249778135050665995', '249778135042277383', 'views', '0');
 INSERT INTO `k_pubmeta` VALUES ('249800696631312386', '150301236507885576', 'views', '3');
-INSERT INTO `k_pubmeta` VALUES ('252542677585412096', '252542677308588037', 'views', '19');
+INSERT INTO `k_pubmeta` VALUES ('252542677585412096', '252542677308588037', 'views', '21');
 INSERT INTO `k_pubmeta` VALUES ('252547675744550918', '252542677308588037', 'cover', '/2023/02/12161140mQbzeBAM.png');
 INSERT INTO `k_pubmeta` VALUES ('252547675744550919', '252542677308588037', 'subTitle', '测试信息发布');
 INSERT INTO `k_pubmeta` VALUES ('252547675744550920', '252542677308588037', 'province', '370000');
@@ -763,9 +860,37 @@ INSERT INTO `k_pubmeta` VALUES ('258421466236370954', '258421466089570306', 'tel
 INSERT INTO `k_pubmeta` VALUES ('258421466236370955', '258421466089570306', 'province', '120000');
 INSERT INTO `k_pubmeta` VALUES ('258421466236370956', '258421466089570306', 'city', '120100');
 INSERT INTO `k_pubmeta` VALUES ('258421466236370957', '258421466089570306', 'contact', '朱元璋');
-INSERT INTO `k_pubmeta` VALUES ('258711267036545024', '258421466089570306', 'views', '39');
-INSERT INTO `k_pubmeta` VALUES ('260893876621590537', '254182050299035648', 'views', '16');
+INSERT INTO `k_pubmeta` VALUES ('258711267036545024', '258421466089570306', 'views', '42');
+INSERT INTO `k_pubmeta` VALUES ('260893876621590537', '254182050299035648', 'views', '17');
 INSERT INTO `k_pubmeta` VALUES ('268996040631959556', '254189937775788040', 'views', '3');
+INSERT INTO `k_pubmeta` VALUES ('273263595420827658', '254180658352144392', 'views', '0');
+INSERT INTO `k_pubmeta` VALUES ('273271696492511234', '273271696467345416', 'attachMetadata', '{\"width\":1920,\"height\":1080,\"path\":\"/2023/04/10204157JF8oGZrp.jpg\",\"srcset\":[{\"type\":null,\"width\":1920,\"height\":1080,\"path\":\"/2023/04/10204157JF8oGZrp.jpg\",\"mimeType\":null},{\"type\":\"thumbnail\",\"width\":150,\"height\":84,\"path\":\"/2023/04/10204157JF8oGZrp-150x84.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"medium\",\"width\":300,\"height\":168,\"path\":\"/2023/04/10204157JF8oGZrp-300x168.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"large\",\"width\":1024,\"height\":576,\"path\":\"/2023/04/10204157JF8oGZrp-1024x576.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"huge\",\"width\":1536,\"height\":864,\"path\":\"/2023/04/10204157JF8oGZrp-1536x864.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"mediumLarge\",\"width\":768,\"height\":432,\"path\":\"/2023/04/10204157JF8oGZrp-768x432.jpg\",\"mimeType\":\"image/jpeg\"}]}');
+INSERT INTO `k_pubmeta` VALUES ('273271696492511235', '273271696467345416', 'attachPath', '/2023/04/10204157JF8oGZrp.jpg');
+INSERT INTO `k_pubmeta` VALUES ('273282706213355530', '273282705001201672', 'ornPrice', '0');
+INSERT INTO `k_pubmeta` VALUES ('273282706213355531', '273282705001201672', 'contact', '树悉猿');
+INSERT INTO `k_pubmeta` VALUES ('273282706213355532', '273282705001201672', 'province', '140000');
+INSERT INTO `k_pubmeta` VALUES ('273282706213355533', '273282705001201672', 'subTitle', '巨量升级|质的飞跃');
+INSERT INTO `k_pubmeta` VALUES ('273282706213355534', '273282705001201672', 'city', '140200');
+INSERT INTO `k_pubmeta` VALUES ('273282706213355535', '273282705001201672', 'privacyLevel', 'public');
+INSERT INTO `k_pubmeta` VALUES ('273282706213355536', '273282705001201672', 'cover', '/2023/04/10212529U4VrNJkU.jpg');
+INSERT INTO `k_pubmeta` VALUES ('273283145654779904', '273283145633808395', 'attachMetadata', '{\"width\":1920,\"height\":1080,\"path\":\"/2023/04/10212727gnPDADcl.jpg\",\"srcset\":[{\"type\":null,\"width\":1920,\"height\":1080,\"path\":\"/2023/04/10212727gnPDADcl.jpg\",\"mimeType\":null},{\"type\":\"thumbnail\",\"width\":150,\"height\":84,\"path\":\"/2023/04/10212727gnPDADcl-150x84.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"medium\",\"width\":300,\"height\":168,\"path\":\"/2023/04/10212727gnPDADcl-300x168.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"large\",\"width\":1024,\"height\":576,\"path\":\"/2023/04/10212727gnPDADcl-1024x576.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"huge\",\"width\":1536,\"height\":864,\"path\":\"/2023/04/10212727gnPDADcl-1536x864.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"mediumLarge\",\"width\":768,\"height\":432,\"path\":\"/2023/04/10212727gnPDADcl-768x432.jpg\",\"mimeType\":\"image/jpeg\"}]}');
+INSERT INTO `k_pubmeta` VALUES ('273283145658974213', '273283145633808395', 'attachPath', '/2023/04/10212727gnPDADcl.jpg');
+INSERT INTO `k_pubmeta` VALUES ('273284298652172290', '273284298622812165', 'subTitle', '巨量升级|质的飞跃');
+INSERT INTO `k_pubmeta` VALUES ('273324609852063751', '273324609818509320', 'attachMetadata', '{\"width\":1920,\"height\":1080,\"path\":\"/2023/04/1100121345J8izUe.jpg\",\"srcset\":[{\"type\":null,\"width\":1920,\"height\":1080,\"path\":\"/2023/04/1100121345J8izUe.jpg\",\"mimeType\":null},{\"type\":\"thumbnail\",\"width\":150,\"height\":84,\"path\":\"/2023/04/1100121345J8izUe-150x84.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"medium\",\"width\":300,\"height\":168,\"path\":\"/2023/04/1100121345J8izUe-300x168.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"large\",\"width\":1024,\"height\":576,\"path\":\"/2023/04/1100121345J8izUe-1024x576.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"huge\",\"width\":1536,\"height\":864,\"path\":\"/2023/04/1100121345J8izUe-1536x864.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"mediumLarge\",\"width\":768,\"height\":432,\"path\":\"/2023/04/1100121345J8izUe-768x432.jpg\",\"mimeType\":\"image/jpeg\"}]}');
+INSERT INTO `k_pubmeta` VALUES ('273324609852063752', '273324609818509320', 'attachPath', '/2023/04/1100121345J8izUe.jpg');
+INSERT INTO `k_pubmeta` VALUES ('273324740009705475', '273324739959373833', 'privacyLevel', 'public');
+INSERT INTO `k_pubmeta` VALUES ('273324895094095874', '273324895060541440', 'privacyLevel', 'public');
+INSERT INTO `k_pubmeta` VALUES ('273325567378112513', '273325567378112512', 'attachMetadata', '{\"width\":1920,\"height\":1080,\"path\":\"/2023/04/11001601HXqz8nFs.jpg\",\"srcset\":[{\"type\":null,\"width\":1920,\"height\":1080,\"path\":\"/2023/04/11001601HXqz8nFs.jpg\",\"mimeType\":null},{\"type\":\"thumbnail\",\"width\":150,\"height\":84,\"path\":\"/2023/04/11001601HXqz8nFs-150x84.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"medium\",\"width\":300,\"height\":168,\"path\":\"/2023/04/11001601HXqz8nFs-300x168.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"large\",\"width\":1024,\"height\":576,\"path\":\"/2023/04/11001601HXqz8nFs-1024x576.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"huge\",\"width\":1536,\"height\":864,\"path\":\"/2023/04/11001601HXqz8nFs-1536x864.jpg\",\"mimeType\":\"image/jpeg\"},{\"type\":\"mediumLarge\",\"width\":768,\"height\":432,\"path\":\"/2023/04/11001601HXqz8nFs-768x432.jpg\",\"mimeType\":\"image/jpeg\"}]}');
+INSERT INTO `k_pubmeta` VALUES ('273325567378112514', '273325567378112512', 'attachPath', '/2023/04/11001601HXqz8nFs.jpg');
+INSERT INTO `k_pubmeta` VALUES ('273326386747981830', '273326386701844482', 'privacyLevel', 'public');
+INSERT INTO `k_pubmeta` VALUES ('273330019766026244', '273330019606642693', 'privacyLevel', 'public');
+INSERT INTO `k_pubmeta` VALUES ('273330687113347081', '273330687083986947', 'privacyLevel', 'public');
+INSERT INTO `k_pubmeta` VALUES ('273331667884228617', '273331667833896967', 'views', '0');
+INSERT INTO `k_pubmeta` VALUES ('273332010621779974', '273332010588225541', 'privacyLevel', 'public');
+INSERT INTO `k_pubmeta` VALUES ('273332717945012235', '273332717907263494', 'privacyLevel', 'public');
+INSERT INTO `k_pubmeta` VALUES ('273333066953048069', '273333066919493642', 'privacyLevel', 'public');
+INSERT INTO `k_pubmeta` VALUES ('273333205843230725', '273333205809676298', 'views', '0');
+INSERT INTO `k_pubmeta` VALUES ('273340431345565696', '273333066919493642', 'views', '0');
 INSERT INTO `k_pubmeta` VALUES ('1520933243109163018', '1520933242983333892', 'subTitle', '轩辕年谱之凤鸣岐山武王伐纣');
 INSERT INTO `k_pubmeta` VALUES ('1520933243113357313', '1520933242983333892', 'province', '130000');
 INSERT INTO `k_pubmeta` VALUES ('1520933243117551622', '1520933242983333892', 'city', '130200');
@@ -995,7 +1120,7 @@ INSERT INTO `k_pubmeta` VALUES ('1531257784788238345', '1531257784574328835', 'm
 INSERT INTO `k_pubmeta` VALUES ('1531257784792432650', '1531257784574328835', 'cover', '/202107/27111044jywdPf5p.jpg');
 INSERT INTO `k_pubmeta` VALUES ('1531257784796626946', '1531257784574328835', 'privacyLevel', 'public');
 INSERT INTO `k_pubmeta` VALUES ('1540446858145087488', '1531257784574328835', 'views', '109');
-INSERT INTO `k_pubmeta` VALUES ('1540449618785648650', '1527684704723714055', 'views', '67');
+INSERT INTO `k_pubmeta` VALUES ('1540449618785648650', '1527684704723714055', 'views', '70');
 INSERT INTO `k_pubmeta` VALUES ('1540702408741142530', '1525843814879248388', 'views', '116');
 INSERT INTO `k_pubmeta` VALUES ('1540768445977247751', '1522688308178239492', 'views', '40');
 INSERT INTO `k_pubmeta` VALUES ('1541023699574636551', '1522683503091302409', 'views', '9');
@@ -1019,12 +1144,12 @@ INSERT INTO `k_pubmeta` VALUES ('1541768862517346315', '1541768862404100102', 'c
 INSERT INTO `k_pubmeta` VALUES ('1541768862517346316', '1541768862404100102', 'telephone', '15665730355');
 INSERT INTO `k_pubmeta` VALUES ('1541768862517346317', '1541768862404100102', 'mainPic1', '/202108/25111750HOJDk9mF.png');
 INSERT INTO `k_pubmeta` VALUES ('1541768862517346318', '1541768862404100102', 'mainPic3', '/202108/25111825jdfmAilb.png');
-INSERT INTO `k_pubmeta` VALUES ('1541768862517346319', '1541768862404100102', 'cover', '/202108/25111621MIHFQ3X4.png');
+INSERT INTO `k_pubmeta` VALUES ('1541768862517346319', '1541768862404100102', 'cover', '/2023/04/102054145a8YMct5.jpg');
 INSERT INTO `k_pubmeta` VALUES ('1541768862517346320', '1541768862404100102', 'privacyLevel', 'public');
 INSERT INTO `k_pubmeta` VALUES ('1541768862517346321', '1541768862404100102', 'contact', '树悉猿');
 INSERT INTO `k_pubmeta` VALUES ('1541768862521540613', '1541768862404100102', 'ornPrice', '5000000');
 INSERT INTO `k_pubmeta` VALUES ('1541803026671124483', '1541803026658541572', 'views', '59');
-INSERT INTO `k_pubmeta` VALUES ('1541804009950199816', '1541768862404100102', 'views', '232');
+INSERT INTO `k_pubmeta` VALUES ('1541804009950199816', '1541768862404100102', 'views', '234');
 INSERT INTO `k_pubmeta` VALUES ('1541836145470128135', '1522308366324121602', 'views', '25');
 INSERT INTO `k_pubmeta` VALUES ('1541856026928267267', '1522309813845540866', 'views', '15');
 INSERT INTO `k_pubmeta` VALUES ('1541856240288317440', '1522298023115931652', 'views', '23');
@@ -1040,8 +1165,8 @@ INSERT INTO `k_pubmeta` VALUES ('1542548544149962762', '1522687132816818177', 'v
 INSERT INTO `k_pubmeta` VALUES ('1542550917421383685', '1523370148656496651', 'views', '0');
 INSERT INTO `k_pubmeta` VALUES ('1542552455405551621', '1522680911237922817', 'views', '5');
 INSERT INTO `k_pubmeta` VALUES ('1542552589027688453', '1525836855404838913', 'views', '20');
-INSERT INTO `k_pubmeta` VALUES ('1543284244914814985', '1522186897946492931', 'views', '15');
-INSERT INTO `k_pubmeta` VALUES ('1543294847268077577', '1521455522322759681', 'views', '4');
+INSERT INTO `k_pubmeta` VALUES ('1543284244914814985', '1522186897946492931', 'views', '16');
+INSERT INTO `k_pubmeta` VALUES ('1543294847268077577', '1521455522322759681', 'views', '5');
 INSERT INTO `k_pubmeta` VALUES ('1543712519252262915', '1521202151401635845', 'views', '13');
 INSERT INTO `k_pubmeta` VALUES ('1543714171401191431', '1522670207286034441', 'views', '7');
 INSERT INTO `k_pubmeta` VALUES ('1544018400351272970', '1525836858034667529', 'views', '17');
@@ -1053,19 +1178,19 @@ INSERT INTO `k_pubmeta` VALUES ('1544036056320098305', '1525836842528325642', 'v
 INSERT INTO `k_pubmeta` VALUES ('1544036074397548554', '1525836482199863300', 'views', '2');
 INSERT INTO `k_pubmeta` VALUES ('1544037529120587785', '1525836857233555464', 'views', '5');
 INSERT INTO `k_pubmeta` VALUES ('1544057356287655947', '1525836853693562886', 'views', '4');
-INSERT INTO `k_pubmeta` VALUES ('1544160818937643019', '1521150609617240074', 'views', '4');
+INSERT INTO `k_pubmeta` VALUES ('1544160818937643019', '1521150609617240074', 'views', '5');
 INSERT INTO `k_pubmeta` VALUES ('1544356231925907456', '1544356231896547328', 'ornPrice', '50');
-INSERT INTO `k_pubmeta` VALUES ('1544356231930101763', '1544356231896547328', 'mainPic1', '/202109/01143912YQboaB0y.png');
-INSERT INTO `k_pubmeta` VALUES ('1544356231934296074', '1544356231896547328', 'mainPic3', '/202109/01144002lV1aQSTW.jpg');
+INSERT INTO `k_pubmeta` VALUES ('1544356231930101763', '1544356231896547328', 'mainPic1', '/2023/04/10205908ZU0eS2dp.jpg');
+INSERT INTO `k_pubmeta` VALUES ('1544356231934296074', '1544356231896547328', 'mainPic3', '/2023/04/10212301d7fg2ymE.jpg');
 INSERT INTO `k_pubmeta` VALUES ('1544356231934296075', '1544356231896547328', 'subTitle', '业务中台在国民经济中的位置越来越重要');
-INSERT INTO `k_pubmeta` VALUES ('1544356231934296076', '1544356231896547328', 'cover', '/202109/01143856Nsz2ilbt.png');
+INSERT INTO `k_pubmeta` VALUES ('1544356231934296076', '1544356231896547328', 'cover', '/2023/04/10205730twHD2UO4.jpg');
 INSERT INTO `k_pubmeta` VALUES ('1544356231934296077', '1544356231896547328', 'telephone', '15665730355');
 INSERT INTO `k_pubmeta` VALUES ('1544356231934296078', '1544356231896547328', 'province', '370000');
 INSERT INTO `k_pubmeta` VALUES ('1544356231934296079', '1544356231896547328', 'city', '370100');
 INSERT INTO `k_pubmeta` VALUES ('1544356231934296080', '1544356231896547328', 'privacyLevel', 'public');
 INSERT INTO `k_pubmeta` VALUES ('1544356231934296081', '1544356231896547328', 'contact', '树悉猿');
-INSERT INTO `k_pubmeta` VALUES ('1544356231934296082', '1544356231896547328', 'mainPic2', '/202109/01143943fehF4DiP.jpg');
-INSERT INTO `k_pubmeta` VALUES ('1544356231934296083', '1544356231896547328', 'mainPic4', '/202109/01144014ZzWE8UDf.jpg');
+INSERT INTO `k_pubmeta` VALUES ('1544356231934296082', '1544356231896547328', 'mainPic2', '/2023/04/10205922zpDxEMLc.jpg');
+INSERT INTO `k_pubmeta` VALUES ('1544356231934296083', '1544356231896547328', 'mainPic4', '/2023/04/10212314QumC7QCM.jpg');
 INSERT INTO `k_pubmeta` VALUES ('1544356320996147203', '1544356320987758602', 'views', '45');
 INSERT INTO `k_pubmeta` VALUES ('1544386503438417920', '1544386503421640713', 'views', '22');
 INSERT INTO `k_pubmeta` VALUES ('1544401216180240395', '1544401216171851784', 'views', '18');
@@ -1075,14 +1200,14 @@ INSERT INTO `k_pubmeta` VALUES ('1544414732375212035', '1544414732358434826', 'v
 INSERT INTO `k_pubmeta` VALUES ('1544414748170960898', '1544414748162572291', 'views', '40');
 INSERT INTO `k_pubmeta` VALUES ('1544422560057966598', '1544422560041189382', 'views', '64');
 INSERT INTO `k_pubmeta` VALUES ('1544422567922286600', '1544422567918092296', 'views', '117');
-INSERT INTO `k_pubmeta` VALUES ('1544454752880476165', '1544356231896547328', 'views', '228');
+INSERT INTO `k_pubmeta` VALUES ('1544454752880476165', '1544356231896547328', 'views', '237');
 INSERT INTO `k_pubmeta` VALUES ('1545223091378634763', '1545223091294748672', 'mainPic1', '/202109/04000351Tfxqjosp.jpeg');
 INSERT INTO `k_pubmeta` VALUES ('1545223091378634764', '1545223091294748672', 'ornPrice', '50');
 INSERT INTO `k_pubmeta` VALUES ('1545223091378634765', '1545223091294748672', 'contact', '树悉猿');
 INSERT INTO `k_pubmeta` VALUES ('1545223091378634766', '1545223091294748672', 'privacyLevel', 'public');
 INSERT INTO `k_pubmeta` VALUES ('1545223091378634767', '1545223091294748672', 'city', '120100');
 INSERT INTO `k_pubmeta` VALUES ('1545223091378634768', '1545223091294748672', 'telephone', '15665730355');
-INSERT INTO `k_pubmeta` VALUES ('1545223091378634769', '1545223091294748672', 'cover', '/202109/04000337YZNOOEFx.jpg');
+INSERT INTO `k_pubmeta` VALUES ('1545223091378634769', '1545223091294748672', 'cover', '/2023/04/102056494cUUflUr.jpg');
 INSERT INTO `k_pubmeta` VALUES ('1545223091378634770', '1545223091294748672', 'province', '120000');
 INSERT INTO `k_pubmeta` VALUES ('1545223091378634771', '1545223091294748672', 'mainPic3', '/202109/04000408709PsC0q.jpeg');
 INSERT INTO `k_pubmeta` VALUES ('1545223091378634772', '1545223091294748672', 'mainPic2', '/202109/040003595xcM0wTs.jpeg');
@@ -1129,6 +1254,47 @@ INSERT INTO `k_pubmeta` VALUES ('1547989241980174340', '1547701724307439620', 'v
 INSERT INTO `k_pubmeta` VALUES ('1548354494500880388', '1522187456745226244', 'views', '72');
 INSERT INTO `k_pubmeta` VALUES ('1548449415811481602', '39', 'views', '15');
 INSERT INTO `k_pubmeta` VALUES ('1549902341083938822', '33', 'views', '15');
+
+-- ----------------------------
+-- Table structure for `k_pubs`
+-- ----------------------------
+DROP TABLE IF EXISTS `k_pubs`;
+CREATE TABLE `k_pubs` (
+                          `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+                          `pub_content` longtext COLLATE utf8mb4_unicode_ci,
+                          `pub_title` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `pub_excerpt` text COLLATE utf8mb4_unicode_ci,
+                          `pub_status` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `comment_status` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `pub_password` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `pub_name` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `parent_id` bigint(20) unsigned NOT NULL DEFAULT '0',
+                          `pub_type` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `domain_id` bigint(20) unsigned DEFAULT NULL,
+                          `com_id` bigint(20) unsigned DEFAULT NULL,
+                          `pub_mime_type` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `comment_count` int(10) NOT NULL DEFAULT '0',
+                          `star_count` int(10) DEFAULT '0',
+                          `like_count` int(10) DEFAULT '0',
+                          `views` int(10) unsigned DEFAULT NULL,
+                          `create_by` bigint(20) unsigned DEFAULT NULL,
+                          `create_time` datetime DEFAULT NULL,
+                          `create_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `update_by` bigint(20) unsigned DEFAULT NULL,
+                          `update_time` datetime DEFAULT NULL,
+                          `update_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `delete_flag` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `versions` int(10) unsigned DEFAULT NULL,
+                          PRIMARY KEY (`id`),
+                          KEY `post_name` (`pub_name`(191)) USING BTREE,
+                          KEY `post_parent` (`parent_id`) USING BTREE,
+                          KEY `post_create_by` (`create_by`) USING BTREE,
+                          KEY `post_delete_flag` (`delete_flag`) USING BTREE,
+                          KEY `post_type_code` (`pub_type`) USING BTREE,
+                          KEY `post_com_id` (`com_id`) USING BTREE,
+                          KEY `type_status_date` (`com_id`,`pub_type`,`domain_id`,`pub_status`,`create_time`,`id`) USING BTREE,
+                          KEY `post_domain_id` (`domain_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=1547701778556567557 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of k_pubs
@@ -1191,7 +1357,7 @@ INSERT INTO `k_pubs` VALUES ('100685088955219977', null, '2021-12-20 14:44:25', 
 INSERT INTO `k_pubs` VALUES ('100716409064701963', '1、广大而周遍的籍録是谱之范式。本义：依照事物的类别、系统制的表册。\n2、同本义 [table;chart;book]\n谱，牒也。――《广雅》\n谱，籍录也。――《说文解字》。朱骏声曰：“桓君山云，太史公三代世表，旁行斜上，普效周谱，是谱之名起于周代也。”\n十二曰谱系，以纪世施继序。――《旧唐书·经籍志上》\n3、又如：食谱；歌谱；谱学（研究氏族或宗族世系的学科）；谱录（用谱表的方式记录世系）；家谱；棋谱\n4、符号或文字列记乐歌的音节、声调，以便奏唱的籍录 [music;music score]\n自历代至于本朝，雅乐皆先制乐章而后成谱，崇宁以后乃先制谱后命词。――《宋史·乐志》\n5、又如：简谱；五线谱；工尺谱；乐谱\n6、大致的把握 [a considerable degree of assurance;a fair amount of confidence]。如：做事有谱儿\n7、将放射物或波的诸分量按某种可变特征（如波长、质量或能量）分开并排列而成的一种系列 [spectrum]。如：光谱；能谱 [6] \n8、按照事物的类别或系统编排记录 [excerpt and edit;take notes]\n谱，布也。布列见其事也，亦曰绪也，主绪人世类相继如统绪也。――《释名》\n自殷以前诸侯不可得而谱。――《史记·三代世表》\n谱汝诸孙中。――清·全祖望《梅花岭记》\n9、又如：谱列（按照事物的系统和类别编排）；谱注（记叙记载）；谱状（记载家族及历史的书籍）\n10、写曲 [compose music;set to music]。如：把这首诗词谱成歌曲；这首歌是谁谱的曲', '测试一下作品管理', null, 'publish', null, null, 'ceshiyixiazuopinguanli', '0', 'book', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2021-12-20 16:48:53', '192.168.1.23', '1', '2021-12-20 16:53:10', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('100717380033495049', '<p>不报错了吧</p>\n<p>&nbsp;</p>', '测试一下标题', null, 'inherit', null, null, '', '100716409064701963', 'chapter', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2021-12-20 16:52:45', '192.168.1.23', '1', '2021-12-21 12:39:25', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('100717505548042250', null, '2021-12-20 16:53:14', null, 'inherit', null, null, '', '100716409064701963', 'chapter', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2021-12-20 16:53:15', '192.168.1.23', '1', '2021-12-20 20:28:49', '192.168.1.23', 'normal', '1');
-INSERT INTO `k_pubs` VALUES ('100784898597109765', '5个常用Java 代码混淆器 助你保护你的代码\nhttp://news.csdn.net/a/20090731/212891.html \n关键词：Java  | 感谢ydj9931的提供 | \n【CSDN 7月23日消息】从事Java编程的人都知道，可以通过逆向工程反编译得到Java程序的源代码，这种反编译工具之一就是JAD。因此，为保护我们的劳动 成果，尽可能给反编译人员制造障碍，我们可以使用Java Obfuscator（Java混淆器）保护Java的类文件。\n\nJava Obfuscator的原理就是将字节码转换为一个逻辑上的对等物，这种转换后的版本极难拆散。即使有人试图去反编译，过程将极其艰难复杂，并很难绕过转换后模糊晦涩的编码。主要的过程如下：\n\n用一个常规编译器（比如JDK）编译Java源代码运行混淆器，在受保护的环境下生成编译类文件。最后生成的会是一个不同的输出文档，也许扩展名也会不同。\n\n这个被重命名为.class file的文件在功能上与原字节码是对等的，由于虚拟机仍然可以对其进行解译，因此对性能不会产生影响。\n\n以下是一些可用来混淆（obfuscate）Java字节码的工具：\n\nZelix KlassMaster\n\nZelix KlassMaster是一款用Java写的实用工具，能读取和修改Java类文件，可以运行在任何支持1.1.6版Java虚拟机的平台上。\n下载：http://www.zdnetindia.com/downloads/info/898255.html\n\nCinnabar Canner\n\nCanner通过创建一个原生Windows可执行文件（EXE文件）保护你的代码不被逆向工程反编译，这个可执行文件包含了你的应用程序类和资源的全部加密版本，只有在被JVM调用到内存中时才处于非加密状态。', '测试信息发布-分类选择', null, 'publish', null, null, 'ceshixinxifabu-fenleixuanze', '0', 'book', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2021-12-20 21:21:02', '192.168.1.23', '1', '2021-12-20 21:21:02', '192.168.1.23', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('100784898597109765', '5个常用Java 代码混淆器 助你保护你的代码\nhttp://news.csdn.net/a/20090731/212891.html \n关键词：Java  | 感谢ydj9931的提供 | \n【CSDN 7月23日消息】从事Java编程的人都知道，可以通过逆向工程反编译得到Java程序的源代码，这种反编译工具之一就是JAD。因此，为保护我们的劳动 成果，尽可能给反编译人员制造障碍，我们可以使用Java Obfuscator（Java混淆器）保护Java的类文件。\n\nJava Obfuscator的原理就是将字节码转换为一个逻辑上的对等物，这种转换后的版本极难拆散。即使有人试图去反编译，过程将极其艰难复杂，并很难绕过转换后模糊晦涩的编码。主要的过程如下：\n\n用一个常规编译器（比如JDK）编译Java源代码运行混淆器，在受保护的环境下生成编译类文件。最后生成的会是一个不同的输出文档，也许扩展名也会不同。\n\n这个被重命名为.class file的文件在功能上与原字节码是对等的，由于虚拟机仍然可以对其进行解译，因此对性能不会产生影响。\n\n以下是一些可用来混淆（obfuscate）Java字节码的工具：\n\nZelix KlassMaster\n\nZelix KlassMaster是一款用Java写的实用工具，能读取和修改Java类文件，可以运行在任何支持1.1.6版Java虚拟机的平台上。\n下载：http://www.zdnetindia.com/downloads/info/898255.html\n\nCinnabar Canner\n\nCanner通过创建一个原生Windows可执行文件（EXE文件）保护你的代码不被逆向工程反编译，这个可执行文件包含了你的应用程序类和资源的全部加密版本，只有在被JVM调用到内存中时才处于非加密状态。', '测试信息发布-分类选择', null, 'publish', null, null, 'ceshixinxifabu-fenleixuanze', '0', 'book', '1533544727530094592', '0', null, '0', '0', '0', '20', '1', '2021-12-20 21:21:02', '192.168.1.23', '1', '2021-12-20 21:21:02', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('100785354299850760', '<p>内容和作品有一致的分类和标签。1</p>', '测试信息发布分类目录', null, 'inherit', null, null, null, '100784898597109765', 'chapter', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2021-12-20 21:22:51', '192.168.1.23', '1', '2021-12-23 11:55:16', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('100792307554107401', null, '2021-12-20 21:50:28', null, 'publish', null, null, null, '0', 'chapter', '93037725495246854', '0', null, '0', '0', '0', null, '1', '2021-12-20 21:50:29', '192.168.1.23', '1', '2021-12-20 21:50:29', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('100792492258672646', null, '2021-12-20 21:51:12', null, 'publish', null, null, null, '0', 'chapter', '93037725495246854', '0', null, '0', '0', '0', null, '1', '2021-12-20 21:51:13', '192.168.1.23', '1', '2021-12-20 21:51:13', '192.168.1.23', 'normal', '1');
@@ -1273,7 +1439,7 @@ INSERT INTO `k_pubs` VALUES ('249778132257259520', null, '2023-02-05 00:46:57', 
 INSERT INTO `k_pubs` VALUES ('249778133171617796', null, '2023-02-05 00:46:57', null, 'inherit', null, null, null, '249734249511043078', 'chapter', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-02-05 00:46:58', '192.168.1.23', '1', '2023-02-05 00:46:58', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('249778134123724800', null, '2023-02-05 00:46:57', null, 'inherit', null, null, null, '249734249511043078', 'chapter', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-02-05 00:46:58', '192.168.1.23', '1', '2023-02-05 00:46:58', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('249778135042277383', null, '2023-02-05 00:46:58', null, 'inherit', null, null, null, '249734249511043078', 'chapter', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-02-05 00:46:58', '192.168.1.23', '1', '2023-02-05 00:46:58', '192.168.1.23', 'normal', '1');
-INSERT INTO `k_pubs` VALUES ('252542677308588037', '<p>121sdssadasasd</p>', '测试信息发布是否正常', '撒旦发射点撒发射点发射点撒旦发射点撒旦飞洒地方', 'publish', null, null, 'ceshiinfo', '0', 'info', '1533544727530094592', '0', null, '1', '0', '0', '10', '1', '2023-02-12 15:52:16', '192.168.1.23', '1', '2023-02-17 17:12:25', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('252542677308588037', '<p>121sdssadasasd</p>', '测试信息发布是否正常', '撒旦发射点撒发射点发射点撒旦发射点撒旦飞洒地方', 'publish', null, null, 'ceshiinfo', '0', 'info', '1533544727530094592', '0', null, '1', '0', '0', '20', '1', '2023-02-12 15:52:16', '192.168.1.23', '1', '2023-02-17 17:12:25', '127.0.0.1', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('252924035583361031', null, '2023-02-13 17:07:39', null, 'inherit', null, null, null, '108315676512010250', 'chapter', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-02-13 17:07:39', '192.168.1.23', '1', '2023-02-13 17:07:39', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('254140838116507657', '<p>信息也可以富文本编辑信息也可以富文本编辑信息也可以富文本编辑信息也可以富文本编辑信息也可以富文本编辑信息也可以富文本编辑信息也可以富文本编辑信息也可以富文本编辑信息也可以富文本编辑信息也可以富文本编辑信息也可以富文本编辑信息也可以富文本编辑信息也可以富文本编辑信息也可以富文本编辑。</p>\n<p>这个信息涉及的美图如下：</p>\n<p><img src=\"http://localhost:8000/store/2023/02/17014501F5kvgzNi.jpg\" /></p>', '测试信息富文本编辑器', null, 'publish', null, null, 'ceshixinxifuwenbenbianjiqi', '0', 'info', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-02-17 01:42:48', '127.0.0.1', '1', '2023-02-17 01:45:24', '127.0.0.1', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('254141403579990027', null, 'file', null, 'inherit', null, null, null, '254140838116507657', 'attachment', '1533544727530094592', '0', 'image', '0', '0', '0', null, '1', '2023-02-17 01:45:02', '127.0.0.1', '1', '2023-02-17 01:45:02', '127.0.0.1', 'normal', '1');
@@ -1309,7 +1475,23 @@ INSERT INTO `k_pubs` VALUES ('254970117008048137', null, 'file', null, 'inherit'
 INSERT INTO `k_pubs` VALUES ('254970524639870981', null, 'file', null, 'inherit', null, null, null, '254429302993108996', 'attachment', '1533544727530094592', '0', 'image', '0', '0', '0', null, '1', '2023-02-19 08:39:40', '127.0.0.1', '1', '2023-02-19 08:39:40', '127.0.0.1', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('258055544652873737', '<p>雅迪M2电动车挺好的， 做工细致 ， 做工细致 ，做工用料足,属于老牌子！雅迪电动车m2质量价格方面还是不算贵的。我觉得雅迪M2真的好的，在众多品牌中选择了雅迪折叠电动车，收到货后发现这款车颜值较高，车子也比较好骑，挺好的代步工具！搞活动买的性价比不错，活动也给力，用优惠券后很划算的，大家可以入手的！雅迪电动车m2质量外形外观：外形比较小巧，很好看，黑色的很耐看 骑行体验：骑起来比较舒服，一般颠簸路也过滤的了，不错 车子质量：质量目前还是很OK的，可以载人，不费劲 电池续航：电池目前续航还可以，跑了七八十公里才耗电2格，而且不是满格电的状态下 适用场景：使用很方便，可以美团外卖，代驾，周边逛都很方便外形外观：外形比较小巧，很好看，黑色的很耐看 骑行体验：骑起来比较舒服，一般颠簸路也过滤的了，不错 车子质量：质量目前还是很OK的，可以载人，不费劲 电池续航：电池目前续航还可以，跑了七八十公里才耗电2格，而且不是满格电的状态下 适用场景：使用很方便，可以美团外卖，代驾，周边逛都很方便感谢您一如既往的支持，我们将不断完善，争取做的更好。</p>\n<p>仅接受同城自提。</p>\n<p><img src=\"http://localhost:8000/store/2023/02/27205856WE9XaoSI.png\" /></p>', '二手雅迪电动车M2电动两轮轻便摩托车60V20Ah电池 M2', null, 'publish', null, null, 'ddc-yd', '0', 'info', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-02-27 20:58:26', '127.0.0.1', '1', '2023-02-27 20:58:58', '127.0.0.1', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('258055671857725442', null, 'file', null, 'inherit', null, null, null, '258055544652873737', 'attachment', '1533544727530094592', '0', 'image', '0', '0', '0', null, '1', '2023-02-27 20:58:57', '127.0.0.1', '1', '2023-02-27 20:58:57', '127.0.0.1', 'normal', '1');
-INSERT INTO `k_pubs` VALUES ('258421466089570306', '<p>121212121</p>\n<p>&nbsp;</p>', '测试子找父查询算法', null, 'publish', null, null, '', '0', 'info', '1533544727530094592', '0', null, '0', '0', '0', '30', '1', '2023-02-28 21:12:29', '127.0.0.1', '1', '2023-02-28 21:12:34', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('258421466089570306', '<p>121212121</p>\n<p>&nbsp;</p>\n<p><img src=\"http://localhost:8000\\store/2023/04/10204157JF8oGZrp.jpg\" /></p>', '测试子找父查询算法', null, 'publish', null, null, '', '0', 'info', '1533544727530094592', '0', null, '0', '0', '0', '40', '1', '2023-02-28 21:12:29', '127.0.0.1', '1', '2023-04-10 20:42:00', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('273271696467345416', null, 'file', null, 'inherit', null, null, null, '258421466089570306', 'attachment', '1533544727530094592', '0', 'image', '0', '0', '0', null, '1', '2023-04-10 20:42:00', '127.0.0.1', '1', '2023-04-10 20:42:00', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('273282705001201672', '<p><img src=\"http://localhost:8000/store/2023/04/10212727gnPDADcl.jpg\" width=\"1166\" height=\"656\" /></p>\n<p><img src=\"http://localhost:8000/store/2023/04/11001601HXqz8nFs.jpg\" width=\"1166\" height=\"656\" /></p>', 'WLDOS云物互联支撑平台及其内容付费系统V1.9.2升级优化日志', null, 'publish', null, null, 'WLDOSyunwuhulianzhichengpingtaijiqineirongfufeixitongV1.9.2shengjiyouhuarizhi', '0', 'post', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-04-10 21:25:44', '127.0.0.1', '1', '2023-04-11 00:16:10', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('273283145633808395', null, 'file', null, 'inherit', null, null, null, '273282705001201672', 'attachment', '1533544727530094592', '0', 'image', '0', '0', '0', null, '1', '2023-04-10 21:27:29', '127.0.0.1', '1', '2023-04-10 21:27:29', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('273284298622812165', '<p>这是内容。。。</p>\n<p><img src=\"http://localhost:8000/store/2023/04/1100121345J8izUe.jpg\" /></p>', 'WLDOS云物互联支撑平台及其内容付费系统V1.9.2预览版发行', null, 'publish', null, null, 'WLDOSyunwuhulianzhichengpingtaijiqineirongfufeixitongV1.9.2yulanbanfaxing', '0', 'post', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-04-10 21:32:04', '127.0.0.1', '1', '2023-04-11 00:12:16', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('273324609818509320', null, 'file', null, 'inherit', null, null, null, '273284298622812165', 'attachment', '1533544727530094592', '0', 'image', '0', '0', '0', null, '1', '2023-04-11 00:12:15', '127.0.0.1', '1', '2023-04-11 00:12:15', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('273324739959373833', null, '测试自动刷新列表', null, 'publish', null, null, null, '0', 'post', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-04-11 00:12:46', '127.0.0.1', '1', '2023-04-11 00:12:46', '127.0.0.1', 'deleted', '1');
+INSERT INTO `k_pubs` VALUES ('273324895060541440', null, '测试自动刷新列表1111', null, 'publish', null, null, null, '0', 'post', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-04-11 00:13:23', '127.0.0.1', '1', '2023-04-11 00:13:23', '127.0.0.1', 'deleted', '1');
+INSERT INTO `k_pubs` VALUES ('273325567378112512', null, 'file', null, 'inherit', null, null, null, '273282705001201672', 'attachment', '1533544727530094592', '0', 'image', '0', '0', '0', null, '1', '2023-04-11 00:16:03', '127.0.0.1', '1', '2023-04-11 00:16:03', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('273326386701844482', null, '测试自动刷新列表11112222', null, 'publish', null, null, null, '0', 'book', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-04-11 00:19:19', '127.0.0.1', '1', '2023-04-11 00:19:19', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('273330019606642693', null, '测试自动刷新列表111122224444', null, 'publish', null, null, null, '0', 'post', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-04-11 00:33:45', '127.0.0.1', '1', '2023-04-11 00:33:45', '127.0.0.1', 'deleted', '1');
+INSERT INTO `k_pubs` VALUES ('273330687083986947', null, '测试自动刷新列表1111222244445555', null, 'publish', null, null, null, '0', 'post', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-04-11 00:36:24', '127.0.0.1', '1', '2023-04-11 00:36:24', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('273331667833896967', null, '2023-04-11 00:40:17', null, 'inherit', null, null, null, '273326386701844482', 'chapter', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-04-11 00:40:18', '127.0.0.1', '1', '2023-04-11 00:40:18', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('273332010588225541', null, '测试自动刷新列表1111', null, 'publish', null, null, null, '0', 'post', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-04-11 00:41:40', '127.0.0.1', '1', '2023-04-11 00:41:40', '127.0.0.1', 'deleted', '1');
+INSERT INTO `k_pubs` VALUES ('273332717907263494', null, '测试自动刷新列表11118888', null, 'publish', null, null, null, '0', 'post', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-04-11 00:44:28', '127.0.0.1', '1', '2023-04-11 00:44:28', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('273333066919493642', null, '测试自动刷新列表', null, 'publish', null, null, null, '0', 'post', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-04-11 00:45:51', '127.0.0.1', '1', '2023-04-11 00:45:51', '127.0.0.1', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('273333205809676298', '<p>这是内容。</p>\n<p>这是内容内容。</p>', '你好这是标题', null, 'inherit', null, null, 'ni\'h', '273326386701844482', 'chapter', '1533544727530094592', '0', null, '0', '0', '0', null, '1', '2023-04-11 00:46:25', '127.0.0.1', '1', '2023-04-11 00:46:41', '127.0.0.1', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1519009285308858375', '<p>你好n21</p>', '2021-06-23 16:00:351224你好1我们1223吃了没223', null, null, null, null, null, '25', null, '1533544727530094592', null, null, '0', '0', '0', null, '0', '2021-06-23 16:00:35', '127.0.0.1', '1', '2021-06-24 10:02:09', '127.0.0.1', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1519009335221075974', '<p>干点什么呢，有时候会不知道感受。</p><p>下面我们就看一下吧。</p><p>效果不错啊。</p><p>这是什么神能力。</p><p><br data-mce-bogus=\"1\"></p>', '2021-06-23 16:00:47', null, null, null, null, null, '25', null, '1533544727530094592', null, null, '0', '0', '0', null, '0', '2021-06-23 16:00:47', '127.0.0.1', '1', '2021-06-24 10:46:00', '127.0.0.1', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1519009343114756104', '<p>121334你好11</p>', '2021-06-23 16:00:4漂亮一下', null, 'in_review', null, null, null, '25', null, '1533544727530094592', null, null, '0', '0', '0', null, '0', '2021-06-23 16:00:49', '127.0.0.1', '1', '2021-06-25 16:13:54', '127.0.0.1', 'normal', '1');
@@ -1422,7 +1604,7 @@ INSERT INTO `k_pubs` VALUES ('1525836857233555464', null, '2021-07-12 12:10:55',
 INSERT INTO `k_pubs` VALUES ('1525836858034667529', null, '2021-07-12 12:10:55', null, 'inherit', null, null, null, '1524911615640256512', 'chapter', '1533544727530094592', null, null, '0', '0', '0', null, '1', '2021-07-12 12:10:56', '192.168.1.23', '1', '2021-07-12 12:10:56', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1525843814879248388', '你的各种简介，很长很长的简介。如果你可以，可以选择富文本编辑模式，录入图文并茂的作品详情宣传海报。你可以随心驰骋，这是你的地盘！', '你的作品你的内容你的everything', null, 'publish', null, null, null, '0', 'book', '1533544727530094592', null, null, '0', '0', '0', null, '1', '2021-07-12 12:38:34', '192.168.1.23', '1', '2021-07-12 12:38:34', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1525843966499143682', '<p><img src=\"http://192.168.1.23:8088/store/202107/12123954phlxk42c.jpg\" width=\"350\" height=\"258\" /></p>\n<h3>两条傻狗的日常</h3>\n<p><video style=\"width: 602px; height: 301px;\" src=\"http://192.168.1.23:8088/store/202107/12131413BvKthFFT.mp4\" controls=\"controls\" width=\"602\" height=\"301\"> </video></p>\n<p><strong>摸鱼番外篇</strong></p>\n<p>赋诗一首：</p>\n<h1>《滕王阁序》</h1>\n<p id=\"body_p\" class=\"poem-detail-main-text\"><span id=\"body_1_0\"><span class=\"body-zhushi-span\">&nbsp; &nbsp; &nbsp;<span style=\"color: #e03e2d;\"> 豫章</span></span><span style=\"color: #e03e2d;\"><span class=\"body-zhushi-span\">故</span>郡，</span></span><span style=\"color: #e03e2d;\"><span id=\"body_1_1\"><span class=\"body-zhushi-span\">洪都</span>新府。</span><span id=\"body_1_2\"><span class=\"body-zhushi-span\">星分翼轸</span>，</span><span id=\"body_1_3\">地接<span class=\"body-zhushi-span\">衡</span><span class=\"body-zhushi-span\">庐</span>。</span><span id=\"body_1_4\">襟<span class=\"body-zhushi-span\">三江</span>而<span class=\"body-zhushi-span\">带</span>五湖，</span><span id=\"body_1_5\">控<span class=\"body-zhushi-span\">蛮荆</span>而<span class=\"body-zhushi-span\">引</span>瓯越。</span><span id=\"body_1_6\"><span class=\"body-zhushi-span\">物华天宝</span>，</span><span id=\"body_1_7\"><span class=\"body-zhushi-span\">龙光射牛斗之墟</span>；</span><span id=\"body_1_8\">人<span class=\"body-zhushi-span\">杰</span>地<span class=\"body-zhushi-span\">灵</span>，</span><span id=\"body_1_9\"><span class=\"body-zhushi-span\">徐孺</span>下陈蕃之榻。</span><span id=\"body_1_10\"><span class=\"body-zhushi-span\">雄</span><span class=\"body-zhushi-span\">州</span>雾列，</span><span id=\"body_1_11\">俊<span class=\"body-zhushi-span\">采</span>星驰。</span><span id=\"body_1_12\">台隍<span class=\"body-zhushi-span\">枕</span>夷夏之交，</span><span id=\"body_1_13\">宾主尽<span class=\"body-zhushi-span\">东南之美</span>。</span><span id=\"body_1_14\"><span class=\"body-zhushi-span\">都督</span><span class=\"body-zhushi-span\">阎公</span>之雅望，</span><span id=\"body_1_15\"><span class=\"body-zhushi-span\">棨戟</span><span class=\"body-zhushi-span\">遥临</span>；</span><span id=\"body_1_16\"><span class=\"body-zhushi-span\">宇文新州</span>之<span class=\"body-zhushi-span\">懿范</span>，</span><span id=\"body_1_17\"><span class=\"body-zhushi-span\">襜帷</span><span class=\"body-zhushi-span\">暂驻</span>。</span><span id=\"body_1_18\"><span class=\"body-zhushi-span\">十旬休假</span>，</span><span id=\"body_1_19\"><span class=\"body-zhushi-span\">胜友</span>如云；</span><span id=\"body_1_20\">千里逢迎，</span><span id=\"body_1_21\">高朋满座。</span><span id=\"body_1_22\"><span class=\"body-zhushi-span\">腾蛟起凤</span>，</span><span id=\"body_1_23\"><span class=\"body-zhushi-span\">孟学士</span>之<span class=\"body-zhushi-span\">词宗</span>；</span><span id=\"body_1_24\"><span class=\"body-zhushi-span\">紫电青霜</span>，</span><span id=\"body_1_25\"><span class=\"body-zhushi-span\">王将军</span>之<span class=\"body-zhushi-span\">武库</span>。</span><span id=\"body_1_26\"><span class=\"body-zhushi-span\">家君作宰</span>，</span><span id=\"body_1_27\"><span class=\"body-zhushi-span\">路出名区</span>；</span><span id=\"body_1_28\">童子何知，</span><span id=\"body_1_29\">躬逢<span class=\"body-zhushi-span\">胜</span>饯。</span></span></p>\n<p id=\"body_p\" class=\"poem-detail-main-text\"><span id=\"body_2_0\">&nbsp; &nbsp; &nbsp; <span style=\"text-decoration: underline;\">时<span class=\"body-zhushi-span\">维</span>九月，</span></span><span style=\"text-decoration: underline;\"><span id=\"body_2_1\"><span class=\"body-zhushi-span\">序</span>属<span class=\"body-zhushi-span\">三秋</span>。</span><span id=\"body_2_2\"><span class=\"body-zhushi-span\">潦水</span>尽而寒潭清，</span><span id=\"body_2_3\">烟光凝而暮山紫。</span><span id=\"body_2_4\"><span class=\"body-zhushi-span\">俨</span><span class=\"body-zhushi-span\">骖騑</span>于<span class=\"body-zhushi-span\">上路</span>，</span><span id=\"body_2_5\"><span class=\"body-zhushi-span\">访</span>风景于<span class=\"body-zhushi-span\">崇阿</span>；</span><span id=\"body_2_6\">临帝子之<span class=\"body-zhushi-span\">长洲</span>，</span><span id=\"body_2_7\">得天人之<span class=\"body-zhushi-span\">旧馆</span>。</span><span id=\"body_2_8\"><span class=\"body-zhushi-span\">层</span>峦耸翠，</span><span id=\"body_2_9\"><span class=\"body-zhushi-span\">上</span>出重霄；</span><span id=\"body_2_10\"><span class=\"body-zhushi-span\">飞阁流丹</span>，</span><span id=\"body_2_11\">下<span class=\"body-zhushi-span\">临</span>无地。</span><span id=\"body_2_12\"><span class=\"body-zhushi-span\">鹤汀凫渚</span>，</span><span id=\"body_2_13\">穷岛屿之<span class=\"body-zhushi-span\">萦回</span>；</span><span id=\"body_2_14\">桂殿兰宫，</span><span id=\"body_2_15\"><span class=\"body-zhushi-span\">即冈峦之体势</span>。</span></span></p>\n<p id=\"body_p\" class=\"poem-detail-main-text\"><span id=\"body_3_0\"><span class=\"body-zhushi-span\">&nbsp; &nbsp; &nbsp; &nbsp;<strong>披</strong></span><strong><span class=\"body-zhushi-span\">绣闼</span>，</strong></span><strong><span id=\"body_3_1\">俯<span class=\"body-zhushi-span\">雕甍</span>，</span><span id=\"body_3_2\">山原<span class=\"body-zhushi-span\">旷</span>其<span class=\"body-zhushi-span\">盈视</span>，</span><span id=\"body_3_3\">川泽<span class=\"body-zhushi-span\">纡</span>其<span class=\"body-zhushi-span\">骇瞩</span>。</span><span id=\"body_3_4\"><span class=\"body-zhushi-span\">闾阎</span><span class=\"body-zhushi-span\">扑</span>地，</span><span id=\"body_3_5\"><span class=\"body-zhushi-span\">钟鸣鼎食</span>之家；</span><span id=\"body_3_6\"><span class=\"body-zhushi-span\">舸</span>舰<span class=\"body-zhushi-span\">弥</span>津，</span><span id=\"body_3_7\"><span class=\"body-zhushi-span\">青雀黄龙</span>之<span class=\"body-zhushi-span\">舳</span>。</span><span id=\"body_3_8\">云<span class=\"body-zhushi-span\">销</span>雨<span class=\"body-zhushi-span\">霁</span>，</span><span id=\"body_3_9\"><span class=\"body-zhushi-span\">彩</span>彻<span class=\"body-zhushi-span\">区</span>明。</span><span id=\"body_3_10\">落霞与孤鹜<span class=\"body-zhushi-span\">齐</span>飞，</span><span id=\"body_3_11\">秋水共长天一色。</span><span id=\"body_3_12\">渔舟唱晚，</span><span id=\"body_3_13\">响<span class=\"body-zhushi-span\">穷</span><span class=\"body-zhushi-span\">彭蠡</span>之滨；</span><span id=\"body_3_14\">雁阵惊寒，</span><span id=\"body_3_15\">声断<span class=\"body-zhushi-span\">衡阳</span>之<span class=\"body-zhushi-span\">浦</span>。</span></strong></p>\n<p id=\"body_p\" class=\"poem-detail-main-text\"><span id=\"body_4_0\"><span class=\"body-zhushi-span\">&nbsp; &nbsp; &nbsp; &nbsp;<em>遥</em></span><em>襟<span class=\"body-zhushi-span\">甫</span>畅，</em></span><em><span id=\"body_4_1\">逸<span class=\"body-zhushi-span\">兴</span><span class=\"body-zhushi-span\">遄</span>飞。</span><span id=\"body_4_2\"><span class=\"body-zhushi-span\">爽籁</span>发而清风生，</span><span id=\"body_4_3\">纤歌凝而白云<span class=\"body-zhushi-span\">遏</span>。</span><span id=\"body_4_4\"><span class=\"body-zhushi-span\">睢园绿竹</span>，</span><span id=\"body_4_5\">气<span class=\"body-zhushi-span\">凌</span><span class=\"body-zhushi-span\">彭泽</span>之樽；</span><span id=\"body_4_6\"><span class=\"body-zhushi-span\">邺水</span><span class=\"body-zhushi-span\">朱华</span>，</span><span id=\"body_4_7\"><span class=\"body-zhushi-span\">光照临川之笔</span>。</span><span id=\"body_4_8\"><span class=\"body-zhushi-span\">四美</span>具，</span><span id=\"body_4_9\"><span class=\"body-zhushi-span\">二难</span>并。</span><span id=\"body_4_10\">穷<span class=\"body-zhushi-span\">睇眄</span>于<span class=\"body-zhushi-span\">中天</span>，</span><span id=\"body_4_11\">极娱游于暇日。</span><span id=\"body_4_12\">天高地<span class=\"body-zhushi-span\">迥</span>，</span><span id=\"body_4_13\">觉<span class=\"body-zhushi-span\">宇宙</span>之无穷；</span><span id=\"body_4_14\">兴尽<span class=\"body-zhushi-span\">悲</span>来，</span><span id=\"body_4_15\">识<span class=\"body-zhushi-span\">盈虚</span>之有<span class=\"body-zhushi-span\">数</span>。</span><span id=\"body_4_16\">望长安于日下，</span><span id=\"body_4_17\">目<span class=\"body-zhushi-span\">吴会</span>于云间。</span><span id=\"body_4_18\">地势极而<span class=\"body-zhushi-span\">南溟</span>深，</span><span id=\"body_4_19\"><span class=\"body-zhushi-span\">天柱</span>高而<span class=\"body-zhushi-span\">北辰</span>远。</span><span id=\"body_4_20\"><span class=\"body-zhushi-span\">关山</span><span class=\"body-zhushi-span\">难</span>越，</span><span id=\"body_4_21\">谁悲<span class=\"body-zhushi-span\">失路</span>之人？</span><span id=\"body_4_22\"><span class=\"body-zhushi-span\">萍水相逢</span>，</span><span id=\"body_4_23\">尽是他乡之客。</span><span id=\"body_4_24\">怀<span class=\"body-zhushi-span\">帝阍</span>而<span class=\"body-zhushi-span\">不</span>见，</span><span id=\"body_4_25\">奉宣室以何年？</span></em></p>\n<p id=\"body_p\" class=\"poem-detail-main-text\"><span id=\"body_5_0\">&nbsp; &nbsp; &nbsp; &nbsp;<span style=\"font-family: \'comic sans ms\', sans-serif;\">嗟乎！</span></span><span style=\"font-family: \'comic sans ms\', sans-serif;\"><span id=\"body_5_1\">时运<span class=\"body-zhushi-span\">不齐</span>，</span><span id=\"body_5_2\"><span class=\"body-zhushi-span\">命途</span>多舛。</span><span id=\"body_5_3\"><span class=\"body-zhushi-span\">冯唐易老</span>，</span><span id=\"body_5_4\"><span class=\"body-zhushi-span\">李广难封</span>。</span><span id=\"body_5_5\"><span class=\"body-zhushi-span\">屈贾谊于长沙</span>，</span><span id=\"body_5_6\">非无<span class=\"body-zhushi-span\">圣主</span>；</span><span id=\"body_5_7\">窜<span class=\"body-zhushi-span\">梁鸿</span>于海曲，</span><span id=\"body_5_8\">岂乏<span class=\"body-zhushi-span\">明时</span>？</span><span id=\"body_5_9\">所赖君子见<span class=\"body-zhushi-span\">机</span>，</span><span id=\"body_5_10\"><span class=\"body-zhushi-span\">达人知命</span>。</span><span id=\"body_5_11\"><span class=\"body-zhushi-span\">老当益壮</span>，</span><span id=\"body_5_12\">宁移白首之心？</span><span id=\"body_5_13\">穷且益坚，</span><span id=\"body_5_14\">不<span class=\"body-zhushi-span\">坠</span><span class=\"body-zhushi-span\">青云之志</span>。</span><span id=\"body_5_15\"><span class=\"body-zhushi-span\">酌贪泉而觉爽</span>，</span><span id=\"body_5_16\"><span class=\"body-zhushi-span\">处涸辙</span>以犹欢。</span><span id=\"body_5_17\">北海虽赊，</span><span id=\"body_5_18\">扶摇可接；</span><span id=\"body_5_19\">东隅已逝，</span><span id=\"body_5_20\">桑榆非晚。</span><span id=\"body_5_21\"><span class=\"body-zhushi-span\">孟尝</span>高洁，</span><span id=\"body_5_22\">空余报国之情；</span><span id=\"body_5_23\"><span class=\"body-zhushi-span\">阮籍</span>猖狂，</span><span id=\"body_5_24\">岂效穷途之哭！</span></span></p>\n<p id=\"body_p\" class=\"poem-detail-main-text\"><span id=\"body_6_0\">&nbsp; &nbsp; &nbsp; <span style=\"font-family: \'arial black\', sans-serif;\">&nbsp;<span style=\"font-family: arial, helvetica, sans-serif;\">勃，</span></span></span><span style=\"font-family: arial, helvetica, sans-serif;\"><span id=\"body_6_1\"><span class=\"body-zhushi-span\">三尺</span><span class=\"body-zhushi-span\">微命</span>，</span><span id=\"body_6_2\"><span class=\"body-zhushi-span\">一介</span>书生。</span><span id=\"body_6_3\">无路请缨，</span><span id=\"body_6_4\">等<span class=\"body-zhushi-span\">终军</span>之弱冠；</span><span id=\"body_6_5\">有怀<span class=\"body-zhushi-span\">投笔</span>，</span><span id=\"body_6_6\">慕<span class=\"body-zhushi-span\">宗悫</span>之长风。</span><span id=\"body_6_7\">舍<span class=\"body-zhushi-span\">簪笏</span>于<span class=\"body-zhushi-span\">百龄</span>，</span><span id=\"body_6_8\"><span class=\"body-zhushi-span\">奉晨昏</span>于万里。</span><span id=\"body_6_9\"><span class=\"body-zhushi-span\">非谢家之宝树</span>，</span><span id=\"body_6_10\"><span class=\"body-zhushi-span\">接孟氏之芳邻</span>。</span><span id=\"body_6_11\">他日趋庭，</span><span id=\"body_6_12\">叨陪鲤对；</span><span id=\"body_6_13\">今兹<span class=\"body-zhushi-span\">捧袂</span>，</span><span id=\"body_6_14\"><span class=\"body-zhushi-span\">喜托龙门</span>。</span><span id=\"body_6_15\">杨意不逢，</span><span id=\"body_6_16\">抚凌云而自惜；</span><span id=\"body_6_17\">钟期既遇，</span><span id=\"body_6_18\">奏流水以何惭？</span></span></p>\n<p id=\"body_p\" class=\"poem-detail-main-text\"><span id=\"body_7_0\">&nbsp;<span style=\"background-color: #f1c40f;\"> &nbsp; &nbsp; &nbsp;呜乎！</span></span><span style=\"background-color: #f1c40f;\"><span id=\"body_7_1\">胜地不<span class=\"body-zhushi-span\">常</span>，</span><span id=\"body_7_2\">盛筵难<span class=\"body-zhushi-span\">再</span>；</span><span id=\"body_7_3\"><span class=\"body-zhushi-span\">兰亭</span>已矣，</span><span id=\"body_7_4\"><span class=\"body-zhushi-span\">梓泽</span>丘墟。</span><span id=\"body_7_5\"><span class=\"body-zhushi-span\">临别赠言</span>，</span><span id=\"body_7_6\">幸承恩于伟饯；</span><span id=\"body_7_7\">登高作赋，</span><span id=\"body_7_8\">是所望于群公。</span><span id=\"body_7_9\">敢竭鄙怀，</span><span id=\"body_7_10\"><span class=\"body-zhushi-span\">恭疏短引</span>；</span><span id=\"body_7_11\"><span class=\"body-zhushi-span\">一言均赋</span>，</span><span id=\"body_7_12\"><span class=\"body-zhushi-span\">四韵俱成</span>。</span><span id=\"body_7_13\">请洒潘江，</span><span id=\"body_7_14\">各倾陆海云尔：</span></span></p>\n<p id=\"body_p\" class=\"poem-detail-main-text\"><span style=\"color: #b96ad9;\"><span id=\"body_8_0\">滕王高阁临江<span class=\"body-zhushi-span\">渚</span>，</span><span id=\"body_8_1\">佩玉鸣鸾罢歌舞。</span></span></p>\n<p id=\"body_p\" class=\"poem-detail-main-text\"><span style=\"color: #b96ad9;\"><span id=\"body_9_0\">画栋朝飞南浦云，</span><span id=\"body_9_1\">珠帘暮卷西山雨。</span></span></p>\n<p id=\"body_p\" class=\"poem-detail-main-text\"><span style=\"color: #b96ad9;\"><span id=\"body_10_0\">闲云潭影日悠悠，</span><span id=\"body_10_1\">物换星移几度秋。</span></span></p>\n<p id=\"body_p\" class=\"poem-detail-main-text\"><span style=\"color: #b96ad9;\"><span id=\"body_11_0\">阁中帝子今何在？</span><span id=\"body_11_1\">槛外长江空自流。</span></span></p>\n<p class=\"poem-detail-main-text\">&nbsp;</p>', '这是第一篇你想写点啥发点啥你随意', null, 'inherit', null, null, null, '1525843814879248388', 'chapter', '1533544727530094592', null, null, '1', '0', '0', null, '1', '2021-07-12 12:39:10', '192.168.1.23', '1', '2021-07-22 13:25:37', '192.168.1.23', 'normal', '1');
-INSERT INTO `k_pubs` VALUES ('1527684704723714055', 'wldos是一个原生云平台，从冗繁项目实践中精简优化而来，面向世界，面向未来，开放自由。', 'wldos开发历程', null, 'publish', null, null, null, '0', 'book', '1533544727530094592', null, null, '8', '0', '0', '60', '1', '2021-07-17 14:33:37', '192.168.1.23', '1', '2021-07-17 14:33:37', '192.168.1.23', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('1527684704723714055', 'wldos是一个原生云平台，从冗繁项目实践中精简优化而来，面向世界，面向未来，开放自由。', 'wldos开发历程', null, 'publish', null, null, null, '0', 'book', '1533544727530094592', null, null, '8', '0', '0', '70', '1', '2021-07-17 14:33:37', '192.168.1.23', '1', '2021-07-17 14:33:37', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1527685691383398407', '<p><img src=\"http://192.168.1.23:8088/store/202107/22214141cU3rwzCu.png\" width=\"966\" height=\"750\" /></p>\n<p><img src=\"http://192.168.1.23:8088/store/202107/22215202ffH6nuPK.png\" width=\"970\" height=\"843\" /></p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>', '2021-07-17 14:37:31', null, 'inherit', null, null, null, '1527684704723714055', 'chapter', '1533544727530094592', null, null, '0', '0', '0', null, '1', '2021-07-17 14:37:32', '192.168.1.23', '1', '2021-07-22 21:53:25', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1527695423368249352', '<p>WLDOS的后端采用spring boot2.4.6框架，立足于成熟平台的稳定可靠，不盲从不成熟的解决方案和技术，在spring boot框架的基础上做了浅层封装，根据研发者15年的开发经验独辟蹊径、规避传统模式弊端，真正打造了一款老少皆宜的开发框架，开箱即用，无缝迁移。</p>\n<p>持久层采用了spring-data-jdbc框架，并做了深度封装，既支持类jpa的数据库编程，也支持传统jdbc的方式访问数据库，但是封装规避了传统jdbc的痛点，同时不失jdbc的高性能，对诸如树状格式数据提供了jdbc级的原生支持，开箱即用，不管哪种方式都能让你体会到超越mybaties plus的开发体验。</p>\n<p>既然不要过度配置，本框架也做了大量支撑，你不需要给每个实体写mybaties那可恶的xml mapper，也不需要配置那个恶心的yml，只需要回归到最简单的开始，用最简洁的方式实现最复杂的业务，对于标准实体和其子集的VO，你甚至不需要再造任何操作数据库的轮子，框架已经集成了，你需要的只是声明相关的接口或者实现类。</p>\n<p>WLDOS原生实现了互联网运营模式，多租户、多应用和多资源支持，支持多场景合并管理，甚至支持多域名的绑定，真正实现了一套系统解决所有问题，这已经不是一个简单的快速开发平台，而是一个随时准备拥抱任何业务的支撑系统。</p>\n<p><img src=\"http://192.168.1.23:8088/2021/07/xynp.jpg\" alt=\"xynp\" width=\"813\" height=\"759\" /></p>\n<p><img src=\"http://192.168.1.23:8088/2021/07/xxtx.jpg\" alt=\"信息发布\" width=\"802\" height=\"704\" /></p>', 'wldos开发历程简介', null, 'inherit', null, null, null, '1527684704723714055', 'chapter', '1533544727530094592', null, null, '0', '0', '0', null, '1', '2021-07-17 15:16:12', '192.168.1.23', '1', '2021-07-18 00:01:32', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1529498008651743234', null, '2021-07-22 14:39:01', null, 'inherit', null, null, null, '1525843814879248388', 'chapter', '1533544727530094592', null, null, '0', '0', '0', null, '1', '2021-07-22 14:39:02', '192.168.1.23', '1', '2021-07-22 14:39:02', '192.168.1.23', 'normal', '1');
@@ -1472,9 +1654,9 @@ INSERT INTO `k_pubs` VALUES ('1529498120195063808', null, '2021-07-22 14:39:28',
 INSERT INTO `k_pubs` VALUES ('1531257784574328835', '1234', '测试一下标题', null, 'publish', null, null, null, '0', 'book', '1533544727530094592', null, null, '2', '0', '0', null, '1', '2021-07-27 11:11:45', '192.168.1.23', '1', '2021-07-27 11:11:45', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1538942586760904711', '<p>据国家卫健委网站消息，8月16日0&mdash;24时，31个省（自治区、直辖市）和新疆生产建设兵团报告新增确诊病例42例，其中境外输入病例36例（云南15例，广东9例，上海7例，广西2例，山东1例，四川1例，陕西1例），本土病例6例（江苏3例，湖北3例）；无新增死亡病例；新增疑似病例1例，为境外输入病例（在上海）。</p>\n<p>当日新增治愈出院病例52例，解除医学观察的密切接触者2735人，重症病例较前一日减少3例。</p>\n<p>境外输入现有确诊病例762例（其中重症病例10例），现有疑似病例1例。累计确诊病例7948例，累计治愈出院病例7186例，无死亡病例。</p>\n<p>截至8月16日24时，据31个省（自治区、直辖市）和新疆生产建设兵团报告，现有确诊病例1928例（其中重症病例67例），累计治愈出院病例87908例，累计死亡病例4636例，累计报告确诊病例94472例，现有疑似病例1例。累计追踪到密切接触者1151965人，尚在医学观察的密切接触者44471人。</p>\n<p>31个省（自治区、直辖市）和新疆生产建设兵团报告新增无症状感染者17例（均为境外输入）；当日转为确诊病例1例（为境外输入）；当日解除医学观察16例（境外输入15例）；尚在医学观察的无症状感染者495例（境外输入393例）。</p>\n<p>累计收到港澳台地区通报确诊病例27961例。其中，香港特别行政区12036例（出院11750例，死亡212例），澳门特别行政区63例（出院57例），台湾地区15862例（出院13178例，死亡821例）。</p>\n<p>&nbsp;</p>', '国家卫健委：31省份新增本土确诊6例，其中江苏3例、湖北3例', null, 'inherit', null, null, null, '1531257784574328835', 'chapter', '1533544727530094592', null, null, '0', '0', '0', null, '1', '2021-08-17 16:08:25', '192.168.1.23', '1', '2021-08-17 16:09:34', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1538942961920425988', null, '2021-08-17 16:09:54', null, 'inherit', null, null, null, '1531257784574328835', 'chapter', '1533544727530094592', null, null, '0', '0', '0', null, '1', '2021-08-17 16:09:54', '192.168.1.23', '1', '2021-08-17 16:09:54', '192.168.1.23', 'normal', '1');
-INSERT INTO `k_pubs` VALUES ('1541768862404100102', 'WLDOS是World operation system或者World open system的缩写，表示驱动世界的开放系统，我们的理念是简化世界的复杂度，用一套系统协助解决所有问题。WLDOS是一个类SaaS(软件即服务)的开发平台，同时也是一个准系统，支持快速展开二次开发实现符合互联网需求的软件平台。\nWLDOS支持多租户架构，有符合RBAC的权限体系设置，前后端分离，无状态服务，支持单实例部署，也支持多实例部署，自带文件服务方便图片、多媒体等附件的上传下载。\n\nWLDOS的前端采用react框架，在Ant design pro v4.5的基础上做深度定制，响应式布局，原生支持全终端浏览。\n\nWLDOS的后端采用spring boot2.4.6框架，立足于成熟平台的稳定可靠，不盲从不成熟的解决方案和技术，在spring boot框架的基础上做了浅层封装，根据研发者多年的开发经验独辟蹊径、规避传统模式弊端，真正打造了一款老少皆宜的开发框架，开箱即用，无缝迁移。', ' Java语言开发的SaaS版前后端分离开发平台WLDOS', null, 'publish', null, null, ' JavayuyankaifadeSaaSbanqianhouduanfenlikaifapingtaiWLDOS', '0', 'book', '1533544727530094592', null, null, '0', '0', '0', '230', '1', '2021-08-25 11:19:01', '192.168.1.23', '1', '2021-12-20 14:44:06', '192.168.1.23', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('1541768862404100102', 'WLDOS是World operation system或者World open system的缩写，表示驱动世界的开放系统，我们的理念是简化世界的复杂度，用一套系统协助解决所有问题。WLDOS是一个类SaaS(软件即服务)的开发平台，同时也是一个准系统，支持快速展开二次开发实现符合互联网需求的软件平台。\nWLDOS支持多租户架构，有符合RBAC的权限体系设置，前后端分离，无状态服务，支持单实例部署，也支持多实例部署，自带文件服务方便图片、多媒体等附件的上传下载。\n\nWLDOS的前端采用react框架，在Ant design pro v4.5的基础上做深度定制，响应式布局，原生支持全终端浏览。\n\nWLDOS的后端采用spring boot2.4.6框架，立足于成熟平台的稳定可靠，不盲从不成熟的解决方案和技术，在spring boot框架的基础上做了浅层封装，根据研发者多年的开发经验独辟蹊径、规避传统模式弊端，真正打造了一款老少皆宜的开发框架，开箱即用，无缝迁移。', ' Java语言开发的SaaS版前后端分离开发平台WLDOS', null, 'publish', null, null, ' JavayuyankaifadeSaaSbanqianhouduanfenlikaifapingtaiWLDOS', '0', 'book', '1533544727530094592', null, null, '0', '0', '0', '230', '1', '2021-08-25 11:19:01', '192.168.1.23', '1', '2023-04-10 20:54:19', '127.0.0.1', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1541803026658541572', '<h4>介绍</h4>\n<p>WLDOS是一款互联网开放运营平台，独特的轻量级企业业务中台架构，可以实现一租多域的多租、多域SaaS，本项目目前开发中，敬请期待。<br />WLDOS开发平台，基于springboot实现轻量级快速开发框架，SaaS应用架构。默认支持多租户运行模式，同时支持关闭以单租户模式运行。默认单实例运行，在分布式部署方面支持融入serviceMesh架构或者传统中心化分布式架构。</p>\n<h4><a id=\"关于发音\" class=\"anchor\" href=\"https://www.wldos.com/#%E5%85%B3%E4%BA%8E%E5%8F%91%E9%9F%B3\"></a>关于发音</h4>\n<p>英：[wel\'dɑ:s] 美：[wɛl\'dɑ:s]。</p>\n<h4><a id=\"软件架构\" class=\"anchor\" href=\"https://www.wldos.com/#%E8%BD%AF%E4%BB%B6%E6%9E%B6%E6%9E%84\"></a>软件架构</h4>\n<p>框架技术：springboot2.4.6，spring-data-jdbc，定制封装。</p>\n<p>应用架构：前后端分离，前端ReactJs，后端springMVC，JWT认证，无状态单实例SaaS架构，兼容springCloud，支持融入serviceMesh。</p>\n<p>软件架构说明 统一响应json格式如下：</p>\n<pre><span id=\"LC1\" class=\"line\"><span class=\"c1\">// 用户权限模板：</span></span>\n<span id=\"LC2\" class=\"line\"><span class=\"p\">{</span></span>\n<span id=\"LC3\" class=\"line\">    <span class=\"dl\">\"</span><span class=\"s2\">data</span><span class=\"dl\">\"</span><span class=\"p\">:{</span></span>\n<span id=\"LC4\" class=\"line\">        <span class=\"dl\">\"</span><span class=\"s2\">userInfo</span><span class=\"dl\">\"</span><span class=\"p\">:{</span></span>\n<span id=\"LC5\" class=\"line\">            <span class=\"dl\">\"</span><span class=\"s2\">id</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"dl\">\"</span><span class=\"s2\">1502803624724185094</span><span class=\"dl\">\"</span><span class=\"p\">,</span></span>\n<span id=\"LC6\" class=\"line\">                <span class=\"dl\">\"</span><span class=\"s2\">name</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"dl\">\"</span><span class=\"s2\">nihao</span><span class=\"dl\">\"</span><span class=\"p\">,</span></span>\n<span id=\"LC7\" class=\"line\">                <span class=\"dl\">\"</span><span class=\"s2\">avatar</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"dl\">\"</span><span class=\"s2\">http://192.168.1.23:8088/2021/04/zhiletudouyin-e1618196547818-150x150.png</span><span class=\"dl\">\"</span></span>\n<span id=\"LC8\" class=\"line\">        <span class=\"p\">},</span></span>\n<span id=\"LC9\" class=\"line\">        <span class=\"dl\">\"</span><span class=\"s2\">menu</span><span class=\"dl\">\"</span><span class=\"p\">:[</span></span>\n<span id=\"LC10\" class=\"line\">            <span class=\"p\">{</span></span>\n<span id=\"LC11\" class=\"line\">                <span class=\"dl\">\"</span><span class=\"s2\">path</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"dl\">\"</span><span class=\"s2\">/</span><span class=\"dl\">\"</span><span class=\"p\">,</span></span>\n<span id=\"LC12\" class=\"line\">                <span class=\"dl\">\"</span><span class=\"s2\">icon</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"dl\">\"</span><span class=\"s2\">home</span><span class=\"dl\">\"</span><span class=\"p\">,</span></span>\n<span id=\"LC13\" class=\"line\">                <span class=\"dl\">\"</span><span class=\"s2\">name</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"dl\">\"</span><span class=\"s2\">首页</span><span class=\"dl\">\"</span><span class=\"p\">,</span></span>\n<span id=\"LC14\" class=\"line\">                <span class=\"dl\">\"</span><span class=\"s2\">id</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"mi\">100</span><span class=\"p\">,</span></span>\n<span id=\"LC15\" class=\"line\">                <span class=\"dl\">\"</span><span class=\"s2\">parentId</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"mi\">0</span><span class=\"p\">,</span></span>\n<span id=\"LC16\" class=\"line\">                <span class=\"dl\">\"</span><span class=\"s2\">isLeaf</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"kc\">true</span><span class=\"p\">,</span></span>\n<span id=\"LC17\" class=\"line\">                <span class=\"dl\">\"</span><span class=\"s2\">childCount</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"mi\">0</span><span class=\"p\">,</span></span>\n<span id=\"LC18\" class=\"line\">                <span class=\"dl\">\"</span><span class=\"s2\">index</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"mi\">0</span></span>\n<span id=\"LC19\" class=\"line\">            <span class=\"p\">}</span></span>\n<span id=\"LC20\" class=\"line\">        <span class=\"p\">],</span></span>\n<span id=\"LC21\" class=\"line\">        <span class=\"dl\">\"</span><span class=\"s2\">currentAuthority</span><span class=\"dl\">\"</span><span class=\"p\">:[</span></span>\n<span id=\"LC22\" class=\"line\">            <span class=\"dl\">\"</span><span class=\"s2\">user</span><span class=\"dl\">\"</span></span>\n<span id=\"LC23\" class=\"line\">        <span class=\"p\">],</span></span>\n<span id=\"LC24\" class=\"line\">        <span class=\"dl\">\"</span><span class=\"s2\">isManageSide</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"mi\">0</span></span>\n<span id=\"LC25\" class=\"line\">    <span class=\"p\">},</span></span>\n<span id=\"LC26\" class=\"line\">    <span class=\"dl\">\"</span><span class=\"s2\">status</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"mi\">200</span><span class=\"p\">,</span></span>\n<span id=\"LC27\" class=\"line\">    <span class=\"dl\">\"</span><span class=\"s2\">message</span><span class=\"dl\">\"</span><span class=\"p\">:</span><span class=\"dl\">\"</span><span class=\"s2\">ok</span><span class=\"dl\">\"</span></span>\n<span id=\"LC28\" class=\"line\"><span class=\"p\">}</span></span>\n<span id=\"LC29\" class=\"line\"><span class=\"c1\">// 前端路由模板：</span></span>\n<span id=\"LC30\" class=\"line\"><span class=\"nl\">menu</span><span class=\"p\">:</span> <span class=\"p\">[</span></span>\n<span id=\"LC31\" class=\"line\">    <span class=\"p\">{</span></span>\n<span id=\"LC32\" class=\"line\">        <span class=\"na\">path</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">/</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC33\" class=\"line\">        <span class=\"na\">name</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">home</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC34\" class=\"line\">        <span class=\"na\">icon</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">home</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC35\" class=\"line\">    <span class=\"p\">},</span></span>\n<span id=\"LC36\" class=\"line\">    <span class=\"p\">{</span></span>\n<span id=\"LC37\" class=\"line\">        <span class=\"na\">path</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">/form</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC38\" class=\"line\">        <span class=\"na\">icon</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">form</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC39\" class=\"line\">        <span class=\"na\">name</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">form</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC40\" class=\"line\">        <span class=\"na\">children</span><span class=\"p\">:</span> <span class=\"p\">[</span></span>\n<span id=\"LC41\" class=\"line\">            <span class=\"p\">{</span></span>\n<span id=\"LC42\" class=\"line\">                <span class=\"na\">name</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">basic-form</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC43\" class=\"line\">                <span class=\"na\">icon</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">smile</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC44\" class=\"line\">                <span class=\"na\">path</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">/form/basic-form</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC45\" class=\"line\">            <span class=\"p\">},</span></span>\n<span id=\"LC46\" class=\"line\">        <span class=\"p\">],</span></span>\n<span id=\"LC47\" class=\"line\">    <span class=\"p\">},</span></span>\n<span id=\"LC48\" class=\"line\">    <span class=\"p\">{</span></span>\n<span id=\"LC49\" class=\"line\">        <span class=\"na\">path</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">/list</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC50\" class=\"line\">        <span class=\"na\">icon</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">table</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC51\" class=\"line\">        <span class=\"na\">name</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">list</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC52\" class=\"line\">        <span class=\"na\">children</span><span class=\"p\">:</span> <span class=\"p\">[</span></span>\n<span id=\"LC53\" class=\"line\">            <span class=\"p\">{</span></span>\n<span id=\"LC54\" class=\"line\">                <span class=\"na\">path</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">/list/search</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC55\" class=\"line\">                <span class=\"na\">name</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">search-list</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC56\" class=\"line\">                <span class=\"na\">children</span><span class=\"p\">:</span> <span class=\"p\">[</span></span>\n<span id=\"LC57\" class=\"line\">                    <span class=\"p\">{</span></span>\n<span id=\"LC58\" class=\"line\">                        <span class=\"na\">name</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">articles</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC59\" class=\"line\">                        <span class=\"na\">icon</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">smile</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC60\" class=\"line\">                        <span class=\"na\">path</span><span class=\"p\">:</span> <span class=\"dl\">\'</span><span class=\"s1\">/list/search/articles</span><span class=\"dl\">\'</span><span class=\"p\">,</span></span>\n<span id=\"LC61\" class=\"line\">                    <span class=\"p\">},</span></span>\n<span id=\"LC62\" class=\"line\">                <span class=\"p\">],</span></span>\n<span id=\"LC63\" class=\"line\">            <span class=\"p\">},</span></span>\n<span id=\"LC64\" class=\"line\">        <span class=\"p\">],</span></span>\n<span class=\"line\">    <span class=\"p\">},]<br /></span></span></pre>\n<h4>安装教程</h4>\n<p>先部署后端：</p>\n<ol>\n<li>后端工程下载到本地，用idea打开项目。</li>\n<li>安装mysql数据库脚本，生成数据库。</li>\n<li>项目更新maven库。</li>\n<li>在idea控制台执行mvn spring-boot:run运行项目 再部署前端：</li>\n<li>下载本地后，打开前端项目，执行npm install安装依赖库。</li>\n<li>执行npm start启动前端项目。</li>\n<li>超级管理员admin，密码同名称。</li>\n</ol>\n<h4><a id=\"使用说明\" class=\"anchor\" href=\"https://www.wldos.com/#%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E\"></a>使用说明</h4>\n<ol>\n<li>浏览器访问localhost:8000,用户名、密码都是admin,注意浏览器要是有谷歌浏览器。</li>\n<li>点击左侧管理菜单，使用系统管理功能。</li>\n<li>登陆使用JWT认证。</li>\n</ol>\n<h4><a id=\"效果预览\" class=\"anchor\" href=\"https://www.wldos.com/#%E6%95%88%E6%9E%9C%E9%A2%84%E8%A7%88\"></a>效果预览</h4>\n<p>说明：开源版和图示logo不同，开源版默认不含内容管理模块，图示系统是在WLDOS框架基础上开发的内容付费平台。</p>\n<p><img src=\"http://192.168.1.23:8088/store/202108/251336540TgKIXny.png\" /></p>\n<p><img src=\"http://192.168.1.23:8088/store/202108/25133732Hqa9DTUm.png\" /></p>\n<pre><span id=\"LC65\" class=\"line\"></span></pre>', 'WLDOS开发平台简介', null, 'inherit', null, null, 'wldos-platform', '1541768862404100102', 'chapter', '1533544727530094592', null, null, '0', '0', '0', '50', '1', '2021-08-25 13:34:47', '192.168.1.23', '1', '2021-12-20 14:56:38', '192.168.1.23', 'normal', '1');
-INSERT INTO `k_pubs` VALUES ('1544356231896547328', '深入探讨中台战略在产业互联网数字化经济转型中的重要作用。', '业务中台研究', null, 'publish', null, null, null, '0', 'book', '1533544727530094592', null, null, '0', '0', '0', '220', '1', '2021-09-01 14:40:18', '192.168.1.23', '1', '2021-09-01 14:40:18', '192.168.1.23', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('1544356231896547328', '深入探讨中台战略在产业互联网数字化经济转型中的重要作用。', '业务中台研究', null, 'publish', null, null, 'yewuzhongtaiyanjiu', '0', 'book', '1533544727530094592', null, null, '0', '0', '0', '230', '1', '2021-09-01 14:40:18', '192.168.1.23', '1', '2023-04-10 21:23:18', '127.0.0.1', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1544356320987758602', '<p>编辑导语：自从阿里提出中台概念后，各行各业不断推出了中台的应用与落实。关于中台的概念和应用已经有很多文章都讲过了，但是具体的企业建设的文章还是比较少。本文作者就以自身工作实践为基础，分享了自己关于企业中台建设的一些思考和实践，与大家分享。</p>\n<p>最近回答了一个关于会不会读死书的问题。个人理解为这个问题实际是，看书看多了，会不会变成一个不切实际的理想主义者？</p>\n<p>就个人成长而言，一方面是要脚踏实地，参与工作本身就是给自己营造了这样一个大环境，同时项目经理岗位面临的最急迫的事情往往就是如何采取卓有成效的手段定义并达成现实的阶段性目标，这么来看还是沉得下来的；另一方面还是要仰望星空，要回答我们的业务愿景是怎样的？我们的产品演进路径是怎样？我们的工作标准什么？。</p>\n<p>上述两个方面，一个是道，一个是术，都是需要自己通过不断的吸收更加先进的知识经验并不断总结反思的，就目前情况评估，现在的阅读量还是远远不够的。</p>\n<p>这篇文章算是对最近一年干的事的简单总结，从具体事情上来说，包括：政务中台项目投标及相关项目建设；经济中台的落地探索与实践；基于经济中台上的应用场景的建设。而这篇文章要说的不是具体做的事务而是&ldquo;仰望天空&rdquo;的遐想，一些理想化的推理。因此，本文算是基于我现有的经验和认知水平，简单串联了&ldquo;企业中台&rdquo;，&ldquo;城市中台&rdquo;及&ldquo;经济中台&rdquo;等概念并开展遐想和推理的结果，漏洞自然很多，有待实践的检验。</p>\n<p>一、企业中台</p>\n<p>1. 对于企业中台的基本理解</p>\n<p>个人理解，企业中台概念的产生是因为互联网巨头发展为具有多个产品部门的形态，造成大量的烟囱式管理系统，要想整合这些技术、数据和业务于是集团内部就有了建设拉通相应能力基础设施的需求。</p>\n<p>当这些互联网厂商包装这些实践形成所谓中台产品并出售给传统企业的时候，中台似乎更多的变成了以解决企业当前营销问题为导向，支撑企业开展消费者运营为核心的基础设施。</p>\n<p>我理解上述目标也是企业中台和城市中台最大的区别。企业中台的出发点是解决企业这个以营利为目的的市场主体的生存和发展问题，核心就是怎么满足不断变化的市场需求。</p>\n<p>因此是站在市场或用户&ldquo;需求侧&rdquo;的角度出发来规划整个企业中台建设。而城市中台，是站在&ldquo;供给侧&rdquo;结构性改革出发，解决的是为城市公众提供有效的公共服务资源供给并推动城市有效治理的问题。</p>\n<p>从企业中台的建设路径来看，核心是围绕业务数据化和数据业务化开展的，这一点上我觉与城市中台有共通之处。其建设的最终的目标应该是实现企业基于数据驱动的运营。</p>\n<p>相比传统企业信息化系统而言，企业中台试图解决的是企业全价值链条的问题，比如汽车零售就是试图解决&ldquo;围绕消费者认知&mdash;体验&mdash;考虑&mdash;购买&mdash;使用&mdash;服务&rdquo;的企业经营问题，而不单是企业某个职能部门管理问题；另一个方面是支撑企业中台的技术进一步进化，用到了一系列更专业的技术理念以提供有效的支撑，包括：云服务、容器、微服务化等。</p>\n<p>2. 企业中台建设中面临的困境</p>\n<p>如果基于上述判断推演，是否带来了一些建设层面的现实问题：对于普通企业而言是否需要这样庞大的技术支撑？从实施层面，需要一个多么卓越的组织才能够成功实施？这样的系统建设成本又有多高？这也是阅读《中台实践：数字化转型方法论与解决方案》这本书给我带来的疑问。</p>\n<p>这样的资源要求与现实的矛盾对于大多数企业我想都是存在的问题，在后面的经济中台或者是产业互联网建设案例中，我似乎看到了适合更大多数企业的解决方案，这部分在后面的经济中台模块中阐述。</p>\n<p>继续梳理企业中台的建设过程，会出现的另一个问题是在数据和业务双中台概念里，数据中台的建设逻辑似乎更容易成立和易于落地，而涉及业务中台的实践就不是那么的简单。</p>\n<p>从业务本身来看具备以下特点：首先，业务的特性明显，不同的行业、不同的公司之间业务存在显著区别，这一点在我做erp项目的时候就深有感触；其次，业务流程本身也不是一尘不变的，受公司文化影响较大，变更及整合业务流程更是涉及到公司本身的变革。</p>\n<p>上述情况意味着，数字化基础设施建设厂商在业务中台建设过程中需要有深厚的行业积淀，也带来了实施周期和投入方面的现实问题。</p>\n<p>单从业务中台的建设目标来看，其就是要为企业抽象出通用业务能力并与现有业务应用系统深度融合并赋能，为企业提供一个相对稳定的通用业务能力底座。</p>\n<p>业务中台对业务本身进行抽象的同时也意味着他是不能直接带来所谓的业务价值的，因为中台不直接承载具体的业务功能和动作，也无法直接触达企业的合作伙伴或顾客。因此在进一步的实施的时候，要回答的就是哪些能力属于通用业务能力需要沉淀到业务中台中去？切分标准是什么？以及具体的业务架构规划和技术实现问题。</p>\n<p>同样，这个问题在城市中台和经济中台的建设中也会遇到，后面进一步讨论。</p>\n<p>二、城市中台</p>\n<p>1. 智慧城市的演进与城市中台的定位</p>\n<p>城市中台是通过服务于城市管理者（政府），使城市管理者为居民提供更有效公共服务的数字化基础设施。站在政府的作用和价值出发，个人认为，政府一方面就是要维护市场公平，促进市场充分的竞争和发展活力；另一方面，是提供公共服务，兜底民生相关问题，具体就包括医疗、教育等领域。</p>\n<p>这两个方面，站在智慧城市建设层面，后者主要是基于现有电子政务建设的延伸，同时结合了物联网、云计算、大数据等新一代技术；而第一个方面，在当今消费互联网迅猛发展的趋势下，经济交易数据都已经被互联网消费巨头垄断，政府其实更多的还是政策手段的直接干预（比如出台反垄断法），并没有找到很好的决策支撑工具。</p>\n<p>结合后面阐述的经济中台并与城市中台进行比较，我认为第一个方面政府作用的发挥需要依赖于经济中台的建设，目前了解这个现在在全国范围内都还是探索阶段；而第二个方面价值的体现，依赖于现有城市中台的建设。</p>\n<p>我们从智慧城市角度出发讨论城市中台建设，这里借用黄奇帆在《结构性改革》一书中提出的智慧城市建设阶段的版本框架：</p>\n<p>智慧城市1.0版：数字化，目的是让我们生活的世界可以通过数字表达出来；2.0版：网络化，就是通过网络将数字化的要件联系起来，实现数据交互共享；3.0版：智能化，在网络传输的基础上实现局部智能反应与调控；4.0版：智慧化，借助万物互联，使城市各部分功能在人类智慧的驱动下优化运行。对照现有的城市中台建设逻辑来看，包括三个方面：&ldquo;聚&rdquo;、&ldquo;通&rdquo;、&ldquo;用&rdquo;。理解&ldquo;聚&rdquo;和&ldquo;通&rdquo;是基于智慧城市总体建设1.0版本到2.0版本的过程，即数字化到网络化的建设；而&ldquo;用&rdquo;追求的就是智慧城市3.0和4.0版本的高版本动作。因此这么来看，城市中台在其中发挥的是智慧城市基础设施或底座的作用。</p>\n<p>2. 城市中台与企业中台的比较</p>\n<p>基于上述框架的4.0版即智能化，比较企业中台和城市中台，他们的核心目的都是要通过数字驱动运营，只是说主体不一样，一个是企业，一个是城市。</p>\n<p>进一步通过城市中台大的分类与企业中台进行比较，通常包括技术中台、数据中台、业务中台三个组成部分。城市中台建设中技术中台被单独抽离出来了，系统实现层面有一个单独的封装和开放平台。</p>\n<p>个人理解为相比企业中台，城市中台需要面向更广阔的技术需求方提供通用技术服务能力，而站在企业层面并没有太大的需要。在数据中台层面，企业中台的数据体量也许并没有城市中台大，但是其业务的复杂性也是相当高的，二者在这一方面也许并不能放在同一维度进行比较。</p>\n<p>3. 关于业务中台建设问题的继续探讨</p>\n<p>在这里想站在城市中台建设层面继续讨论业务中台建设遇到的问题：包括资源困境和业务难以抽离及如何为具体业务赋能两个方面的问题。</p>\n<p>站在城市管理者的角度，个人理解城市中台也是要抽离这许多电子政务服务应用共同的业务属性，为后续应用建设提供共性能力，并基于此开展有效运营。</p>\n<p>城市中台的业务抽离是否更加困难？首先，对政府提供的服务而言，其业务属性本身就不像企业场景和后面的经济场景那么强，这里的比较标准是涉及交易业务数量多少来看的；同时这样的整合不仅仅是企业部门之间了，而涉及到城市公共服务部门之间的业务协同，是否难度就更高了。</p>\n<p>也许正因如此，目前无论是&ldquo;城市中台&rdquo;还是&ldquo;城市大脑&rdquo;建设，更多的都是基于某个公共服务场景数据本身的融合、共享及单个场景支撑的智能化应用，典型的如智慧交通，涉及城市级别的跨部门业务沉淀及协同比较少，目前我个人理解还处于探索阶段。</p>\n<p>我们不妨从数据中台建设的角度考察业务中台建设问题的解决路径。黄奇帆在今年的外滩金融峰会曾说&ldquo;数字化平台具有全空域信息、全流程信息、全场景信息、全解析信息和全价值信息的&lsquo;五全信息&rsquo;，任何一个传统产业链一旦能够利用&lsquo;五全信息&rsquo;，就会立即形成新的经济组织方式，从而对传统产业构成颠覆性的冲击。&rdquo;</p>\n<p>这个观点是否提供了一种推理依据，当数据本身足够的全面、足够的场景化、足够的准确，他自然会带来业务模式的变革，就能实现所谓&ldquo;数据的业务化&rdquo;，因此数据本身不仅仅能够支撑业务，甚至数据就能带来业务甚至是商业模式的变革。</p>\n<p>进一步推理，在具体的建设中我们是否可以将数据化的标准提高来作为业务变革和支撑的有效的抓手？</p>\n<p>这样的逻辑是否会带来一个悖论：数据本来就产生于业务，要产生这样的良性循环，成了回答先有&ldquo;鸡&rdquo;还是先有&ldquo;蛋&rdquo;的问题。总结来看，个人认为还是要依赖于具体的业务运营手段，而这些支撑业务运营的不是&ldquo;中台&rdquo;而是前端应用。</p>\n<p>企业中台的建设依赖于大量面向消费者的前端应用，同理城市中台也应该是如此。于是我们回到了企业中台建设面临的一样的问题，我们是否需要先建设大量的前端应用或者是接入和整合这些应用。这样看来，这个硬骨头还是要啃下去。</p>\n<p>三、经济中台</p>\n<p>1. 经济中台解决的问题</p>\n<p>经济中台相比城市中台个人理解是一个更加宏大的概念。如果讲城市有明显的地理界限及行政区划的划分，那经济并不是如此，经济活动通常是不受区域限制的。</p>\n<p>这里说的经济概念更像是产业的集合，而经济中台建设解决的问题我认为其中一个核心就是前文所说的城市管理者通过一个有效的抓手或决策工具&ldquo;维护市场公平，促进市场充分的竞争和发展活力&rdquo;的问题；另一个核心，我认为甚至更重要的是通过经济中台解决&ldquo;贯通生产、分配、流通、消费各环节，打破行业垄断和地方保护，形成国民经济良性循环&rdquo;的问题。</p>\n<p>如果基于上述定位，就使经济中台相比城市中台即具有明显的市场属性，又具有明显的政务属性。这里市场属性指的是产业发展归根结底是市场主体的自愿行为；政务属性是指政府这只有形的手在其中要发挥更&ldquo;有效&rdquo;作用，基于后者政府可以通过&ldquo;产业政策&rdquo;和宏观调控两个维度开展具体的动作。</p>\n<p>站在政府这只手的角度，我们会在建设过程中遇到的问题是政府这只手的边界是什么？他希望做什么？他能做什么？这个需要在实践中结合具体的项目运营动作去探索。</p>\n<p>2. 产业链视角下的经济中台</p>\n<p>站在市场这只手的角度，我们不妨降维到产业层面来推导一下经济中台的发展前景及路径，这里还是从企业中台面临的业务中台建设困境说起。</p>\n<p>在前面阐述的企业和政府维度业务中台的建设过程中，都遇到了资源缺乏及业务本身的复杂性带来的业务协同和整合的困难。记得在政务中台的建设中，我们的方式是通过构建或整合应用前端实现，我们是否有更加有效的途径。最近在电商领域看到了一种解决方式，这种方案是shopify和有赞这类产业互联网企业实施的。</p>\n<p>他们的回答是，面向电商产业链上的实体企业，只提供配置化的开店工具，实体企业不需要再单独建设前端支撑应用，电商产业平台通过利用先进的技术架构，面向市场上已经具备的各种服务应用，平滑的接入若干应用能力即可实现为实体企业提供生产、分配、流通、消费等各环节服务。这种方式与其说是产业中台不如更形象的说是产业的&ldquo;路由器&rdquo;。</p>\n<p>针对这种方式，他们的服务对象更多的是小微企业。正如有赞创始人所说：&ldquo;有赞的客户主要以中小企业为主，大家的需求更加趋同。&lsquo;范标准化&rsquo;是中小企业服务的趋势，就好像一个好的收银机可以满足所有小卖部的需求一样。&rdquo;</p>\n<p>站在这个层面上，进一步分析一下其商业模式。这类商业模式相比传统电商其最大的不同是为实体企业提供了一个独立的工具，在关键的销售渠道等方面依赖于实体企业自身的&ldquo;私域流量&rdquo;，而不需要依赖于淘宝等中心化平台的&ldquo;公域流量&rdquo;。</p>\n<p>站在消费者体验来比较，消费者不需要通过&ldquo;淘宝&rdquo;就能访问到具体的卖家，可以直接通过访问卖家店铺的私有域名就行，至于是通过微信、抖音、美团等渠道进入都是可行的。</p>\n<p>这样的变化意味着实体企业能够更加全面的掌握自己服务的消费者群体的用户画像等一些列核心运营数据，更有助于打造自己的核心品牌，经营自主性随之也大大提高。而在这类模式出现之前往往只有大型企业才能独立开辟属于自己的&ldquo;私域流量&rdquo;，中小企业通常会受制于建设成本高昂和平台垄断等问题。</p>\n<p>因此，总结来看，shopify和有赞的方法实际上是一种产业互联网建设模式，他通过为产业链上的若干实体企业赋能，进一步增强了实体企业的数字化能力，客观上也达到了&ldquo;去中心化&rdquo;（相比现有的中心化电商平台来看）的效果。</p>\n<p>站在产业互联网发展的角度来看，这类方式的出发点不是站在单个企业数字化，而是站在产业的角度为链条上的企业去赋能，从而解决他们自身数字化基础设施薄弱的问题。</p>\n<p>需要指出的是，这种模式和苹果应用超市或微信小程序出发点上有本质的不同，后一种还是巨头的圈地行为，是为了将流量更好的流在以巨头为核心的生态圈的做法。</p>\n<p>当然，目前了解的产业互联网的做法不能局限在shopify和有赞这一具体模式上，包括工业互联网平台、供应链金融平台都是具备相关特征的实践模式。</p>\n<p>但他们的出发点都是共同的，这个平台的建设者的基本立场一定是中立的，而不是既当裁判员也当运动员，如果基于此推导这样的平台不会是围绕核心企业的自建中台系统演化而来的，也不会是消费互联网巨头的&ldquo;圈地&rdquo;行为。</p>\n<p>从现实的问题出发，即解决消费互联网巨头带来的垄断问题，也能佐证产业互联网模式的合理性：</p>\n<p>从发展的角度来看，消费互联网巨头们提供了众多互联网场景下交易及服务的基础设施，能解决线下交易场景下由于信息不对称等原因带来的垄断等问题，但目前来看随着其发展也带来了垄断，消费互联网所具有的网络效应等特点带来的实际效果是&ldquo;赢家通吃&rdquo;的商业竞争结果。</p>\n<p>那面对这种情况解决的办法是什么？政府层面当然可以出台反垄断法，但从解放生产力的角度来看，我想如果产业链上的企业如果都具备了基本的数字化能力，那自然政府担心的市场公平竞争问题能够得到更有效的解决。</p>\n<p>因此，我们需要更加&ldquo;基础设施化&rdquo;的平台工具，这个平台就是要均等开放的为产业链条上的每个企业进行数字化赋能，而不是&ldquo;割韭菜式&rdquo;的服务。</p>\n<p>站在商业进化历程的角度，也许能够更好的阐述&ldquo;基础设施化&rdquo;这个动态的发展过程。</p>\n<p>这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。</p>\n<p>就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。</p>\n<p>如果要对照这样的发展阶段，个人认为：消费互联网的巨头代表的就是中心化的商业文明，产业互联网应该代表就是去中心化的商业文明。</p>\n<p>这里面总的趋势是随着商业进化基础设施的普及程度会越来越高，相关市场主体的数字化能力会越来越强，这当中没有绝对的边界，其实是一个渐进发展的过程。因此产业互联网评估应该是比消费互联网平台提供更加底层和革命的基础设施。</p>\n<p>3. 从产业互联网回到经济中台建设实践</p>\n<p>如果我们要为产业链条上的企业提供更加革命的数字化基础设施，搭建均等化和开放包容的平台，实施层面可以从哪些方面考虑？</p>\n<p>站在技术层面，中台归根结底还是一个技术底座，在这个底座肯定是要有效的吸收企业中台、政务中台建设中先进的经验，这里面包括：业务中台及数据中台的建设经验；站在市场层面，要为经济中台要为产业链条上的相关利益主体提供一整套共赢的运营服务方案，教实体企业（特别是产业发展的薄弱环节）怎么中台提供的科技工具，武装自己开展有效运营；站在政府层面，结合前文所述的政府的关注点和可以采用的动作协同运营，有效发挥政府这只手的作用。</p>\n<p>四、综述</p>\n<p>综合来看，企业中台，城市中台，经济中台所站的视角是不一样的，一个是站在企业主的视角；一个是在城市管理者视角；而经济中台是站在产业角度解决产业畅通及协同共赢的问题。</p>\n<p>但是归根结底，他们都是数字化基础设施，只是这个基础设施的服务对象不同，基础设施化的程度不同，业务中台、技术中台、数据中台连通、整合赋能的对象不同，但他们也都是运用科技手段围绕数字化，围绕数据业务化，业务数据化来开展的。</p>\n<p>本文由 @特立独行的猪 原创发布于人人都是产品经理，未经作者许可，禁止转载。</p>\n<p>题图来自pexels，基于CC0协议</p>\n<p>因此，我们需要更加&ldquo;基础设施化&rdquo;的平台工具，这个平台就是要均等开放的为产业链条上的每个企业进行数字化赋能，而不是&ldquo;割韭菜式&rdquo;的服务。</p>\n<p>站在商业进化历程的角度，也许能够更好的阐述&ldquo;基础设施化&rdquo;这个动态的发展过程。</p>\n<p>这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。</p>\n<p>就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢</p>\n<p>我们不知道多少字了。</p>\n<p>这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。</p>\n<p>就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢。</p>\n<p>就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性。<br />综合来看，企业中台，城市中台，经济中台所站的视角是不一样的，一个是站在企业主的视角；一个是在城市管理者视角；而经济中台是站在产业角度解决产业畅通及协同共赢的问题。</p>\n<p>但是归根结底，他们都是数字化基础设施，只是这个基础设施的服务对象不同，基础设施化的程度不同，业务中台、技术中台、数据中台连通、整合赋能的对象不同，但他们也都是运用科技手段围绕数字化，围绕数据业务化，业务数据化来开展的。</p>\n<p>本文由 @特立独行的猪 原创发布于人人都是产品经理，未经作者许可，禁止转载。题图来自pexels，基于CC0协议因此，我们需要更加&ldquo;基础设施化&rdquo;的平台工具，这个平台就是要均等开放的为产业链条上的每个企业进行数字化赋能，而不是&ldquo;割韭菜式&rdquo;的服务。</p>\n<p>站在商业进化历程的角度，也许能够更好的阐述&ldquo;基础设施化&rdquo;这个动态的发展过程。这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。</p>\n<p>就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢我们不知道多少字了。</p>\n<p>这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。</p>\n<p>就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢。就目前来看，<br />我们肯定是越来越依赖科学和技术工具来消除这样的不对称性。<br />就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性。<br />综合来看，企业中台，城市中台，经济中台所站的视角是不一样的，一个是站在企业主的视角；一个是在城市管理者视角；而经济中台是站在产业角度解决产业畅通及协同共赢的问题。</p>\n<p>但是归根结底，他们都是数字化基础设施，只是这个基础设施的服务对象不同，基础设施化的程度不同，业务中台、技术中台、数据中台连通、整合赋能的对象不同，但他们也都是运用科技手段围绕数字化，围绕数据业务化，业务数据化来开展的。</p>\n<p>本文由 @特立独行的猪 原创发布于人人都是产品经理，未经作者许可，禁止转载。题图来自pexels，基于CC0协议因此，我们需要更加&ldquo;基础设施化&rdquo;的平台工具，这个平台就是要均等开放的为产业链条上的每个企业进行数字化赋能，而不是&ldquo;割韭菜式&rdquo;的服务。</p>\n<p>站在商业进化历程的角度，也许能够更好的阐述&ldquo;基础设施化&rdquo;这个动态的发展过程。这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。</p>\n<p>就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢我们不知道多少字了。</p>\n<p>这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。</p>\n<p>就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性。站在商业进化历程的角度，也许能够更好的阐述&ldquo;基础设施化&rdquo;这个动态的发展过程。这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢我们不知道多少字了。</p>\n<p>这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性。</p>\n<p>就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性。站在商业进化历程的角度，也许能够更好的阐述&ldquo;基础设施化&rdquo;这个动态的发展过程。这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢我们不知道多少字了。</p>\n<p>这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性。</p>\n<p>就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性。站在商业进化历程的角度，也许能够更好的阐述&ldquo;基础设施化&rdquo;这个动态的发展过程。这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢我们不知道多少字了。</p>\n<p>这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性。</p>\n<p>这里引用刘润在《商业简史》中提炼的商业进化历程：即商业的核心是围绕交易，商业发展从商业原始社会到线段商业文明（如丝绸之路）到中心化商业文明再到去中心化商业文明，而每一次商业的进步都是依靠消除信息和信用不对称来解决的。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性，而这些平台工具都应该是基础设施的范畴。随着整体社会层面的数字化水平的提高，也呈现出越来越基础设施的趋势。你好干啥呢。就目前来看，我们肯定是越来越依赖科学和技术工具来消除这样的不对称性。随着整体也呈现出越来越基础设施的趋势。你好干啥呢。就目前来看，我们肯定是越来越依赖科学和你好干啥呢。</p>', '关于企业中台、城市中台、经济中台的实践思考与比较探讨', null, 'inherit', null, null, '', '1544356231896547328', 'chapter', '1533544727530094592', null, null, '0', '0', '1', '40', '1', '2021-09-01 14:40:40', '192.168.1.23', '1', '2021-12-20 14:16:41', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1544386503421640713', '<p><img src=\"http://192.168.1.23:8088/store/202109/01164638X8YZGiUj.png\" /></p>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">2020年被认为是继2019年这个&ldquo;产业互联网元年&rdquo;之后，数字化转型在全社会范围内大面积落地的重要承接之年。</span></span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">明略科技的创始人兼CEO吴明辉，是北大数学系出身的连续成功创业者，更是国内一直推动AI和大数据的实践者。近期，在明略科技2020年会上，吴明辉发表《建设智能时代的企业中台》演讲，根据多年的行业经验并结合明略科技十多年的创业历程，站在产业的高度，对智能时代的发展趋势和进步阶梯进行了深入的分析，对中台帮助产业升级和国民经济提升的重要意义进行了深入阐发，引人深思。</span></p>\n<p><span class=\"bjh-p\"><img src=\"http://192.168.1.23:8088/store/202109/01164728jKwF85AI.jpg\" /></span></p>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-h3\">1、数字化转型的三个台阶</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">首先，说一下我对2020年的行业预判，结合行业内的实践和我的个人体会，我认为，今年是建立智能时代的企业中台的关键之年、落地之年，这很大程度上是因为产业升级的压力倒逼和中台体系逐渐成熟决定的。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">为什么明略科技的产业实践使我能有这样的洞察？很大程度上是因为，明略科技是一个完整的参与了产业互联网服务于数字化转型的历史进程，并多次迭代的公司，我们在这个过程中逐步积累了相应的核心技术和能力，与时代一起进步。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">回顾一下过往，我们之所以能抓住智能时代的这一历史机遇，也是因为过去我们走过了三个阶段。</span></span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">很重要的第一个阶段，是2006年的时候，我们在市场上创造了一种新的产品服务形式，即<span class=\"bjh-strong\">通过大数据的技术，帮助所有的客户全流量分析监测它的广告投放，并追踪后续的消费者的用户行为</span>，也就是我创办的第一家企业秒针系统所具备的能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">在这些服务的过程中，大量的用户行为在遵守用户数据安全与隐私保护的前提下以数字化的方式沉淀下来，最终汇聚成了我们后来的核心数据资产，沉淀出来了今天我们核心数据中台的建设能力、处理能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">第二个阶段，是<span class=\"bjh-strong\">明略数据这个平台的诞生，</span>那是2014年。在明略数据所代表的的2.0时代里，我们把1.0时代中积累的数据采集、分析加以提升，在&ldquo;AI+Big Data+Cloud&rdquo;合流的大背景下，我们打造了多源异构数据的融合处理、知识图谱、感知到认知再到分析推理等多方面的能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">这些领先于时代的技术能力与广阔的市场空间中的各种需求相匹配，使我们为政府公共服务、世界五百强企业、轨道交通、制造业和金融业都提供了大量的人工智能和大数据服务，这不仅让我们有了很高的发展天花板，也使得我们在许多细分领域取得了长足进展。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">在最近一年多的时间里，我们将公司升级为明略科技，开始了全面拥抱智能时代的历程。</span>其中，我们启动了新的业务，目的是迎接新数据、新场景、新服务三者交融的3.0时代的到来。</span></p>\n</div>\n<div class=\"index-module_mediaWrap_213jB\"><img src=\"http://192.168.1.23:8088/store/202109/01164833RxiSVtBk.jpg\" /></div>\n<div class=\"index-module_mediaWrap_213jB\">&nbsp;</div>\n<div class=\"index-module_mediaWrap_213jB\">\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">特别要提一下，&ldquo;智能时代&rdquo;不仅仅是因明略科技的战略需求而定义的，我们之所以把它定位成我们要攀上的第三个重要的历史台阶，是因为它本身就是历史的大势所趋、行业共识，它的最核心的特点，就是全行业全产业链的数字化。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">为什么说是全行业、全产业的数字化大趋势呢？</span></span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">我们可以看一看，大家都知道电子商务已经彻底的颠覆了零售业，阿里、京东、拼多多都是时代的宠儿，它们已经全面数字化了。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">但是所有的电商加起来占到智慧零售的多少呢？我估计大概是30%。也就是说，还有大量的线下交易，非数字化的人、货、场，还有很多互联网的光芒没有照到的地方，我们认为它们的下一步也都是向数字化、网络化、智能化方向发展，所以明略科技拥有非常广阔的市场空间，我们所在的行业也有非常广阔的增量空间。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">那具体的爆发点在哪里呢？我认为是在中台的全行业普及和落地。</span>业内的共识是，中台就是资源和数据的交换匹配，企业内部、企业之间、企业与社会这三个层次，都需要有各自的中台，以完成高效率的数据匹配和能力输出，这是产业数字化升级的刚需所决定的。那么，什么是中台呢？</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">现在，全行业、全产业链的数字化，必然需要一个新的管理架构来作为中枢，中台就此出现，甚至出现了中台热，但一个现实是，很多人搞不清中台是什么。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-h3\">2、中台的前世今生和未来</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">研究中台是一个非常有趣的工作。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">我们看到有人把中台翻译成middleware，有人翻译成middle office，我是赞成后一种翻译方法的。middleware其实是一个技术词汇，做软件出身的人应该知道它指的是中间件、中间页这一类技术，它和我们所说的中台不是一个概念。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">我比较赞成middle office的翻译，这个翻译从字面理解，是&ldquo;位居其中的办公处所&rdquo;。</span>如果大家翻字典，office这个词有一个重要含义是提供某种功能的&ldquo;处所&rdquo;，这个含义是最接近&ldquo;中台&rdquo;的概念的。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">所以，大家可以看到，中台是一个管理词汇，一个管理学上的概念，它不是一种技术，也不是一个软件或者硬件，所以我们永远不能去&lsquo;卖一个中台&rsquo;给我们的客户。我们要做的帮用户搭建中台。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">中台是怎么出现的？</span>从广义上说，现代企业制度建立以来，这个概念就在逐渐形成；从狭义上说，就我们今天所谈的数据中台而言，它是较早发育在行业科技属性强、数字化程度充分的一些行业里，比如明略科技很熟悉的数字营销领域。因此，我们就以此为例，再做详解。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">熟悉数字营销领域的人可能对SSP、DSP、Exchange等概念耳熟能详。</span></span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">首先是SSP，即Supply-Side Platform（供应方平台）。我们经历了从每个媒体都有自己的销售平台，到全行业、全球形成几个巨型的SSP的过程，它们逐渐把全球的媒体供给都数字化了。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">因为SSP的巨型化，这种能力的提升对应的是DSP，也即需求方平台(全称：Demand-Side Platform)的提升。我们可以看到，在供给方和需求方都数字化了以后，就出现了Ad exchange。大家可以看到，在国内是BAT，在全球是谷歌、Facebook掌握了这些平台，并且在不断提升非常精准匹配的能力。其实，这几个概念同样适合于其它行业，因为所有的行业都是由供给、需求、居间调度和匹配等三元因子共同作用而推动的，因此中台也适应于大多数经济领域、社会服务领域的数字化转型。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">我们很早就发现，在数字营销这个本身数字化非常充分的行业里（它的数字化的充分程度，超过了绝大多数的传统行业），自然而然地形成了一个在供给和需求之间进行居间服务的需求，我们可以看作是整个行业供需双方需要高效匹配和调用的需求，催生了middleoffice，也就是中台概念的出现。</span></p>\n<p><span class=\"bjh-p\"><img src=\"http://192.168.1.23:8088/store/202109/01164917U91qTj66.jpg\" /></span></p>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">我们发现，中台需求往往起源于企业的多元化需求，而企业的多元化则往往是其业务起飞期的标志，是企业和行业繁荣和成熟的阶段性产物。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">那么，问题就出现了，什么样的管理结构能够兼顾多元化的发展和资源利用的专注高效的呢？</span></span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">那就是中台，多元化需要有一个很好的策略前提，就是能够把企业不同业务领域的核心公共模块真正打造成扎实的中台。只有这个公共模块打造扎实，每一个局部的小团队作战背后才会有强大的中台支撑，才能在专注的基础上实现多元化。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">就明略科技来说，我们的业务越来越多元，但本质只是在做一件事情，那就是我们一直都是在做各行各业的多源异构的数据治理。所以我们的本质是&mdash;&mdash;帮助客户把这些数据整理到一起并可以灵活调用，进而使其可以面向未来的智能时代，为此自然需要打造一个企业最强大的中台。比如，在数字营销领域，我们已经推出了明略科技的营销智能平台MIP（Marketing Intelligence Platform），它可以帮助企业更快去推动数字化转型。而从营销智能开始，是因为我们在这一领域有特别深入的积累。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">但是，我想要强调的是，明略科技的MIP能力，将不仅仅限于营销领域，也不仅仅限于我们已经取得优势的公共服务、交通、金融等领域。这是因为我们意识到，数字化时代的转型，需要我们为整个产业界提供更好的中台能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">为什么呢？这是因为随着产业互联网的勃兴，跨行业、全产业的数据交换已经成为历史的必然。</span></span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">明略科技最早服务过的日化用品巨头，现在它们的整个平台在走向数字化，每一支实体产品都在虚拟世界有自己的数字代码；还记得我们考察过的一些新兴的零售企业，它们虽然是线下实体企业，但通过各种各样的传感器、SaaS和PaaS系统，其实已经完全数字化了。那么，在人、货、场都走向数字化之后，我们可以想象一幅什么样的图景呢？</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">我们可以看到，首先在制造业，全流程的生产、库存和分销的数字化，使得社会的物质产品可以无缝和淘宝、京东这样的线上电商企业对接，更可以和具有充分数字化能力的线下智能零售业对接。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">而围绕这些产品的销售，所产生的营销需求会自动和智能营销平台对接，所产生的金融和支付需求会和智能金融平台对接，销售的结果会用数字化的形式进行分析和经验积累并沉淀为know-how&hellip;&hellip;大家会看到，全社会的产业资源，都在进行积极的数据交换，这里面的核心是什么？是对多源异构数据处理和中台能力的极大需求，也是明略科技3.0时代社会价值的最大体现。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">所以，让我们总结&mdash;&mdash;一个经济体最核心的工作就是交换，交换就是Market，中台最核心的工作就是Market，而我们把这种能力数据化了，使之可以利用巨大的算力和人工智能进一步优化协同和匹配。</span></p>\n</div>\n<div class=\"index-module_mediaWrap_213jB\">\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">所以，明略科技以及行业里类似的头部企业的紧迫任务是&mdash;&mdash;帮助用户搭建智能化时代的数据中台。</span>而且，令人非常兴奋的是，我们要服务的不仅仅是30%已经数字化转型了的企业，我们还将面对70%没有数字化转型彻底完成的企业，它们将是中国社会经济的增量来源，也是这个行业无尽的蓝海。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-h3\">3、智能化时代的数据中台，实现路径是什么？</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">我们认为，智能化时代的企业中台建设是一个非常严肃的&ldquo;活儿&rdquo;，它应该遵循一定的规律。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">我们可以看到，从广义上来讲，中台有很多种，比如数据中台、资源中台、能力中台，但我们总结起来，<span class=\"bjh-strong\">一个企业值得放到中台上沉淀的其实就是两个东西：</span></span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">1.这个企业经过长期的业务发展起来的核心能力，比如京东的物流能力、比如滴滴的调度能力；</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">2.这个企业经过长期的运转积淀下来的核心资源，比如淘宝上成千上万的B端商家、比如腾讯以10亿为单位的用户和用户行为数据；</span></p>\n</div>\n<div class=\"index-module_mediaWrap_213jB\"><img src=\"http://192.168.1.23:8088/store/202109/01165041ueLS9RdU.jpg\" /></div>\n<div class=\"index-module_mediaWrap_213jB\">&nbsp;</div>\n<div class=\"index-module_mediaWrap_213jB\">\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">那么对于企业来说，这两个&ldquo;核心&rdquo;怎么中台化呢？我的看法是：</span></span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">对于核心能力，我们采取自上而下萃取行业know-how的方法，逐步形成能力闭环；对于核心资源，我们要实现数据的整合以及资源的连接，也就是我们强调的2.0时代积累的多源异构数据的处理能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">那么，这些东西最终以什么样的形态沉淀呢？</span>大家可能知道了，还是数据，是经过千辛万苦的dirty work最终帮助客户沉淀下来的宝贵的数据。以这些数据为基础形成的数据中台，才可能有智慧，才能够帮助组织高效运转、加速创新，从个体到企业，从行业到产业，我们一手萃取核心能力，一手通过多源异构数据治理、融合、分析能力，实现从局部优化到全局优化的过程，最终产生新的闭环。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">在数字化转型比较充分的行业里，全社会、全产业的数据中台已经形成了，比如阿里就是电商的大中台、美团是餐饮和本地生活服务的大中台、滴滴是出行服务的大中台，这些大中台已经在协调和优化资源分配和运行效率上，为我们的社会提供了很好的帮助。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">但明略科技或者说整个产业互联网界的责任是什么呢？</span>是我们还要帮助许多数字化转型不充分、互联网能力没有赋能到的线下行业、传统行业进行中台建设，那么我们最紧迫的任务可能有这样几个步骤：</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">第一，是帮助企业收集和沉淀全局的数据，全局这个概念意味着，不断地打破数据壁垒和数据孤岛，所以这是一个非常重的活儿；</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">第二，是建立基于数据的反馈，这个很重要。比如现在的线下新零售卖场里都有很多传感器，精确到客户会在什么货架前停留多久，这种基于视觉感知后产生的数据反馈，极大的有助于精细化运营的开展；</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">第三，等到数据和反馈能力都具备了，其实我们就具备了全局优化的能力，所有的决策都有可能从人工做决策转变到自动化做决策。数字营销行业已经实现了人工决策到自动决策的转变，未来更多的行业在实现了数据交换、实时反馈和全局优化后，还能够更高效的实现机器的自动决策，进一步提高效率。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">在文章的最后一部分，我将分享一个非常重要的概念，就是</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">以客户为中心的倒金字塔服务力模型，</span></span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">它的核心原理，是不断提高服务力来增强客户粘性，不断积累know-how，连接资源和服务。</span></p>\n</div>\n<div class=\"index-module_mediaWrap_213jB\"><img src=\"http://192.168.1.23:8088/store/202109/01165141znd2Jymw.jpg\" /></div>\n<div class=\"index-module_mediaWrap_213jB\">\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">在倒金字塔结构中，最上方的是客户，这是由于我们身处供过于求的时代，&ldquo;客户至上&rdquo;的地位决定的，也是因为这个倒金字塔所要进行的最重要的萃取行业know-how的实践，都是和客户一起产生的。有人可能觉得，这个倒金字塔结构有些像咖啡杯的滤纸，如果有这种感觉就对了，因为没有比这种结构更能形象地反映&ldquo;萃取&rdquo;和&ldquo;沉淀&rdquo;其实是同时进行的。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">只有进行了足够的萃取，以及大量的资源和数据的集中、结构化、可智能配置化，我们可以说，中台的建设开始了。它将给前端输出千人千面的服务，让客户和我们紧密相连，也可以给后台源源不断的沉积智慧资产，从而满足企业数字化转型和数据大脑的打造。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">最终，中台的建设，将成为数字化转型时代最核心、最刚需的工作，我们作为行业的一份子，对此的推动将对国计民生、经济发展产生重要的积极影响，我们责任在肩、任重道远。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">文中题图基于VRF授权。</span></p>\n</div>\n<div class=\"index-module_mediaWrap_213jB\">&nbsp;</div>\n</div>\n</div>\n<div class=\"index-module_mediaWrap_213jB\">&nbsp;</div>\n</div>\n</div>\n</div>\n</div>', '明略科技吴明辉：建设智能时代的企业中台，是产业升级的刚需', null, 'inherit', null, null, null, '1544356231896547328', 'chapter', '1533544727530094592', null, null, '0', '1', '0', '20', '1', '2021-09-01 16:40:36', '192.168.1.23', '1', '2021-09-01 16:51:46', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1544401216171851784', '<p>导读：2015年阿里巴巴提出&ldquo;大中台，小前台&rdquo;的中台战略，通过实施中台战略找到能够快速应对外界变化，整合阿里各种基础能力，高效支撑业务创新的机制。阿里巴巴中台战略最早从业务中台和数据中台建设开始，采用了双中台的建设模式，到后来发展出了移动中台、技术中台和研发中台等，这些中台的能力综合在一起就构成了阿里巴巴企业级数字化能力。传统企业在技术能力、组织架构和商业模式等方面与阿里巴巴存在非常大的差异，在实施中台战略时是否可以照搬阿里巴巴中台建设模式？传统企业中台数字化转型需要提升哪些方面的基本能力呢？下面我们一起来分析分析。</p>\n<p><img src=\"http://192.168.1.23:8088/store/202109/01174417yWREWiP2.jpg\" /></p>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">00 中台能力总体框架</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">中台建设过程从根本上讲是企业自身综合能力持续优化和提升的过程，最终目标是实现企业级业务能力复用和不同业务板块能力的联通和融合。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">企业级的综合能力，一般包含以下四种：业务能力、数据能力、技术能力和组织能力，如图2-1所示。</span></p>\n<p><span class=\"bjh-p\"><img src=\"http://192.168.1.23:8088/store/202109/01174529pkX3seQX.jpg\" /></span></p>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">▲图2-1 企业中台数字化转型基本能力框架</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">业务能力主要体现为对中台领域模型的构建能力，对领域模型的持续演进能力，企业级业务能力的复用、融合和产品化运营能力，以及快速响应市场的商业模式创新能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">数据能力主要体现为企业级的数据融合能力、数据服务能力以及对商业模式创新和企业数字化运营的支撑能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">技术能力主要体现为对设备、网络等基础资源的自动化运维和管理能力，对微服务等分布式技术架构体系化的设计、开发和架构演进能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">组织能力主要体现为一体化的研发运营能力和敏捷的中台产品化运营能力，还体现为快速建设自适应的组织架构和中台建设方法体系等方面的能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">这些能力相辅相成，融合在一起为企业中台数字化转型发挥最大效能。接下来，我们一起来看看在不同的领域应该如何实现这些能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">01 业务中台</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">企业所有能力建设都是服务于前台一线业务的。从这个角度来讲，所有中台应该都可以称为业务中台。但我们所说的业务中台一般是指支持企业线上核心业务的中台。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">业务中台承载了企业核心关键业务，是企业的核心业务能力，也是企业数字化转型的重点。业务中台的建设目标是：&ldquo;将可复用的业务能力沉淀到业务中台，实现企业级业务能力复用和各业务板块之间的联通和协同，确保关键业务链路的稳定高效，提升业务创新效能。&rdquo;</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">业务中台的主要目标是实现企业级业务能力的复用，所以业务中台建设需优先解决业务能力重复建设和复用的问题。通过重构业务模型，将分散在不同渠道和业务场景（例如：互联网应用和传统核心应用）重复建设的业务能力，沉淀到企业级中台业务模型，面向企业所有业务场景和领域，实现能力复用和流程融合。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">图2-2是一个业务中台示例。在业务中台设计时，我们可以将用户管理、订单管理、商品管理和支付等这些通用的能力，通过业务领域边界划分和领域建模，沉淀到用户中心、订单中心、商品中心和支付中心等业务中台，然后基于分布式微服务技术体系完成微服务建设，形成企业级解决方案，面向前台应用提供可复用的业务能力。</span></p>\n</div>\n<div class=\"index-module_mediaWrap_213jB\"><img src=\"http://192.168.1.23:8088/store/202109/01174615WP90gdIo.jpg\" /></div>\n<div class=\"index-module_mediaWrap_213jB\">\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">▲图2-2 业务中台示例</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">在技术实现上，中台的系统落地可以采用微服务架构。微服务是目前公认的业务中台技术最佳实现，可以有效提升业务扩展能力，实现业务能力复用。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">在业务建模上，中台领域建模可以采用领域驱动设计（DDD）方法，通过划分业务限界上下文边界，构建中台领域模型，根据领域模型完成微服务拆分和设计。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">业务中台可以面向前台应用提供基于API接口级的业务服务能力，也可以将领域模型所在的微服务和微前端组合为业务单元，以组件的形式面向前台应用，提供基于微前端的页面级服务能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">业务中台建设完成后，前台应用就可以联通和组装各个不同中台业务板块，既提供企业级一体化业务能力支撑，又可以提供灵活的场景化销售能力支撑。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">02 数据中台</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">数据中台与业务中台相辅相成，共同支持前台一线业务。数据中台除了拥有传统数据平台的统计分析和决策支持功能外，会更多聚焦于为前台一线交易类业务提供智能化的数据服务，支持企业流程智能化、运营智能化和商业模式创新，实现&ldquo;业务数据化和数据业务化&rdquo;。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">最近几年，数据应用领域出现了很多新的趋势。数据中台建设模式也随着这些趋势在发生变化，主要体现在以下几点。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">第一，数据应用技术发展迅猛。近几年涌现出了大量新的数据应用技术，如NoSQL、NewSQL和分布式数据库等，以及与数据采集、数据存储、数据建模和数据挖掘等大数据相关的技术。这些技术解决业务问题的能力越来越强，但同时也增加了技术实现的复杂度。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">第二，数据架构更加灵活。在从单体向微服务架构转型后，企业业务和数据形态也发生了很大的变化，数据架构已经从集中式架构向分布式架构转变。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">第三，数据来源更加多元化，数据格式更加多样化。随着车联网、物联网、LBS和社交媒体等数据的引入，数据来源已从单一的业务数据向复杂的多源数据转变，数据格式也已经从以结构化为主向结构化与非结构化多种模式混合的方向转变。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">第四，数据智能化应用将会越来越广泛。在数字新基建的大背景下，未来企业将汇集多种模式下的数据，借助深度学习和人工智能等智能技术，优化业务流程，实现业务流程的智能化，通过用户行为分析提升用户体验，实现精准营销、反欺诈和风险管控，实现数字化和智能化的产品运营以及AIOps等，提升企业数字智能化水平。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">面对复杂的数据领域，如何建设数据中台管理并利用好这些数据？</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">这对企业来说是一个非常重要的课题。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">数据中台的大部分数据来源于业务中台，经过数据建模和数据分析等操作后，将加工后的数据，返回业务中台为前台应用提供数据服务，或直接以数据类应用的方式面向前台应用提供API数据服务。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">数据中台一般包括数据采集、数据集成、数据治理、数据应用和数据资产管理，另外还有诸如数据标准和指标建设，以及数据仓库或大数据等技术应用。图2-3是2017年阿里云栖大会上的一个数据中台示例。</span></p>\n<p><span class=\"bjh-p\"><img src=\"http://192.168.1.23:8088/store/202109/011747452F91NAvK.jpg\" /></span></p>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">▲图2-3 数据中台示例（图参考：2017年阿里云栖大会）</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">综上所述，数据中台建设需要做好以下三方面的工作。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">一是建立统一的企业级数据标准指标体系，解决数据来源多元化和标准不统一的问题。企业在统一的数据标准下，规范有序地完成数据采集、数据建模、数据分析、数据集成、数据应用和数据资产管理。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">二是建立与企业能力相适应的数据研发、分析、应用和资产管理技术体系。结合企业自身技术能力和数据应用场景，选择合适的技术体系构建数据中台。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">三是构建支持前台一线业务的数据中台。业务中台微服务化后，虽然提升了应用的高可用能力，但是随着数据和应用的拆分，会形成更多的数据孤岛，会增加应用和数据集成的难度。在业务中台建设的同时，需要同步启动数据中台建设，整合业务中台数据，消除不同业务板块核心业务链条之间的数据孤岛，对外提供统一的一致的数据服务。用&ldquo;业务+数据&rdquo;双中台模式，支持业务、数据和流程的融合。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">数据中台投入相对较大，收益周期较长，但会给企业带来巨大的潜在商业价值，也是企业未来数字化运营的重要基础。企业可以根据业务发展需求，制定好阶段性目标，分步骤、有计划地整合好现有数据平台，演进式推进数据中台建设。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">03 技术中台</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">业务中台落地时需要有很多的技术组件支撑，这些不同技术领域的技术组件就组成了技术中台。业务中台大多采用微服务架构，以保障系统高可用性，有效应对高频海量业务访问场景，所以技术中台会有比较多的微服务相关的技术组件。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">一般来说，技术中台会有以下几类关键技术领域的组件，如API网关、前端开发框架、微服务开发框架、微服务治理组件、分布式数据库以及分布式架构下诸如复制、同步等数据处理相关的关键技术组件，如图2-4所示。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">1. API网关</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">微服务架构一般采用前后端分离设计，前端页面逻辑和后端微服务业务逻辑独立开发、独立部署，通过网关实现前后端集成。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">前台应用接入中台微服务的技术组件一般是API网关。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">API网关主要包括：鉴权、降级限流、流量分析、负载均衡、服务路由和访问日志等功能。API网关可以帮助用户，方便地管理微服务API接口，实现安全的前后端分离，实现高效的系统集成和精细的服务监控。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">2. 开发框架</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">开发框架主要包括前端开发框架和后端微服务开发框架。基于前、后端开发框架，分别完成前端页面逻辑和后端业务逻辑的开发。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">前端开发框架主要是面向PC端或者移动端应用，用于构建系统表示层，规范前后端交互，降低前端开发成本。</span></p>\n<p><span class=\"bjh-p\"><img src=\"http://192.168.1.23:8088/store/202109/01174926uKet7tng.jpg\" /></span></p>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">▲图2-4 技术中台关键技术领域</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">微服务开发框架用于构建企业级微服务应用。一般具备自动化配置、快速开发、方便调试及部署等特性，提供微服务注册、发现、通信、容错和监控等服务治理基础类库，帮助开发人员快速构建产品级的微服务应用。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">开发框架一般都支持代码自动生成、本地调试和依赖管理等功能。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">3. 微服务治理</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">微服务治理是在微服务的运行过程中，针对微服务的运行状况采取的动态治理策略，如服务注册、发现、限流、熔断和降级等，以保障微服务能够持续稳定运行。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">微服务治理主要应用于微服务运行中的状态监控、微服务运行异常时的治理策略配置等场景，保障微服务在常见异常场景下的自恢复能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">微服务治理技术组件一般包括服务注册、服务发现、服务通信、配置中心、服务熔断、容错和微服务监控等组件。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">常见的微服务治理有Dubbo、Spring Cloud和Service Mesh等技术体系。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">4. 分布式数据库</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">分布式数据库一般都具有较强的数据线性扩展能力，它们大多采用数据多副本机制实现数据库高可用，具有可扩展和低成本等技术优势。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">分布式数据库一般包括三类：交易型分布式数据库、分析型分布式数据库和交易分析混合型分布式数据库。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">交易型分布式数据库用于解决交易型业务的数据库计算能力，它支持数据分库、分片、数据多副本，具有高可用的特性，提供统一的运维界面，具备高性能的交易型业务数据处理能力。主要应用于具有跨区域部署和高可用需求，需支持高并发和高频访问的核心交易类业务场景。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">分析型分布式数据库通过横向扩展能力和并行计算能力，提升数据整体计算能力和吞吐量，支持海量数据的分析。主要应用于大规模结构化数据的统计分析、高性能交互式分析等场景，如数据仓库、数据集市等。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">交易分析混合型分布式数据库通过资源隔离、分时和数据多副本等技术手段，基于不同的数据存储、访问性能和容量等需求，使用不同的存储介质和分布式计算引擎，同时满足业务交易和分析需求。主要应用于数据规模大和访问并发量大，需要解决交易型数据同步到分析型数据库时成本高的问题，需要解决数据库入口统一的问题，需要支持高可用和高扩展性等数据处理业务场景。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">5. 数据处理组件</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">为了提高应用性能和业务承载能力，降低微服务的耦合度，实现分布式架构下的分布式事务等要求，技术中台还有很多数据处理相关的基础技术组件。如：分布式缓存、搜索引擎、数据复制、消息中间件和分布式事务等技术组件。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">分布式缓存是将高频热点数据集分布于多个内存集群节点，以复制、分发、分区和失效相结合的方式进行维护，解决高并发热点数据访问性能问题，降低后台数据库访问压力，提升系统吞吐能力。典型的开源分布式缓存技术组件有Redis。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">搜索引擎主要解决大数据量的快速搜索和分析等需求。将业务、日志类等不同类型的数据，加载到搜索引擎，提供可扩展和近实时的搜索能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">数据复制主要解决数据同步需求，实现同构、异构数据库间以及跨数据中心的数据复制，满足数据多级存储、交换和整合需求。主要应用于基于表或库的业务数据迁移、业务数据向数据仓库复制等数据迁移场景。数据复制技术组件大多采用数据库日志捕获和解析技术，在技术选型时需考虑数据复制技术组件与源端数据库的适配能力。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">消息中间件主要适用于数据最终一致性的业务场景，它采用异步化的设计，实现数据同步转异步操作，支持海量异步数据调用，并通过削峰填谷设计提高业务吞吐量和承载能力。它被广泛用于微服务之间的数据异步传输、大数据日志采集和流计算等场景。另外，在领域驱动设计的领域事件驱动模型中，消息中间件是实现领域事件数据最终一致性的非常关键的技术组件，可以实现微服务之间的解耦，满足&ldquo;高内聚，松耦合&rdquo;设计原则。典型的开源消息中间件有Kafka等。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">分布式事务主要是解决分布式架构下事务一致性的问题。单体应用被拆分成微服务后，原来单体应用大量的内部调用会变成跨微服务访问，业务调用链路中任意一个节点出现问题，都可能造成数据不一致。分布式事务是基于分布式事务模型，保证跨数据库或跨微服务调用场景下的数据一致性。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">分布式事务虽然可以实时保证数据的一致性，但过多的分布式事务设计会导致系统性能下降。因此微服务设计时应优先采用基于消息中间件的最终数据一致性机制，尽量避免使用分布式事务。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">技术中台是业务中台建设的关键技术基础。在中台建设过程中，可以根据业务需要不断更新和吸纳新的技术组件，也可以考虑将一些不具有明显业务含义的通用组件（如认证等），通过抽象和标准化设计后纳入技术中台统一管理。为了保证业务中台的高性能和稳定性，在技术组件选型时一定要记住：尽可能选用成熟的技术组件。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">关于作者：</span><span class=\"bjh-strong\">欧创新</span>，某大型保险公司架构师，拥有十多年的软件架构设计经验。热衷于DDD、中台和分布式微服务架构设计。在DDD、中台和分布式微服务架构设计方面有深厚的积累，擅长分布式微服务架构设计。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">邓頔</span>，某大型保险公司高级工程师，全国青年岗位能手。致力于基于DDD的企业级中台微服务架构改造实践，精通前端开发相关技术栈，拥有丰富的企业级微前端实战经验。</span></p>\n</div>\n</div>\n</div>\n</div>\n</div>', '终于有人把业务中台、数据中台、技术中台都讲明白了', null, 'inherit', null, null, 'yewuzhongtai', '1544356231896547328', 'chapter', '1533544727530094592', null, null, '0', '0', '1', null, '1', '2021-09-01 17:39:04', '192.168.1.23', '1', '2021-12-20 14:19:19', '192.168.1.23', 'normal', '1');
@@ -1484,7 +1666,7 @@ INSERT INTO `k_pubs` VALUES ('1544414732358434826', '<p><img src=\"http://192.16
 INSERT INTO `k_pubs` VALUES ('1544414748162572291', '<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\"><span class=\"bjh-strong\">编者按：</span>本文转载自网易副总裁，网易杭州研究院执行院长汪源的个人公众号<span class=\"bjh-strong\">&ldquo;冷技术热思考&rdquo;</span>（欢迎搜索关注）。上周的云创峰会上，汪源承诺会写三篇文章，力求说清楚什么是中台，什么时候要考虑建中台，怎么建中台。今天是第一篇，目标是厘清什么是中台。<span class=\"bjh-strong\">以下为原文</span><span class=\"bjh-strong\">：</span></span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">中台的概念一热，很多似是而非的东西都在往中台的概念上凑，一下子出现很多中台，如业务中台、数据中台、技术中台、算法中台、移动中台等等。特别是很多原来称作平台的，现在也都摇身一变成了中台，赶时髦。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">一个概念太过宽泛是不利的，如果随随便便都是中台，必然导致很多所谓的中台项目失败，导致中台无用论。所以有必要对中台的概念做一个比较准确的定义。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-strong\">什么是中台？</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>要定义中台，重要的是要能比较明确的区分中台和平台。<span class=\"bjh-strong\">中台和平台都是某种共性能力，区分两者的重点一是看是否具备业务属性，二是看是否是一种组织。</span>中台是支持多个前台业务且具备业务属性的共性能力组织，平台是支持多个前台或中台业务且不具备业务属性的共性能力。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>为什么要强调中台必须具备业务属性？可以来看一个例子。我们可以分析什么叫数据中台。如果一个企业把所有业务的数据都存储在Oracle里，我们能说这个Oracle数据库是数据中台吗？显然大家都会说不是（否则中台不是几十年的老古董了？）。那么现在很多企业换成了Hadoop，所有业务数据都在一个Hadoop集群里，能说是数据中台吗？显然也不是，这个Hadoop无非跟原来的Oracle一样存了一堆数据而已。有人说这是因为这个Hadoop集群只是一个系统，中台必须是一个组织。那么我们再加上建设和维护这个Hadoop集群的团队，整个加起来就是中台了吗？</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>仍然不是，因为这个团队是不需要为业务负责的，不具备业务属性。而现在大家比较公认的数据中台，指的是确保OneID、OneData得以实现的组织，使得数据不再是各前端业务独立管理，而是通过统一的团队在数据标识、指标、数据仓库等方面实现了跨业务的整合。之所以这样大家会认为是名符其实的数据中台，是因为指标一定是面向业务的，数据仓库的建设一定也包含了一些业务逻辑。所以那个大大的Hadoop并不是数据中台，而是大数据平台。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-strong\">我们还可以看到是中台还是平台与所在的业务环境相关</span>。同样的能力对A业务来说可能具备业务属性从而是中台，但对B业务来说没有业务属性从而是平台。比如说IDC建设和运维对AWS来说可谓至关重要的业务中台，而对绝大多数企业来说只能说是平台。PaaS平台对SaaS厂商来说是业务中台，但对绝大多数企业来说也只能说是平台。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>所以，不具备业务属性的能力，即便是共性的，即便有一个专职的部门在做，即便对业务非常重要，也不能称之为中台，而还是应该称之为平台。否则就会出现很多与业务八杆子打不着的各种中台，混淆视听。因此，应该说所有中台都是业务中台，没有别的类型的中台。数据中台、搜索中台、内容中台、零售中台等等，都是特定形式的业务中台，也还是业务中台。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>中台的定义还要求以下两点：</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-strong\">1. 中台是一种共性能力组织，支持了多个业务。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-strong\">2. 中台支持的是多个前台业务。</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>第一点不用多说，只支持一个业务的能力至少暂时不能称为中台（当然可以有进一步建设为中台的规划或可能性）。之所以强调第二点是因为有太多的公司的业务不是靠前台打下来的，而是靠财务后台做账做出来的。理论上可以有，但我们应该支持这样增强做账能力的中台吗？对于那些专业提供做账服务的公司，还真需要这样的中台，但这时做账就是它的前台业务了。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>中台的定义并没有限定中台的建设层次。中台可以在很多个层次上建设，并不是说必须是企业或集团级别的。BU和BG层面建设中台往往更常见，也通常很有意义。即便更小的层面比方几十人的小部门，中台也很有价值。比如一个小团队也可以做电商业务，这时如果有一套好用的电商中台那就帮了大忙了，而事实上业界也有很多公司在提供这样的能力。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-strong\">典型的中台有哪些？</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>除了常说的业务中台，我们还经常听到数据中台、用户中台、搜索中台、推荐中台、内容中台、技术中台、算法中台、移动中台、研发中台等等一系列的XX中台的说法，但这些中台未必都是真正的中台。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>前面已经说过，广义上讲业务中台包含了所有中台，不同的XX中台都是业务中台的细分方向，反映的是该中台在业务领域或者技术上的某些特征。但大家往往只用业务中台来指称在线业务中台。基于这个假定，当前典型的真正的中台大致只有以下几个：</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">01</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">（狭义的）业务中台</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>一般指在线业务为典型特征的中台。在OLDI（Online Data-Intensive）时代，越来越多的企业的核心业务都是在线业务，因此把在线业务中台简称为业务中台。但对那些不是以在线业务为主的企业，它需要的业务中台可能就不是在线业务中台了，而是数据中台或别的什么中台。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">02</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">数据中台</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>一般指以数据采集、数据集成、数据治理，指标体系和数据仓库统一建设等数据管理活动为典型特征的中台。同样，在OLDI时代，数据中台越来越重要。狭义的业务中台也就是在线业务中台负责OLDI中的OL（Online），数据中台负责OLDI中的DI（Data-Intensive）。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">03</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">用户中台</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>用户中台可以认为是一种特殊的数据中台，一般以用户ID统一、全域用户画像建设、全域会员体系建设等为典型特征。用户中台很通用，比更广义的数据中台往往更常见。很多企业没能力建设更全面的数据中台，但建设了会员中心等用户中台。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">04</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">内容中台</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>内容中台往往也可以认为是一种特殊的数据中台，一般以内容的采买、内容爬取、内容的加工处理、内容安全保障等为典型特征。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">05</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-p\">搜索推荐中台</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>这两个中台比较像，因为搜索和推荐的技术比较相似。这两个中台一般是为推荐和搜索系统提供一套相对标准的工作流程，同时支持流程各环节的可定制能力，从而支持多个前端推荐搜索业务的快速开发。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>当然还有很多其他根据业务需要建设的中台，比方说对美团/饿了吗来说，本地配送体系可以建设为中台，前提是这个体系不仅用于送餐。在电商行业，往往渠道运营用单独的系统和团队来支持各个BU（一般按品类分），也可以说是中台。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p><span class=\"bjh-strong\">技术/算法/移动/研发中台当前基本不存在</span></p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>一般来说，没有技术中台，这是因为以技术为典型特征，又具备业务属性的中台太难找了，没有一个很好的案例。可以看看业界所谓的技术中台，包含了从IaaS到中间件等一系列在线业务技术，但能称这些为中台吗？可以把里面每个模块都拿出来分析，保证你找不到一个跟业务相关的字眼。所以这些并不是中台。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>其实A公司也只说业务中台和数据中台。其他的中台都是某些咨询公司或不明真相的群众牵强附会造出来的。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>并不是说不能有技术中台，而是没必要特别的称作技术中台而非业务中台。对于提供技术服务的企业，它的业务前台就是技术前台，它的业务中台就是技术中台。比方说SaaS厂商的中台往往是个PaaS，这时这个PaaS可以称之为技术中台，但也是这个产商的业务中台。同样的一个PaaS，对于大多数别的企业，就变成只是支撑业务但本身没有业务属性的技术平台了。所以，为了避免混淆，导致把平台说成中台，不如坚持认为不存在技术中台。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>同样的道理，移动中台似乎只对做移动应用开发业务（比如说很多外包产商）的企业来说才是中台，但对这些企业来说移动中台也就是它的业务中台，所以也宁可不搞出一个移动中台这样的新名词为好。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>那么，什么才是研发中台？H公司有专职的研发部负责支持所有前端业务的研发，让听得见炮火的人指挥战斗，可能是名副其实的研发中台。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>总之一句话，当前并没有好的技术 / 算法 / 移动 / 研发中台，那些出来宣传这些中台的要么是自己搞不清中台概念，糊涂，要么就是骗子。不过没有这些中台说明整个行业在这方面的积累还不够，是一种不足，希望过几年有真正的这些中台出来。</p>\n</div>\n<div class=\"index-module_textWrap_3ygOc\">\n<p>这是关于中台系列的第一篇，目的是厘清什么是中台，什么不是中台。下一篇将讨论什么时候要建中台及怎么建设中台，敬请期待。</p>\n<p>&nbsp;</p>\n</div>', '所有的中台都是业务中台', null, 'inherit', null, null, null, '1544356231896547328', 'chapter', '1533544727530094592', null, null, '0', '2', '1', null, '1', '2021-09-01 18:32:50', '192.168.1.23', '1', '2021-09-01 19:04:37', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1544422560041189382', '<p>编辑导语：&ldquo;中台&rdquo;一词近来经常被提及。作为软件平台的演化，中台在为产品服务、不断提升效率时，我们也可以思考&mdash;&mdash;中台的价值究竟体现在何处？内容中台与其他中台的相同点是什么？它自身的能力体系划分又可以如何界定？</p>\n<p><img src=\"http://192.168.1.23:8088/store/202109/01204936x2711mcl.jpg\" /></p>\n<h2 id=\"toc-1\">一、前言</h2>\n<p>距离上一篇中台的文章已经差不多过去一年了，在700+需求后，我开始逐渐去思考，中台的能力是什么？中台对业务的价值在哪里？中台如何去更进一步？</p>\n<h2 id=\"toc-2\">二、中台</h2>\n<p>中台概念相信大家都多多少少的知道一些，简单点说，就是将通用的业务抽离，把这个整合成一个产品，这个产品为其他需要用到这个业务的产品提供服务，避免重复造轮子。</p>\n<h3>内容中台</h3>\n<p>和其他中台一样，既然是为了避免重复造轮子，那么内容中台就需要将各业务的的内容模块的通用能力抽离，形成内容中台，为其他产品提供内容服务，从而降低成本。同时，内容中台需要不断提升自己的中台能力，从而提升效率与服务质量。</p>\n<h2 id=\"toc-3\">三、内容中台能力体系</h2>\n<p>内容中台能力体系主要分为三个：</p>\n<ol>\n<li>内容基础体系；</li>\n<li>内容理解体系；</li>\n<li>内容质量体系。</li>\n</ol>\n<p>当然这个体系的划分没有一定的标准，大家也可以尝试从业务流程上去划分能力体系。</p>\n<h3>1. 内容基础体系</h3>\n<p>内容基础体系可以说是整个内容中台中最基础、最基本的体系。缺少这个，可以说整个内容中台就是空谈。</p>\n<p>内容基础体系主要负责的是内容标准化建设，包括入库、质检、审核、安全等全链路产品能力建设及优化，对平台效率和合理性负责。</p>\n<p>将内容从生产到消费整体流程进行拆解，可以简单的分为入库、处理、出库。那么抽出最基本的元素，就是入库、出库，也就是我生产完，直接消费，这样就完成了内容的任务。</p>\n<p>内容基础体系的核心就是入库、出库。</p>\n<p>入库就是把内容从外部获取过来的这样一个过程，常见的做法有爬虫、RSS及自己平台生产。</p>\n<p>出库就是输出可用内容池子或者内容接口的过程。这个可用的内容显然不是入库的所有内容，需要剔除一部分不符合平台规范的东西，特别要注意可能带来风险的内容。</p>\n<p>内容基础体系的核心指标就是采集数、审核数、审核效率以及稳定性。</p>\n<p>中台产品需要制定入库的规则，包括资源的分配策略、爬虫监控等。产品还需要对审核流程进行优化，将流程进行拆解抽离，一个模块只干一件事情，从而最大化效率，进而提升整个基础体系的效率。比如审核只负责安全，通过后才进入下一个环节。</p>\n<h3>2. 内容理解体系</h3>\n<p>内容理解体系是中台的大脑，缺少这个，内容中台输出的内容可能有点傻傻的。想象一下，你去买衣服，但店家把所有的衣服都包好随意丢在地上，当然你可能一眼就看到了你想要的，但我想大多数时候，大部分人都会直接离开这家店。</p>\n<p>内容理解体系就像是按照衣服的特征，比如袖子长度、厚度、穿着位置等做了个分类，分门别类进行存放、展示。</p>\n<p>回到内容上，内容理解体系，主要是对内容进的发布源、内容、发布时间等做打标策略，提取内容的特征后，就可以通过这些特征可以把难以理解的内容变成一个个小标签。</p>\n<p>作为中台产品，需要规定内容分类的颗粒度与特征要素，颗粒度通常细化到二级分类，比如汽车&mdash;宝马、财经&mdash;IPO。当然可以用更细颗粒度的分类方法，不过越细，分类越难，维护成本越高。</p>\n<p>制定好规则后就需要提供相应的分类工具供支持部门使用，主要是对结果进行复核确认，并提高算法准确度。内容理解技术主要用的是文本聚类和文本语义识别，计算出各特征的权重，取权重大于特定数值的特征作为内容的标签，从而实现内容理解的目的。</p>\n<h3>3. 内容质量体系</h3>\n<p>内容质量体系的目的就是将内容进行&ldquo;质量&rdquo;分类、发现，这里的质量和内容战略有关，将符合战略的优质文章进行挖掘，从而达成平台的目标。</p>\n<p>那这一块一是通过前期的数据和经验积累，二是通过内容分发策略的配合。最终通过内容数据与平台战略不断修正质量策略，达到提前挖掘优质内容的目的，并提升个业务的内容分发水平。</p>\n<h2 id=\"toc-4\">四、结语</h2>\n<p>内容中台能力体系就说到这吧，五一临近，希望可以在假期建立属于自己的中台产品方法论，也欢迎大家来一起探讨~</p>\n<p>&nbsp;</p>\n<p>作者：宇觞醉月；公众号：阿宅的产品笔记</p>\n<p>本文由 @宇觞醉月 原创发布于人人都是产品经理，未经作者许可，禁止转载。</p>\n<p>题图来自Unsplash，基于CC0协议。</p>', '千万级内容中台能力体系', null, 'inherit', null, null, null, '1544356231896547328', 'chapter', '1533544727530094592', null, null, '0', '8', '8', null, '1', '2021-09-01 19:03:52', '192.168.1.23', '1', '2021-09-01 20:49:40', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1544422567918092296', '<p>在外部对手环伺、内部组织架构新调整大背景下, &ldquo;企鹅号&rdquo;将如何玩转内容生态?</p>\n<p>2018年9月30日，腾讯对组织架构进行了公司历史上新一轮的调整。在新成立的平台与内容事业群（PCG）中，整合了原社交网络事业群（SNG）、原移动互联网事业群（MIG）、原网络媒体事业群（OMG）中，与社交平台、流量平台、数字内容、核心技术等高度关联且具有高融合性的板块，使其成为了一个整体。</p>\n<p>可以说，在腾讯本轮架构调整中，两个新成立的BG（云与智慧产业事业群（CSIG）、平台与内容事业群（PCG））被给予厚望，分别承担着消费互联网与产业互联网生态融合、社交与内容生态创新的重要探索。</p>\n<p>社交与内容生态的融合创新，这个将是PCG未来的命题，如何打造？在刚刚结束的腾讯全球合作伙伴大会上，腾讯副总裁林松涛分享腾讯内容生态布局，并阐述了腾讯以内容贯穿消费互联网的详细计划。</p>\n<p>&ldquo;这是在去年腾讯的大内容战略的一次升级，腾讯已经形成了内容生态的总体布局，既以微信、QQ和QQ空间形成用户平台；以腾讯新闻、微信公众平台、微信看一看、QQ看点、快报、浏览器等综合信息流产品，腾讯视频、微视等视频影音产品，共同形成内容产品矩阵；而<strong>企鹅号定位为内容中台</strong>。&rdquo;</p>\n<p><img src=\"http://192.168.1.23:8088/store/202109/01205159NiKJq5bZ.jpg\" /></p>\n<p>1</p>\n<p><strong>打造内容中台？</strong></p>\n<p>值得注意的是，&ldquo;企鹅号&rdquo;首次公开正式对外公布了其&ldquo;内容中台&rdquo;的平台定位，为什么？</p>\n<p>在上一段中，筱瞧来了提炼出几个关键词：平台、矩阵和中台。深入分析，你会发现，这个大计划中其实是分三个层次的，其中：</p>\n<p>第一层为<strong>用户平台</strong>，包括微信、QQ和QQ空间等，这个是腾讯内容生态的基础用户平台，是一个巨大的流量池；</p>\n<p>第二层为<strong>内容产品</strong>，包括腾讯新闻、微信公众平台、微信看一看、QQ看点等；这一部分你也可以理解为，它既是腾讯的内容产品矩阵，也是企鹅号&ldquo;一点接入，全平台分发&rdquo;的内容触达用户渠道；</p>\n<p>第三层就是&ldquo;内容中台&rdquo;，&ldquo;企鹅号&rdquo;作为腾讯的内容中台，它其实更像一个内容调度工作的中枢系统，影响着腾讯大内容生态海量内容和流量的去向，将更多优质的内容触达给真正需要的用户。</p>\n<p>筱瞧认为，这个&ldquo;内容中台&rdquo;才是核心武器。去年，当企鹅号宣布&ldquo;百亿计划&rdquo;扶持内容创业者时，筱瞧曾撰文《拿300亿去切万亿内容大蛋糕，你和你的企鹅号够班麽》，这篇文章其实就提到了类似中台的概念，而在这次大会上，筱瞧认为，企鹅号的&ldquo;内容中台&rdquo;定位愈发清晰和落地起来了。</p>\n<p>&ldquo;内容中台&rdquo;为什么重要，因为以目前的内容生态环境来说，吸引内容创业者的不再是巨头&ldquo;吆喝&rdquo;的重金扶持，而是，内容平台方如何让内容创作者在你的平台上可以产生源源不断提供优质内容的动力。他们不希望平台只是作为一个内容分发的渠道，而创作者永远不知道他们的精准用户在哪里，哪个渠道真正适合他们？用户希望看哪些内容？我如何更懂用户？</p>\n<p>这正是&ldquo;内容中台&rdquo;的历史使命。</p>\n<p>企鹅号这次全新发布的APP其中一个重要的功能就是通过后台大数据分析，提供优秀的数据工具产品来帮助内容创业者更好了解他的用户，得到更多的创作思路和灵感。</p>\n<p>另一方面，通过内容标签和人工运营相结合的方式，企鹅号可以将好内容与合适的内容平台进行匹配，真正让创作者只专注做内容，把渠道分发的事情放心交给企鹅号，让好内容被分发到真正找到适合的渠道，实现流量和收益的最大化。</p>\n<p>2</p>\n<p><strong>内容生态打法迭代</strong></p>\n<p>作为内容中台，企鹅号想要聚集更多的优秀内容创业者产出更多的好内容，则需要生态的打法。</p>\n<p>&ldquo;企鹅号目前已经有250多万作者，日流量同比增长300%以上，年收入超过百万的创作者超过1000家，创作者单月收入最高超过3000万。&rdquo; 腾讯内容平台部副总经理、腾讯短视频产品部副总经理陈鹏表示。面向未来，企鹅号发布了&ldquo;能力升级、商业升级和创作者生态升级&rdquo;的三大升级政策。</p>\n<p>在能力升级方面，企鹅号不断强化流量优势，在过去的一年中，除了传统的几大平台包括微信看一看、QQ浏览器、腾讯视频等，目前新增了微视和yoo视频两大短视频内容新平台，进一步扩展了内容分发矩阵，实现了从社交平台到新闻资讯平台、长视频、短视频，全面的覆盖。</p>\n<p>在商业升级方面，企鹅号将提供多元的扶持方案。其中，企鹅号的补贴政策将向原创、独家、稀缺品类和高消费时长的优质内容倾斜，在内容分成政策上则将引入更多原生广告形态。</p>\n<p>而在精品内容上，企鹅号重磅推出TOP计划，面向新赛道新平台联合出品优质内容，重点扶持潜力型创作者。企鹅号&ldquo;TOP计划&rdquo;旨在通过更高收益、更多模式、更多流量三方面激发创作力，联合潜力创作者出品优质内容, 不埋没每一个潜力创作者。</p>\n<p>据筱瞧了解，TOP计划将提供不低于50亿的专项内容创作基金、超100亿的全平台日流量，重点扶持超10000个潜力型创作者。</p>\n<p>在创作者生态升级方面，企鹅号将带来创作工具、创作空间、创作成长和创作投资的全面升级，重点聚焦创作能力、版权能力、二次创作能力和社群能力的打造。首次发布具有创作、成长及运营管理功能的企鹅号APP，提供大数据热点分析、线上培训交流、图文视频发布等功能。</p>\n<p>企鹅号还特别增强内容版权化能力，提供更强的保护机制和更多追偿手段，同时引入更多原创版权，开放二次创作权利，保证内容合规创作和原创作者权益。</p>\n<p>与此同时，企鹅号还升级了社群能力，将提供从线上APP到线下的培训计划，聚集各品类资源，促进创作者相互学习和交流。通过WeSpace打造线下拍摄、培训和聚会文创的集合体，企鹅号将为创作者提供一站式拍摄和后期设备，结合腾讯特色的IP场景、用户自定义场景，帮助创作者们创作更优质的短视频内容。目前，WeSpace腾讯短视频空间主要布局深圳、北京、上海等10多个城市。</p>', '三位一体”内容生态，企鹅号为什么要做“内容中台”？', null, 'inherit', null, null, null, '1544356231896547328', 'chapter', '1533544727530094592', null, null, '0', '4', '2', null, '1', '2021-09-01 19:03:54', '192.168.1.23', '1', '2021-09-01 20:52:56', '192.168.1.23', 'normal', '1');
-INSERT INTO `k_pubs` VALUES ('1545223091294748672', '世界知识产权组织在1977年版的《供发展中国家使用的许可证贸易手册》中，给技术下的定义：“技术是制造一种产品的系统知识，所采用的一种工艺或提供的一项服务，不论这种知识是否反映在一项发明、一项外形设计、一项实用新型或者一种植物新品种，或者反映在技术情报或技能中，或者反映在专家为设计、安装、开办或维修一个工厂或为管理一个工商业企业或其活动而提供的服务或协助等方面。”这是至今为止国际上给技术所下的最为全面和完整的定义。知识产权组织把世界上所有能带来经济效益的科学知识都定义为技术。', '技术 （技术在世界知识产权中的定义）', null, 'publish', null, null, null, '0', 'book', '1533544727530094592', null, null, '3', '0', '0', null, '1', '2021-09-04 00:04:54', '192.168.1.23', '1', '2021-09-04 00:04:54', '192.168.1.23', 'normal', '1');
+INSERT INTO `k_pubs` VALUES ('1545223091294748672', '世界知识产权组织在1977年版的《供发展中国家使用的许可证贸易手册》中，给技术下的定义：“技术是制造一种产品的系统知识，所采用的一种工艺或提供的一项服务，不论这种知识是否反映在一项发明、一项外形设计、一项实用新型或者一种植物新品种，或者反映在技术情报或技能中，或者反映在专家为设计、安装、开办或维修一个工厂或为管理一个工商业企业或其活动而提供的服务或协助等方面。”这是至今为止国际上给技术所下的最为全面和完整的定义。知识产权组织把世界上所有能带来经济效益的科学知识都定义为技术。', '技术 （技术在世界知识产权中的定义）', null, 'publish', null, null, 'jishu （jishuzaishijiezhishichanquanzhongdedingyi）', '0', 'book', '1533544727530094592', null, null, '3', '0', '0', null, '1', '2021-09-04 00:04:54', '192.168.1.23', '1', '2023-04-10 20:56:54', '127.0.0.1', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1545419674577715201', '<div>\n<div>\n<p>一、国家新闻出版署、国家版权局直属事业单位</p>\n<p>二、国家版权登记机构，我国唯一的计算机软件著作权登记、著作权质权登记机构</p>\n<p>以上是&ldquo;中国版权保护中心的说明&rdquo;，如果做为一个普通网站看，哪就还行，哪不了不用。</p>\n<p>但是！作为敢注明 国家新闻出版署、国家版权局直属事业单位 的一家网站，简直烂！烂到家了！烂到不能用！</p>\n<p>一、版权无法直接查询，现代大数据时代，互联网工业化下的一家网站，对自己的主要业务查询功能是怎么样的？</p>\n</div>\n</div>\n<p><img src=\"http://192.168.1.23:8088/store/202109/04185118oZpFiPp9.jpg\" /></p>\n<p><img src=\"http://192.168.1.23:8088/store/202109/04185136DNuAsjPM.jpg\" /></p>', '2021-09-04 13:06:02', null, 'inherit', null, null, null, '1545223091294748672', 'chapter', '1533544727530094592', null, null, '0', '0', '0', null, '1', '2021-09-04 13:06:03', '192.168.1.23', '1', '2021-09-04 18:52:11', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1545419687328399367', '<p>1234534234</p>', '2021-09-04 13:06:05', null, 'inherit', null, null, null, '1545223091294748672', 'chapter', '1533544727530094592', null, null, '0', '0', '0', null, '1', '2021-09-04 13:06:06', '192.168.1.23', '1', '2021-09-09 23:17:28', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1545419693603078146', '<p>121312312</p>', '2021-09-04 13:06:07', null, 'inherit', null, null, null, '1545223091294748672', 'chapter', '1533544727530094592', null, null, '0', '0', '0', null, '1', '2021-09-04 13:06:07', '192.168.1.23', '1', '2021-09-04 14:10:51', '192.168.1.23', 'normal', '1');
@@ -1501,6 +1683,22 @@ INSERT INTO `k_pubs` VALUES ('1545419706353762314', null, '2021-09-04 13:06:10',
 INSERT INTO `k_pubs` VALUES ('1545419706919993348', null, '2021-09-04 13:06:10', null, 'inherit', null, null, null, '1545223091294748672', 'chapter', '1533544727530094592', null, null, '0', '0', '0', null, '1', '2021-09-04 13:06:11', '192.168.1.23', '1', '2021-09-04 13:06:11', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1547701724307439620', '详情有很多', '测试之道', null, 'publish', null, null, null, '0', 'book', '1533544727530094592', null, null, '0', '0', '0', null, '1547698179520774144', '2021-09-10 20:14:06', '192.168.1.23', '1547698179520774144', '2021-09-10 20:14:06', '192.168.1.23', 'normal', '1');
 INSERT INTO `k_pubs` VALUES ('1547701778556567556', '<div class=\"para\" data-pid=\"2\"><strong>作品目录</strong></div>\n<div class=\"para\" data-pid=\"3\">第1章：测试基础知识</div>\n<div class=\"para\" data-pid=\"4\">1.1 现状和前景</div>\n<div class=\"para\" data-pid=\"5\">1.1.1 现状</div>\n<div class=\"para\" data-pid=\"6\">1.1.2 前景</div>\n<div class=\"para\" data-pid=\"7\">1.2 测试简介</div>\n<div class=\"para\" data-pid=\"8\">1.3 测试内容</div>\n<div class=\"para\" data-pid=\"9\">1.3.1 测试方法</div>\n<div class=\"para\" data-pid=\"10\">1.3.2 测试分类</div>\n<div class=\"para\" data-pid=\"11\">1.3.3 测试流程</div>\n<div class=\"para\" data-pid=\"12\">1.3.4 测试阶段</div>\n<div class=\"para\" data-pid=\"13\">1.3.5 测试模型</div>\n<div class=\"para\" data-pid=\"14\">1.4 测试工具</div>\n<div class=\"para\" data-pid=\"15\">第2章：前端自动化 - Selenium</div>\n<div class=\"para\" data-pid=\"16\">2.1&nbsp;<a href=\"https://baike.baidu.com/item/Selenium/18266\" target=\"_blank\" rel=\"noopener\" data-lemmaid=\"18266\">Selenium</a>&ndash; IDE</div>\n<div class=\"para\" data-pid=\"17\">2.1.1 Selenium IDE下载</div>\n<div class=\"para\" data-pid=\"18\">2.1.2 Selenium - IDE 工具特点</div>\n<div class=\"para\" data-pid=\"19\">2.1.3 Selenium IDE 测试创建</div>\n<div class=\"para\" data-pid=\"20\">2.2 Selenium &ndash; Java</div>\n<div class=\"para\" data-pid=\"21\">2.2.1 环境安装设置</div>\n<div class=\"para\" data-pid=\"22\">2.2.2 下载并配置<a href=\"https://baike.baidu.com/item/Eclipse/61703\" target=\"_blank\" rel=\"noopener\" data-lemmaid=\"61703\">Eclipse</a></div>\n<div class=\"para\" data-pid=\"23\">2.2.3 配置Firebug</div>\n<div class=\"para\" data-pid=\"24\">2.2.4 配置Selenium的WebDriver</div>\n<div class=\"para\" data-pid=\"25\">2.3 Selenium - Webdriver</div>\n<div class=\"para\" data-pid=\"26\">2.3.1 Selenium RC 对比 Webdriver</div>\n<div class=\"para\" data-pid=\"27\">2.3.2 Webdriver脚本使用</div>\n<div class=\"para\" data-pid=\"28\">2.3.3 Selenium 定位器</div>\n<div class=\"para\" data-pid=\"29\">2.3.4 等待机制</div>\n<div class=\"para\" data-pid=\"30\">2.3.5 捕捉屏幕截图</div>\n<div class=\"para\" data-pid=\"31\">2.4 Selenium - Python</div>\n<div class=\"para\" data-pid=\"32\">2.4.1 下载和安装<a href=\"https://baike.baidu.com/item/Python\" target=\"_blank\" rel=\"noopener\">Python</a>&nbsp;Selenium</div>\n<div class=\"para\" data-pid=\"33\">2.4.2 编写测试代码</div>\n<div class=\"para\" data-pid=\"34\">第3章：项目构建管理</div>\n<div class=\"para\" data-pid=\"35\">3.1&nbsp;<a href=\"https://baike.baidu.com/item/Maven\" target=\"_blank\" rel=\"noopener\">Maven</a>&nbsp;是什么<sup class=\"sup--normal\" data-sup=\"1\" data-ctrmap=\":1,\">&nbsp;[1]</sup><a class=\"sup-anchor\" name=\"ref_[1]_20892336\"></a>&nbsp;</div>\n<div class=\"para\" data-pid=\"36\">3.2 Maven 安装配置</div>\n<div class=\"para\" data-pid=\"37\">3.3 Maven POM</div>\n<div class=\"para\" data-pid=\"38\">3.4 Maven 构建配置文件</div>\n<div class=\"para\" data-pid=\"39\">3.5 Maven 存储库</div>\n<div class=\"para\" data-pid=\"40\">3.5.1 本地库</div>\n<div class=\"para\" data-pid=\"41\">3.5.2 中央存储库</div>\n<div class=\"para\" data-pid=\"42\">3.5.3 远程仓库</div>\n<div class=\"para\" data-pid=\"43\">3.5.4 Maven 依赖搜索序列</div>\n<div class=\"para\" data-pid=\"44\">3.6 Maven 插件</div>\n<div class=\"para\" data-pid=\"45\">3.6.1 什么是Maven插件</div>\n<div class=\"para\" data-pid=\"46\">3.6.2 插件类型</div>\n<div class=\"para\" data-pid=\"47\">3.6.3 Eclipse IDE集成Maven</div>\n<div class=\"para\" data-pid=\"48\">3.6.4 Eclipse 构建Maven项目</div>\n<div class=\"para\" data-pid=\"49\">第4章：测试框架</div>\n<div class=\"para\" data-pid=\"50\">4.1 TestNG 介绍</div>\n<div class=\"para\" data-pid=\"51\">4.2 TestNG 环境设置</div>\n<div class=\"para\" data-pid=\"52\">4.3 TestNG Eclipse 插件</div>\n<div class=\"para\" data-pid=\"53\">4.4 TestNG 获取方式</div>\n<div class=\"para\" data-pid=\"54\">4.5 TestNG 编写测试</div>\n<div class=\"para\" data-pid=\"55\">4.6 TestNG 基本注解</div>\n<div class=\"para\" data-pid=\"56\">4.6.1 TestNG套件测试</div>\n<div class=\"para\" data-pid=\"57\">4.6.2 TestNG Ignore测试</div>\n<div class=\"para\" data-pid=\"58\">4.6.3 TestNG 组测试</div>\n<div class=\"para\" data-pid=\"59\">4.6.4 TestNG 异常测试</div>\n<div class=\"para\" data-pid=\"60\">4.6.5 TestNG 依赖测试</div>\n<div class=\"para\" data-pid=\"61\">4.6.6 TestNG 参数化测试</div>\n<div class=\"para\" data-pid=\"62\">4.6.7 TestNG 测试结果报告</div>\n<div class=\"para\" data-pid=\"63\">第5章：持续集成</div>\n<div class=\"para\" data-pid=\"64\">5.1&nbsp;<a href=\"https://baike.baidu.com/item/Jenkins\" target=\"_blank\" rel=\"noopener\">Jenkins</a>&nbsp;简介<sup class=\"sup--normal\" data-sup=\"1\" data-ctrmap=\":1,\">&nbsp;[1]</sup><a class=\"sup-anchor\" name=\"ref_[1]_20892336\"></a>&nbsp;</div>\n<div class=\"para\" data-pid=\"65\">5.2 Jenkins 安装</div>\n<div class=\"para\" data-pid=\"66\">5.3 Jenkins 启动</div>\n<div class=\"para\" data-pid=\"67\">5.4 Jenkins 任务</div>\n<div class=\"para\" data-pid=\"68\">5.4.1 与svn工具集成</div>\n<div class=\"para\" data-pid=\"69\">5.4.2 设置构建触发器</div>\n<div class=\"para\" data-pid=\"70\">5.4.3 配置如何构建</div>\n<div class=\"para\" data-pid=\"71\">5.4.4 构建开始</div>\n<div class=\"para\" data-pid=\"72\">5.5 Jenkins 邮件通知</div>\n<div class=\"para\" data-pid=\"73\">第6章：Linux Shell 编程</div>\n<div class=\"para\" data-pid=\"74\">6.1&nbsp;<a href=\"https://baike.baidu.com/item/Shell/99702\" target=\"_blank\" rel=\"noopener\" data-lemmaid=\"99702\">Shell</a>&nbsp;简介<sup class=\"sup--normal\" data-sup=\"1\" data-ctrmap=\":1,\">&nbsp;[1]</sup><a class=\"sup-anchor\" name=\"ref_[1]_20892336\"></a>&nbsp;</div>\n<div class=\"para\" data-pid=\"75\">6.1.1 几种常见的Shell</div>\n<div class=\"para\" data-pid=\"76\">6.1.2 什么时候使用Shell</div>\n<div class=\"para\" data-pid=\"77\">6.2 Shell 实例</div>\n<div class=\"para\" data-pid=\"78\">6.2.1 配置Java环境</div>\n<div class=\"para\" data-pid=\"79\">6.2.2 配置Tomcat和Apache负载均衡</div>\n<div class=\"para\" data-pid=\"80\">6.2.3 配置MySQL环境</div>\n<div class=\"para\" data-pid=\"81\">6.2.4 配置Hadoop环境</div>\n<div class=\"para\" data-pid=\"82\">第7章：敏捷模式</div>\n<div class=\"para\" data-pid=\"83\">7.1 价值观</div>\n<div class=\"para\" data-pid=\"84\">7.2 原则</div>\n<div class=\"para\" data-pid=\"85\">7.3 实践</div>\n<div class=\"para\" data-pid=\"86\">第8章：移动端自动化测试</div>\n<div class=\"para\" data-pid=\"87\">8.1 Android 环境搭建</div>\n<div class=\"para\" data-pid=\"88\">8.2 Monkey 测试</div>\n<div class=\"para\" data-pid=\"89\">8.2.1 高级篇：Monkey UI自动化</div>\n<div class=\"para\" data-pid=\"90\">8.2.2 用Monkey实现登录QQ</div>\n<div class=\"para\" data-pid=\"91\">8.3 MonkeyRunner 测试</div>\n<div class=\"para\" data-pid=\"92\">8.4&nbsp;<a href=\"https://baike.baidu.com/item/Robotium\" target=\"_blank\" rel=\"noopener\">Robotium</a>&nbsp;测试</div>\n<div class=\"para\" data-pid=\"93\">8.5 Appium 测试</div>\n<div class=\"para\" data-pid=\"94\">第9章：接口自动化测试</div>\n<div class=\"para\" data-pid=\"95\">9.1 接口自动化测试 - 基于Python<sup class=\"sup--normal\" data-sup=\"1\" data-ctrmap=\":1,\">&nbsp;[1]</sup><a class=\"sup-anchor\" name=\"ref_[1]_20892336\"></a>&nbsp;</div>\n<div class=\"para\" data-pid=\"96\">9.1.1 Get 请求</div>\n<div class=\"para\" data-pid=\"97\">9.1.2 Post 请求</div>', '测试之道目录', null, 'inherit', null, null, null, '1547701724307439620', 'chapter', '1533544727530094592', null, null, '0', '0', '0', null, '1547698179520774144', '2021-09-10 20:14:19', '192.168.1.23', '1547698179520774144', '2021-09-10 20:15:29', '192.168.1.23', 'normal', '1');
+
+-- ----------------------------
+-- Table structure for `k_stars`
+-- ----------------------------
+DROP TABLE IF EXISTS `k_stars`;
+CREATE TABLE `k_stars` (
+                           `id` bigint(20) unsigned NOT NULL,
+                           `object_id` bigint(20) unsigned NOT NULL,
+                           `user_id` bigint(20) unsigned NOT NULL,
+                           `stars` char(1) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '0',
+                           `likes` char(1) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '0',
+                           PRIMARY KEY (`id`),
+                           UNIQUE KEY `star_obj_user` (`object_id`,`user_id`) USING BTREE,
+                           KEY `star_obj_id` (`object_id`) USING BTREE,
+                           KEY `star_user_id` (`user_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of k_stars
@@ -1547,6 +1745,21 @@ INSERT INTO `k_stars` VALUES ('249785124875059207', '108321427372556297', '1', '
 INSERT INTO `k_stars` VALUES ('249785134589067265', '150301922083651586', '1', '1', '0');
 INSERT INTO `k_stars` VALUES ('249785143896227840', '150300613628575749', '1', '1', '0');
 INSERT INTO `k_stars` VALUES ('249785157473189890', '150300213835907079', '1', '1', '0');
+
+-- ----------------------------
+-- Table structure for `k_term_object`
+-- ----------------------------
+DROP TABLE IF EXISTS `k_term_object`;
+CREATE TABLE `k_term_object` (
+                                 `id` bigint(20) unsigned NOT NULL,
+                                 `object_id` bigint(20) unsigned NOT NULL DEFAULT '0',
+                                 `term_type_id` bigint(20) unsigned NOT NULL DEFAULT '0',
+                                 `term_order` int(11) NOT NULL DEFAULT '0',
+                                 PRIMARY KEY (`id`),
+                                 KEY `term_class_id` (`term_type_id`) USING BTREE,
+                                 KEY `term_object_id` (`object_id`),
+                                 KEY `term_object_type` (`object_id`,`term_type_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of k_term_object
@@ -2066,16 +2279,16 @@ INSERT INTO `k_term_object` VALUES ('1547701778581733379', '1547701778556567556'
 -- ----------------------------
 DROP TABLE IF EXISTS `k_term_type`;
 CREATE TABLE `k_term_type` (
-  `id` bigint(20) unsigned NOT NULL,
-  `term_id` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `class_type` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL ,
-  `description` longtext COLLATE utf8mb4_unicode_ci,
-  `parent_id` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `count` bigint(20) unsigned NOT NULL DEFAULT '0' ,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `term_id_class` (`term_id`,`class_type`) USING BTREE,
-  KEY `class_type` (`class_type`) USING BTREE,
-  KEY `term_parent_id` (`parent_id`)
+                               `id` bigint(20) unsigned NOT NULL,
+                               `term_id` bigint(20) unsigned NOT NULL DEFAULT '0',
+                               `class_type` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
+                               `description` longtext COLLATE utf8mb4_unicode_ci,
+                               `parent_id` bigint(20) unsigned NOT NULL DEFAULT '0',
+                               `count` bigint(20) unsigned NOT NULL DEFAULT '0',
+                               PRIMARY KEY (`id`),
+                               UNIQUE KEY `term_id_class` (`term_id`,`class_type`) USING BTREE,
+                               KEY `class_type` (`class_type`) USING BTREE,
+                               KEY `term_parent_id` (`parent_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
@@ -2206,8 +2419,46 @@ INSERT INTO `k_term_type` VALUES ('1522031020211879945', '1522031020211879945', 
 INSERT INTO `k_term_type` VALUES ('1522031215049883657', '1522031215049883657', 'category', null, '0', '0');
 
 -- ----------------------------
+-- Table structure for `k_termmeta`
+-- ----------------------------
+DROP TABLE IF EXISTS `k_termmeta`;
+CREATE TABLE `k_termmeta` (
+                              `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+                              `term_id` bigint(20) unsigned NOT NULL DEFAULT '0',
+                              `meta_key` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `meta_value` longtext COLLATE utf8mb4_unicode_ci,
+                              PRIMARY KEY (`id`),
+                              KEY `term_id` (`term_id`),
+                              KEY `meta_key` (`meta_key`(191))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------
 -- Records of k_termmeta
 -- ----------------------------
+
+-- ----------------------------
+-- Table structure for `k_terms`
+-- ----------------------------
+DROP TABLE IF EXISTS `k_terms`;
+CREATE TABLE `k_terms` (
+                           `id` bigint(20) unsigned NOT NULL,
+                           `name` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `slug` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `info_flag` char(1) COLLATE utf8mb4_unicode_ci DEFAULT '1',
+                           `is_valid` char(1) COLLATE utf8mb4_unicode_ci DEFAULT '1',
+                           `display_order` int(10) DEFAULT NULL,
+                           `create_by` bigint(20) unsigned DEFAULT NULL,
+                           `create_time` datetime DEFAULT NULL,
+                           `create_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `update_by` bigint(20) unsigned DEFAULT NULL,
+                           `update_time` datetime DEFAULT NULL,
+                           `update_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `delete_flag` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `versions` int(10) DEFAULT NULL,
+                           PRIMARY KEY (`id`),
+                           UNIQUE KEY `slug` (`slug`(191)) USING BTREE,
+                           KEY `name` (`name`(191))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of k_terms
@@ -2336,8 +2587,57 @@ INSERT INTO `k_terms` VALUES ('1522031020211879945', '热门爱好', 'rmah', '1'
 INSERT INTO `k_terms` VALUES ('1522031215049883657', '网红打卡', 'whdk', '1', '1', null, null, null, null, null, null, null, 'normal', '1');
 
 -- ----------------------------
+-- Table structure for `wo_account_association`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_account_association`;
+CREATE TABLE `wo_account_association` (
+                                          `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+                                          `user_id` bigint(20) unsigned DEFAULT NULL,
+                                          `bind_account` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                          `third_domain` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                          `create_by` bigint(20) unsigned DEFAULT NULL,
+                                          `create_time` datetime DEFAULT NULL,
+                                          `create_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                          `update_by` bigint(20) unsigned DEFAULT NULL,
+                                          `update_time` datetime DEFAULT NULL,
+                                          `update_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                          `delete_flag` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                          `versions` int(10) DEFAULT NULL,
+                                          PRIMARY KEY (`id`),
+                                          KEY `idx_user_id` (`user_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------
 -- Records of wo_account_association
 -- ----------------------------
+
+-- ----------------------------
+-- Table structure for `wo_app`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_app`;
+CREATE TABLE `wo_app` (
+                          `id` bigint(20) unsigned NOT NULL,
+                          `app_name` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `app_secret` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `app_code` varchar(5) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `app_desc` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `app_type` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `com_id` bigint(20) unsigned DEFAULT NULL,
+                          `is_valid` char(1) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `create_by` bigint(20) unsigned DEFAULT NULL,
+                          `create_time` datetime DEFAULT NULL,
+                          `create_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `update_by` bigint(20) unsigned DEFAULT NULL,
+                          `update_time` datetime DEFAULT NULL,
+                          `update_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `delete_flag` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `versions` int(10) DEFAULT NULL,
+                          PRIMARY KEY (`id`),
+                          UNIQUE KEY `app_code` (`app_code`),
+                          KEY `app_type` (`app_type`),
+                          KEY `app_com_id` (`com_id`),
+                          KEY `app_is_valid_del` (`is_valid`,`delete_flag`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of wo_app
@@ -2359,6 +2659,35 @@ INSERT INTO `wo_app` VALUES ('1511494438434291716', '用户设置', 'abcdefgjdlf
 INSERT INTO `wo_app` VALUES ('1533901932104171527', '文档', 'wldos-doc', 'doc', '文档库', 'platform', '0', '1', '1', '2021-08-03 18:18:39', '192.168.1.23', '1', '2021-08-03 18:18:39', '192.168.1.23', 'normal', '1');
 
 -- ----------------------------
+-- Table structure for `wo_architecture`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_architecture`;
+CREATE TABLE `wo_architecture` (
+                                   `id` bigint(20) unsigned NOT NULL,
+                                   `arch_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                   `arch_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                   `arch_desc` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                   `com_id` bigint(20) unsigned DEFAULT NULL,
+                                   `parent_id` bigint(20) unsigned DEFAULT NULL,
+                                   `display_order` int(10) DEFAULT NULL,
+                                   `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                   `create_by` bigint(20) unsigned DEFAULT NULL,
+                                   `create_time` datetime DEFAULT NULL,
+                                   `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                   `update_by` bigint(20) unsigned DEFAULT NULL,
+                                   `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                   `update_time` datetime DEFAULT NULL,
+                                   `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                   `versions` int(10) DEFAULT NULL,
+                                   PRIMARY KEY (`id`),
+                                   UNIQUE KEY `un_com_arch` (`arch_code`,`com_id`),
+                                   KEY `arch_code` (`arch_code`),
+                                   KEY `arch_com_id` (`com_id`),
+                                   KEY `arch_parent_id` (`parent_id`),
+                                   KEY `arch_is_valid_del` (`is_valid`,`delete_flag`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
 -- Records of wo_architecture
 -- ----------------------------
 INSERT INTO `wo_architecture` VALUES ('100', 'org', '组织机构', null, '0', '0', '2', '1', '0', '2021-05-08 14:58:35', '0', '0', '127.0.0.1', '2021-05-26 23:13:40', 'normal', null);
@@ -2369,6 +2698,31 @@ INSERT INTO `wo_architecture` VALUES ('93033238315581451', 'test', 'test', null,
 INSERT INTO `wo_architecture` VALUES ('103228366573453322', 'test-c', '子体系', null, '0', '93033238315581451', '1', '1', '1', '2021-12-27 15:10:30', '192.168.1.23', '1', '192.168.1.23', '2021-12-27 15:10:30', 'normal', '1');
 INSERT INTO `wo_architecture` VALUES ('1529501287100104708', 'finance', '金融模块', '这是一个示例，作为平台唯一的超级管理员有权限查看所有数据，当然可以设置租户数据保密，那样任何人都看不到对方数据。', '1508972831958548480', '0', '6', '1', '1', '2021-07-22 14:52:04', '192.168.1.23', '1', '192.168.1.23', '2021-07-22 14:52:04', 'normal', '1');
 
+-- ----------------------------
+-- Table structure for `wo_auth_role`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_auth_role`;
+CREATE TABLE `wo_auth_role` (
+                                `id` bigint(20) unsigned NOT NULL,
+                                `role_id` bigint(20) unsigned DEFAULT NULL,
+                                `resource_id` bigint(20) unsigned DEFAULT NULL,
+                                `app_id` bigint(20) unsigned DEFAULT NULL,
+                                `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                `create_by` bigint(20) unsigned DEFAULT NULL,
+                                `create_time` datetime DEFAULT NULL,
+                                `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                `update_by` bigint(20) unsigned DEFAULT NULL,
+                                `update_time` datetime DEFAULT NULL,
+                                `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                `versions` int(10) DEFAULT NULL,
+                                PRIMARY KEY (`id`),
+                                KEY `auth_role_id` (`role_id`),
+                                KEY `auth_res_id` (`resource_id`),
+                                KEY `auth_app_id` (`app_id`),
+                                KEY `auth_is_valid_del` (`is_valid`,`delete_flag`),
+                                KEY `auth_role_res_app` (`role_id`,`resource_id`,`app_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Records of wo_auth_role
@@ -2555,6 +2909,31 @@ INSERT INTO `wo_auth_role` VALUES ('246163246881095687', '1525946478916976648', 
 INSERT INTO `wo_auth_role` VALUES ('246163246885289991', '1525946478916976648', '1520466841923403786', '1504618238889869317', '1', '1', '2023-01-26 01:22:42', '192.168.1.23', '1', '2023-01-26 01:22:42', '192.168.1.23', 'normal', '0');
 
 -- ----------------------------
+-- Table structure for `wo_com_user`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_com_user`;
+CREATE TABLE `wo_com_user` (
+                               `id` bigint(20) unsigned NOT NULL,
+                               `user_id` bigint(20) unsigned DEFAULT NULL,
+                               `com_id` bigint(20) unsigned DEFAULT NULL,
+                               `is_main` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `create_by` bigint(20) unsigned DEFAULT NULL,
+                               `create_time` datetime DEFAULT NULL,
+                               `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `update_by` bigint(20) unsigned DEFAULT NULL,
+                               `update_time` datetime DEFAULT NULL,
+                               `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `versions` int(10) DEFAULT NULL,
+                               PRIMARY KEY (`id`),
+                               KEY `com_user_id` (`user_id`),
+                               KEY `com_id` (`com_id`),
+                               KEY `com_is_main` (`is_main`),
+                               KEY `com_is_valid_del` (`is_valid`,`delete_flag`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
 -- Records of wo_com_user
 -- ----------------------------
 INSERT INTO `wo_com_user` VALUES ('76410037242347529', '100', '0', '1', '1', '1', '2021-10-14 15:04:03', '192.168.1.23', '1', '2021-10-14 15:04:03', '192.168.1.23', 'normal', '0');
@@ -2563,6 +2942,32 @@ INSERT INTO `wo_com_user` VALUES ('79375255673159685', '1502777260587532299', '0
 INSERT INTO `wo_com_user` VALUES ('91933652180189185', '1', '0', '1', '1', '1', '2021-11-26 11:09:21', '192.168.1.23', '1', '2021-11-26 11:09:21', '192.168.1.23', 'normal', '0');
 INSERT INTO `wo_com_user` VALUES ('92816916029816835', '81514195872038918', '1508132284859596808', '1', '1', '1', '2021-11-28 21:39:07', '192.168.1.23', '1', '2021-11-28 21:39:07', '192.168.1.23', 'normal', '0');
 INSERT INTO `wo_com_user` VALUES ('92829651731922951', '92829405966680072', '1508132284859596808', '1', '1', '1', '2021-11-28 22:29:44', '192.168.1.23', '1', '2021-11-28 22:29:44', '192.168.1.23', 'normal', '0');
+
+-- ----------------------------
+-- Table structure for `wo_company`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_company`;
+CREATE TABLE `wo_company` (
+                              `id` bigint(20) unsigned NOT NULL,
+                              `com_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `com_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `com_desc` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `parent_id` bigint(20) unsigned DEFAULT NULL,
+                              `display_order` int(10) DEFAULT NULL,
+                              `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `create_by` bigint(20) unsigned DEFAULT NULL,
+                              `create_time` datetime DEFAULT NULL,
+                              `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `update_by` bigint(20) unsigned DEFAULT NULL,
+                              `update_time` datetime DEFAULT NULL,
+                              `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `versions` int(10) DEFAULT NULL,
+                              PRIMARY KEY (`id`),
+                              UNIQUE KEY `un_com_code` (`com_code`),
+                              KEY `com_parent_id` (`parent_id`),
+                              KEY `com_is_valid_del` (`is_valid`,`delete_flag`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Records of wo_company
@@ -2575,14 +2980,79 @@ INSERT INTO `wo_company` VALUES ('1508972512004456457', '88688785432123423', '�
 INSERT INTO `wo_company` VALUES ('1508972831958548480', 'babala100', '给你未来科创股份有限公司', null, '0', '6', '1', '0', '2021-05-26 23:19:18', '127.0.0.1', '0', '2021-05-26 23:19:18', '127.0.0.1', 'normal', '1');
 
 -- ----------------------------
+-- Table structure for `wo_domain`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_domain`;
+CREATE TABLE `wo_domain` (
+                             `id` bigint(20) unsigned NOT NULL,
+                             `com_id` bigint(20) unsigned DEFAULT NULL,
+                             `site_domain` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `second_domain` varchar(255) DEFAULT NULL,
+                             `site_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `site_url` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `site_logo` varchar(50) DEFAULT NULL,
+                             `favicon` varchar(50) DEFAULT NULL,
+                             `site_title` varchar(255) DEFAULT NULL,
+                             `site_keyword` varchar(500) DEFAULT NULL,
+                             `site_description` varchar(500) DEFAULT NULL,
+                             `slogan` varchar(100) DEFAULT NULL,
+                             `foot` text,
+                             `flink` text,
+                             `copy` text,
+                             `parent_id` bigint(20) DEFAULT NULL,
+                             `display_order` int(10) DEFAULT NULL,
+                             `cname_domain` varchar(255) DEFAULT NULL,
+                             `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `create_by` bigint(20) unsigned DEFAULT NULL,
+                             `create_time` datetime DEFAULT NULL,
+                             `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `update_by` bigint(20) unsigned DEFAULT NULL,
+                             `update_time` datetime DEFAULT NULL,
+                             `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `versions` int(10) DEFAULT NULL,
+                             PRIMARY KEY (`id`),
+                             UNIQUE KEY `uni_idx_site_domain` (`site_domain`),
+                             UNIQUE KEY `uni_second_dom` (`second_domain`),
+                             KEY `domain_com_id` (`com_id`),
+                             KEY `dom_is_valid_del` (`is_valid`,`delete_flag`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
 -- Records of wo_domain
 -- ----------------------------
 INSERT INTO `wo_domain` VALUES ('1', '0', 'wldos.com', 'www', 'WLDOS', 'http://www.wldos.com', '/logo-wldos.svg', null, 'WLDOS互联网开放运营系统', '业务中台|多租户|SaaS', 'WLDOS互联网开放运营系统是一个业务中台的最佳实践', null, '<div>\r\n<h3>关于本站</h3>\r\n<div>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">关于我们</a></p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">联系我们</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">加入我们</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">隐私协议</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">售后服务</a>\r\n</p>\r\n</div>\r\n</div>\r\n<div>\r\n<h3>会员通道</h3>\r\n<div>\r\n<p>\r\n<a href=\"https://www.wldos.com/user/login\" rel=\"nofollow\">登录</a>/<a href=\"https://www.wldos.com/register-2\" rel=\"nofollow\">注册</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/account\" rel=\"nofollow\">个人中心</a></p>\r\n<p><a href=\"https://www.wldos.com/ucenter?pd=ref\" rel=\"nofollow\">代理推广</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/ucenter?pd=money\" rel=\"nofollow\">在线充值</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/archives-category/blog\">技术博客</a></p>\r\n<p><a href=\"https://www.wldos.com/help\">会员帮助</a></p>\r\n</div>\r\n</div>\r\n<div><h3>服务领域</h3>\r\n<div>\r\n<p>\r\n  <a href=\"https://www.wldos.com/archives-category/shopproduct/prosite\">网站建设</a>\r\n</p>\r\n<p>\r\n  <a href=\"https://www.wldos.com/archives-category/shopproduct/protools\">软件工具</a>\r\n</p>\r\n<p>\r\n  <a href=\"https://www.wldos.com/archives-category/shopproduct/prodev\">开发框架</a>\r\n</p>\r\n<p><a\r\n  href=\"https://www.wldos.com/archives-category/shopproduct/proengine\">应用引擎</a>\r\n</p>\r\n<p><a\r\n  href=\"https://www.wldos.com/archives-category/shopproduct/resolution\">解决方案</a>\r\n</p>\r\n</div>\r\n</div>\r\n<div>\r\n<h3>官方微信</h3>\r\n<div>\r\n<p>\r\n  <img loading=\"lazy\" style=\"float: none; margin-left: auto;margin-right: auto; clear: both; border: 0;  vertical-align: middle;  max-width: 100%;  height: auto;\"\r\n       src=\"http://localhost:8088/store/zltcode.jpg\" alt=\"wx\" width=\"150\" height=\"165\"/>\r\n</p>\r\n</div>\r\n</div>\r\n<div style=\"padding:0; width:28%;\">\r\n<h3>联系方式</h3>\r\n<div>\r\n<p>\r\n  <span><strong>1566-5730-355</strong></span>\r\n</p>\r\n<p>Q Q： 583716365 306991142</p>\r\n<p>邮箱： support@zhiletu.com</p>\r\n<p>地址： 山东省济南市长清区海棠路5555</p>\r\n<p>&nbsp;</p>\r\n<p>\r\n  <a href=\"https://weibo.com/u/5810954456?is_all=1\" target=\"_blank\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/weibo.svg\" style=\"margin-right: 4px\" alt=\"官方微博\"/>\r\n  </a>\r\n  <a href=\"http://localhost:8088/store/zltcode.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">\r\n    <img src=\"http://localhost:8088/store/weixin.svg\" style=\"margin-right: 4px\" alt=\"官方微信\"/>\r\n  </a>\r\n  <a href=\"https://user.qzone.qq.com/583716365\" target=\"_blank\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/qqzone.svg\" style=\"margin-right: 4px\" alt=\"QQ空间\"/>\r\n  </a>\r\n  <a href=\"https://wpa.qq.com/msgrd?v=3&amp;uin=583716365&amp;site=zhiletu.com&amp;menu=yes\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/qq.svg\" style=\"margin-right: 4px\" alt=\"联系QQ\"/>\r\n  </a>\r\n  <a href=\"mailto:support@zhiletu.com\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/mail.svg\" style=\"margin-right: 4px\" alt=\"电子邮箱\"/>\r\n  </a>\r\n</p>\r\n</div>\r\n</div>', '<strong>友情链接：</strong>\r\n<a href=\"https://www.xiupu.net\" target=\"_blank\" rel=\"noopener noreferrer\">嗅谱网</a>\r\n<a href=\"http://www.wldos.com\" target=\"_blank\" rel=\"noopener noreferrer\">WLDOS</a>', '<p>\r\n<a href=\"http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=37011302000311\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">\r\n<img src=\"https://www.wldos.com/store/ba.png\" alt=\"beiAn\" width=\"18\" height=\"18\"/> 鲁公网安备 37011302000311号</a>&nbsp;\r\n<a href=\"https://beian.miit.gov.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">鲁ICP备20011831号</a>\r\n<a href=\"https://www.zhiletu.com/privacy\">法律声明</a> | <a href=\"https://www.zhiletu.com/privacy\">隐私协议</a> | Copyright © 2021\r\n<a href=\"https://www.zhiletu.com/\" rel=\"nofollow\">智乐兔</a> 版权所有\r\n</p>', null, '2', null, '1', '1', '2021-08-02 18:39:15', '192.168.1.23', '1', '2021-09-12 21:08:29', '192.168.1.23', 'normal', '1');
 INSERT INTO `wo_domain` VALUES ('93037725495246854', '1508132284859596808', 'tenant.com', 'tenant', '租户域演示', 'http://www.tenant.com', '/logo-wldos.svg', '', '租户域演示网站', '租户域演示', '租户域演示', null, null, null, null, null, '1', 't.com', '1', '92829405966680072', '2021-11-29 12:16:32', '192.168.1.23', '1', '2023-03-24 17:37:53', '127.0.0.1', 'normal', '1');
 INSERT INTO `wo_domain` VALUES ('134430616675074056', '0', 'test.com', 'test', 'test', 'test.com', null, null, 'test', 'test', 'test', null, null, null, null, null, '7', 'test', '1', '1', '2022-03-23 17:37:07', '192.168.1.23', '1', '2022-03-23 17:37:07', '192.168.1.23', 'normal', '1');
 INSERT INTO `wo_domain` VALUES ('134434749914202120', '0', 'tst.com', 'tst', 'tst', 'tst.com', '/202203/23175316LUhpaUfQ.svg', null, 'tst', 'tst', 'sts', null, null, null, null, null, '8', null, '1', '1', '2022-03-23 17:53:32', '192.168.1.23', '1', '2022-03-23 17:53:32', '192.168.1.23', 'normal', '1');
-INSERT INTO `wo_domain` VALUES ('1533544727530094592', '0', 'localhost', 'localhost', 'WLDOS-KPayCMS', 'http://localhost:8000', '/logo-wldos.svg', '/2023/03/03004258r0wEVSCe.png', '基于WLDOS开发的内容付费系统', 'WLDOS|内容付费|多租户|多站|SaaS|微服务|serviceMesh|云管端', '基于WLDOS搭建云物互联应用', 'KPayCMS 是WLDOS开发的 内容付费系统', '<div>\r\n<h3>关于本站</h3>\r\n<div>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">关于我们</a></p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">联系我们</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">加入我们</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">隐私协议</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">售后服务</a>\r\n</p>\r\n</div>\r\n</div>\r\n<div>\r\n<h3>会员通道</h3>\r\n<div>\r\n<p>\r\n<a href=\"https://www.wldos.com/user/login\" rel=\"nofollow\">登录</a>/<a href=\"https://www.wldos.com/register-2\" rel=\"nofollow\">注册</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/account\" rel=\"nofollow\">个人中心</a></p>\r\n<p><a href=\"https://www.wldos.com/ucenter?pd=ref\" rel=\"nofollow\">代理推广</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/ucenter?pd=money\" rel=\"nofollow\">在线充值</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/archives-category/blog\">技术博客</a></p>\r\n<p><a href=\"https://www.wldos.com/help\">会员帮助</a></p>\r\n</div>\r\n</div>\r\n<div><h3>服务领域</h3>\r\n<div>\r\n<p>\r\n  <a href=\"https://www.wldos.com/archives-category/shopproduct/prosite\">网站建设</a>\r\n</p>\r\n<p>\r\n  <a href=\"https://www.wldos.com/archives-category/shopproduct/protools\">软件工具</a>\r\n</p>\r\n<p>\r\n  <a href=\"https://www.wldos.com/archives-category/shopproduct/prodev\">开发框架</a>\r\n</p>\r\n<p><a\r\n  href=\"https://www.wldos.com/archives-category/shopproduct/proengine\">应用引擎</a>\r\n</p>\r\n<p><a\r\n  href=\"https://www.wldos.com/archives-category/shopproduct/resolution\">解决方案</a>\r\n</p>\r\n</div>\r\n</div>\r\n<div>\r\n<h3>官方微信</h3>\r\n<div>\r\n<p>\r\n  <img loading=\"lazy\" style=\"float: none; margin-left: auto;margin-right: auto; clear: both; border: 0;  vertical-align: middle;  max-width: 100%;  height: auto;\"\r\n       src=\"http://localhost:8088/store/zltcode.jpg\" alt=\"wx\" width=\"150\" height=\"165\"/>\r\n</p>\r\n</div>\r\n</div>\r\n<div style=\"padding:0; width:28%;\">\r\n<h3>联系方式</h3>\r\n<div>\r\n<p>\r\n  <span><strong>1566-ABCD-EFG</strong></span>\r\n</p>\r\n<p>Q Q： 583ABC365 30DEFQ142</p>\r\n<p>邮箱： support#abcdefg.com</p>\r\n<p>服务： 周一至周六 9:00~17:30</p>\r\n<p>&nbsp;</p>\r\n<p>\r\n  <a href=\"https://weibo.com/u/5810954456?is_all=1\" target=\"_blank\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/weibo.svg\" style=\"margin-right: 4px\" alt=\"官方微博\"/>\r\n  </a>\r\n  <a href=\"http://localhost:8088/store/zltcode.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">\r\n    <img src=\"http://localhost:8088/store/weixin.svg\" style=\"margin-right: 4px\" alt=\"官方微信\"/>\r\n  </a>\r\n  <a href=\"https://user.qzone.qq.com/583716365\" target=\"_blank\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/qqzone.svg\" style=\"margin-right: 4px\" alt=\"QQ空间\"/>\r\n  </a>\r\n  <a href=\"https://wpa.qq.com/msgrd?v=3&amp;uin=583716365&amp;site=zhiletu.com&amp;menu=yes\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/qq.svg\" style=\"margin-right: 4px\" alt=\"联系QQ\"/>\r\n  </a>\r\n  <a href=\"mailto:support@zhiletu.com\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/mail.svg\" style=\"margin-right: 4px\" alt=\"电子邮箱\"/>\r\n  </a>\r\n</p>\r\n</div>\r\n</div>', '<strong>友情链接：</strong>\n<a href=\"https://www.xiupu.cc\" target=\"_blank\" rel=\"noopener noreferrer\">嗅谱网</a>\n<a href=\"http://www.wldos.com\" target=\"_blank\" rel=\"noopener noreferrer\">WLDOS</a>', '<p>\n<a href=\"http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=37xxxx20xxxxx\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">\n<img src=\"https://www.wldos.com/store/ba.png\" alt=\"beiAn\" width=\"18\" height=\"18\"/> X公网安备 3701xxx20xxxxx号</a>&nbsp;\n<a href=\"https://beian.miit.gov.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">鲁ICP备2xx1xxxx号</a>\n<a href=\"https://www.wldos.com/privacy\">法律声明</a> | <a href=\"https://www.wldos.com/privacy\">隐私协议</a> | Copyright © 2022\n<a href=\"https://www.wldos.com/\" rel=\"nofollow\">WLDOS</a> 版权所有\n</p>', null, '6', 'god.com,192.168.1.23', '1', '1', '2021-08-06 18:11:32', '1', '1', '2023-03-03 00:43:04', '127.0.0.1', 'normal', '1');
+INSERT INTO `wo_domain` VALUES ('1533544727530094592', '0', 'localhost', 'localhost', 'KPayCMS内容付费系统', 'http://localhost:8000', '/logo-wldos.svg', '/2023/03/03004258r0wEVSCe.png', 'KPayCMS内容付费系统_云物互联驱动', 'WLDOS|内容付费|多租户|多站|SaaS|微服务|serviceMesh|云管端', 'KPayCMS是一个Java开发的SaaS架构的内容付费系统。', 'KPayCMS 是基于WLDOS研发的内容付费系统', '<div>\r\n<h3>关于本站</h3>\r\n<div>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">关于我们</a></p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">联系我们</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">加入我们</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">隐私协议</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">售后服务</a>\r\n</p>\r\n</div>\r\n</div>\r\n<div>\r\n<h3>会员通道</h3>\r\n<div>\r\n<p>\r\n<a href=\"https://www.wldos.com/user/login\" rel=\"nofollow\">登录</a>/<a href=\"https://www.wldos.com/register-2\" rel=\"nofollow\">注册</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/account\" rel=\"nofollow\">个人中心</a></p>\r\n<p><a href=\"https://www.wldos.com/ucenter?pd=ref\" rel=\"nofollow\">代理推广</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/ucenter?pd=money\" rel=\"nofollow\">在线充值</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/archives-category/blog\">技术博客</a></p>\r\n<p><a href=\"https://www.wldos.com/help\">会员帮助</a></p>\r\n</div>\r\n</div>\r\n<div><h3>服务领域</h3>\r\n<div>\r\n<p>\r\n  <a href=\"https://www.wldos.com/archives-category/shopproduct/prosite\">网站建设</a>\r\n</p>\r\n<p>\r\n  <a href=\"https://www.wldos.com/archives-category/shopproduct/protools\">软件工具</a>\r\n</p>\r\n<p>\r\n  <a href=\"https://www.wldos.com/archives-category/shopproduct/prodev\">开发框架</a>\r\n</p>\r\n<p><a\r\n  href=\"https://www.wldos.com/archives-category/shopproduct/proengine\">应用引擎</a>\r\n</p>\r\n<p><a\r\n  href=\"https://www.wldos.com/archives-category/shopproduct/resolution\">解决方案</a>\r\n</p>\r\n</div>\r\n</div>\r\n<div>\r\n<h3>官方微信</h3>\r\n<div>\r\n<p>\r\n  <img loading=\"lazy\" style=\"float: none; margin-left: auto;margin-right: auto; clear: both; border: 0;  vertical-align: middle;  max-width: 100%;  height: auto;\"\r\n       src=\"http://localhost:8088/store/zltcode.jpg\" alt=\"wx\" width=\"150\" height=\"165\"/>\r\n</p>\r\n</div>\r\n</div>\r\n<div style=\"padding:0; width:28%;\">\r\n<h3>联系方式</h3>\r\n<div>\r\n<p>\r\n  <span><strong>1566-ABCD-EFG</strong></span>\r\n</p>\r\n<p>Q Q： 583ABC365 30DEFQ142</p>\r\n<p>邮箱： support#abcdefg.com</p>\r\n<p>服务： 周一至周六 9:00~17:30</p>\r\n<p>&nbsp;</p>\r\n<p>\r\n  <a href=\"https://weibo.com/u/5810954456?is_all=1\" target=\"_blank\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/weibo.svg\" style=\"margin-right: 4px\" alt=\"官方微博\"/>\r\n  </a>\r\n  <a href=\"http://localhost:8088/store/zltcode.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">\r\n    <img src=\"http://localhost:8088/store/weixin.svg\" style=\"margin-right: 4px\" alt=\"官方微信\"/>\r\n  </a>\r\n  <a href=\"https://user.qzone.qq.com/583716365\" target=\"_blank\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/qqzone.svg\" style=\"margin-right: 4px\" alt=\"QQ空间\"/>\r\n  </a>\r\n  <a href=\"https://wpa.qq.com/msgrd?v=3&amp;uin=583716365&amp;site=zhiletu.com&amp;menu=yes\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/qq.svg\" style=\"margin-right: 4px\" alt=\"联系QQ\"/>\r\n  </a>\r\n  <a href=\"mailto:support@zhiletu.com\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/mail.svg\" style=\"margin-right: 4px\" alt=\"电子邮箱\"/>\r\n  </a>\r\n</p>\r\n</div>\r\n</div>', '<strong>友情链接：</strong>\n<a href=\"https://www.xiupu.cc\" target=\"_blank\" rel=\"noopener noreferrer\">嗅谱网</a>\n<a href=\"http://www.wldos.com\" target=\"_blank\" rel=\"noopener noreferrer\">WLDOS</a>', '<p>\n<a href=\"http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=37xxxx20xxxxx\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">\n<img src=\"https://www.wldos.com/store/ba.png\" alt=\"beiAn\" width=\"18\" height=\"18\"/> X公网安备 3701xxx20xxxxx号</a>&nbsp;\n<a href=\"https://beian.miit.gov.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">鲁ICP备2xx1xxxx号</a>\n<a href=\"https://www.wldos.com/privacy\">法律声明</a> | <a href=\"https://www.wldos.com/privacy\">隐私协议</a> | Copyright © 2022\n<a href=\"https://www.wldos.com/\" rel=\"nofollow\">WLDOS</a> 版权所有\n</p>', null, '6', 'god.com,192.168.1.23', '1', '1', '2021-08-06 18:11:32', '1', '1', '2023-04-10 00:37:36', '127.0.0.1', 'normal', '1');
 INSERT INTO `wo_domain` VALUES ('1533985924929208330', '0', 'xiupu.cc', 'xiupu', '嗅谱网', 'https://www.xiupu.net', '', '', '嗅谱网_找谱·写谱·出谱-嗅谱·秀谱·说谱', '找谱·写谱·出谱-嗅谱·秀谱·说谱', '一个和各种谱打交道的靠谱网站', null, '<div>\r\n<h3>关于本站</h3>\r\n<div>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">关于我们</a></p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">联系我们</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">加入我们</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">隐私协议</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">售后服务</a>\r\n</p>\r\n</div>\r\n</div>\r\n<div>\r\n<h3>会员通道</h3>\r\n<div>\r\n<p>\r\n<a href=\"https://www.wldos.com/user/login\" rel=\"nofollow\">登录</a>/<a href=\"https://www.wldos.com/register-2\" rel=\"nofollow\">注册</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/account\" rel=\"nofollow\">个人中心</a></p>\r\n<p><a href=\"https://www.wldos.com/ucenter?pd=ref\" rel=\"nofollow\">代理推广</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/ucenter?pd=money\" rel=\"nofollow\">在线充值</a>\r\n</p>\r\n<p><a href=\"https://www.wldos.com/archives-category/blog\">技术博客</a></p>\r\n<p><a href=\"https://www.wldos.com/help\">会员帮助</a></p>\r\n</div>\r\n</div>\r\n<div><h3>服务领域</h3>\r\n<div>\r\n<p>\r\n  <a href=\"https://www.wldos.com/archives-category/shopproduct/prosite\">网站建设</a>\r\n</p>\r\n<p>\r\n  <a href=\"https://www.wldos.com/archives-category/shopproduct/protools\">软件工具</a>\r\n</p>\r\n<p>\r\n  <a href=\"https://www.wldos.com/archives-category/shopproduct/prodev\">开发框架</a>\r\n</p>\r\n<p><a\r\n  href=\"https://www.wldos.com/archives-category/shopproduct/proengine\">应用引擎</a>\r\n</p>\r\n<p><a\r\n  href=\"https://www.wldos.com/archives-category/shopproduct/resolution\">解决方案</a>\r\n</p>\r\n</div>\r\n</div>\r\n<div>\r\n<h3>官方微信</h3>\r\n<div>\r\n<p>\r\n  <img loading=\"lazy\" style=\"float: none; margin-left: auto;margin-right: auto; clear: both; border: 0;  vertical-align: middle;  max-width: 100%;  height: auto;\"\r\n       src=\"http://localhost:8088/store/zltcode.jpg\" alt=\"wx\" width=\"150\" height=\"165\"/>\r\n</p>\r\n</div>\r\n</div>\r\n<div style=\"padding:0; width:28%;\">\r\n<h3>联系方式</h3>\r\n<div>\r\n<p>\r\n  <span><strong>1566-5730-355</strong></span>\r\n</p>\r\n<p>Q Q： 583716365 306991142</p>\r\n<p>邮箱： support@zhiletu.com</p>\r\n<p>地址： 山东省济南市长清区海棠路5555</p>\r\n<p>&nbsp;</p>\r\n<p>\r\n  <a href=\"https://weibo.com/u/5810954456?is_all=1\" target=\"_blank\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/weibo.svg\" style=\"margin-right: 4px\" alt=\"官方微博\"/>\r\n  </a>\r\n  <a href=\"http://localhost:8088/store/zltcode.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">\r\n    <img src=\"http://localhost:8088/store/weixin.svg\" style=\"margin-right: 4px\" alt=\"官方微信\"/>\r\n  </a>\r\n  <a href=\"https://user.qzone.qq.com/583716365\" target=\"_blank\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/qqzone.svg\" style=\"margin-right: 4px\" alt=\"QQ空间\"/>\r\n  </a>\r\n  <a href=\"https://wpa.qq.com/msgrd?v=3&amp;uin=583716365&amp;site=zhiletu.com&amp;menu=yes\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/qq.svg\" style=\"margin-right: 4px\" alt=\"联系QQ\"/>\r\n  </a>\r\n  <a href=\"mailto:support@zhiletu.com\" rel=\"noopener nofollow noreferrer\">\r\n    <img src=\"http://localhost:8088/store/mail.svg\" style=\"margin-right: 4px\" alt=\"电子邮箱\"/>\r\n  </a>\r\n</p>\r\n</div>\r\n</div>', '<strong>友情链接：</strong>\r\n<a href=\"https://www.xiupu.net\" target=\"_blank\" rel=\"noopener noreferrer\">嗅谱网</a>\r\n<a href=\"http://www.wldos.com\" target=\"_blank\" rel=\"noopener noreferrer\">WLDOS</a>', '<p>\r\n<a href=\"http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=37011302000311\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">\r\n<img src=\"https://www.wldos.com/store/ba.png\" alt=\"beiAn\" width=\"18\" height=\"18\"/> 鲁公网安备 37011302000311号</a>&nbsp;\r\n<a href=\"https://beian.miit.gov.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">鲁ICP备20011831号</a>\r\n<a href=\"https://www.zhiletu.com/privacy\">法律声明</a> | <a href=\"https://www.zhiletu.com/privacy\">隐私协议</a> | Copyright © 2021\r\n<a href=\"https://www.zhiletu.com/\" rel=\"nofollow\">智乐兔</a> 版权所有\r\n</p>', null, '4', null, '0', '1', '2021-08-03 23:52:25', '192.168.1.23', '1', '2023-03-22 22:29:26', '127.0.0.1', 'normal', '1');
+
+-- ----------------------------
+-- Table structure for `wo_domain_app`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_domain_app`;
+CREATE TABLE `wo_domain_app` (
+                                 `id` bigint(21) unsigned NOT NULL,
+                                 `app_id` bigint(21) unsigned DEFAULT NULL,
+                                 `domain_id` bigint(21) DEFAULT NULL,
+                                 `com_id` bigint(21) unsigned DEFAULT NULL,
+                                 `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                 `create_by` bigint(20) unsigned DEFAULT NULL,
+                                 `create_time` datetime DEFAULT NULL,
+                                 `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                 `update_by` bigint(20) unsigned DEFAULT NULL,
+                                 `update_time` datetime DEFAULT NULL,
+                                 `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                 `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                 `versions` int(10) DEFAULT NULL,
+                                 PRIMARY KEY (`id`),
+                                 KEY `dom_app_id` (`app_id`),
+                                 KEY `domain_id` (`domain_id`),
+                                 KEY `dom_com_id` (`com_id`),
+                                 KEY `dom_is_valid_del` (`is_valid`,`delete_flag`),
+                                 KEY `dom_app_com` (`app_id`,`domain_id`,`com_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Records of wo_domain_app
@@ -2650,11 +3120,40 @@ INSERT INTO `wo_domain_app` VALUES ('1546146354367741959', '1504621411327197195'
 INSERT INTO `wo_domain_app` VALUES ('1546146354371936260', '1504619730199822347', '1', '0', '1', '1', '2021-09-06 13:13:37', '192.168.1.23', '1', '2021-09-06 13:13:37', '192.168.1.23', 'normal', '0');
 
 -- ----------------------------
+-- Table structure for `wo_domain_resource`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_domain_resource`;
+CREATE TABLE `wo_domain_resource` (
+                                      `id` bigint(20) NOT NULL,
+                                      `module_name` varchar(50) NOT NULL DEFAULT 'static',
+                                      `resource_id` bigint(20) unsigned NOT NULL,
+                                      `app_id` bigint(20) unsigned DEFAULT NULL,
+                                      `term_type_id` bigint(20) DEFAULT '0',
+                                      `domain_id` bigint(20) unsigned NOT NULL,
+                                      `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                      `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                      `create_by` bigint(20) unsigned DEFAULT NULL,
+                                      `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                      `create_time` datetime DEFAULT NULL,
+                                      `update_by` bigint(20) unsigned DEFAULT NULL,
+                                      `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                      `update_time` datetime DEFAULT NULL,
+                                      `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                      `versions` int(10) unsigned DEFAULT NULL,
+                                      PRIMARY KEY (`id`),
+                                      UNIQUE KEY `dom_res_route` (`domain_id`,`resource_id`) USING BTREE,
+                                      KEY `dom_res_valid` (`is_valid`,`delete_flag`),
+                                      KEY `dom_res_app` (`domain_id`,`app_id`,`resource_id`),
+                                      KEY `dom_res_module` (`module_name`),
+                                      KEY `dom_res_did` (`domain_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
 -- Records of wo_domain_resource
 -- ----------------------------
 INSERT INTO `wo_domain_resource` VALUES ('3', 'static', '1506101733801771011', '1506005013902311434', '0', '1', '1', '系统管理', '1', '127.0.0.1', '2021-09-09 22:31:29', '1', '127.0.0.1', '2021-09-09 22:31:38', 'normal', '0');
 INSERT INTO `wo_domain_resource` VALUES ('5', 'default', '100', '1506113043159498757', '4', '1532487189283913738', '1', '轩辕年谱首页门户组件映射', '1', '127.0.0.1', '2021-09-24 01:29:33', '1', '127.0.0.1', '2021-09-24 01:29:41', 'normal', '0');
-INSERT INTO `wo_domain_resource` VALUES ('6', 'category', '100', '1506113043159498757', '0', '1533544727530094592', '1', '本地开发环境', '1', '123', '2021-09-24 01:37:34', '1', '111', '2021-09-24 01:37:42', 'normal', '0');
+INSERT INTO `wo_domain_resource` VALUES ('6', 'archives', '100', '1506113043159498757', '0', '1533544727530094592', '1', '本地开发环境', '1', '123', '2021-09-24 01:37:34', '1', '111', '2021-09-24 01:37:42', 'normal', '0');
 INSERT INTO `wo_domain_resource` VALUES ('72187658739826689', 'static', '72187658739826691', '1504618238889869317', '0', '1533544727530094592', '1', '管理一个作品，文章、年谱、视频等', '1', '192.168.1.23', '2021-10-02 23:25:49', '1', '192.168.1.23', '2021-10-02 23:27:01', 'normal', '0');
 INSERT INTO `wo_domain_resource` VALUES ('72188271301148674', 'static', '72188271301148676', '1504618238889869317', '0', '1533544727530094592', '1', '作品合集管理，对应一个产品信息', '1', '192.168.1.23', '2021-10-02 23:28:15', '1', '192.168.1.23', '2021-10-02 23:28:15', 'normal', '0');
 INSERT INTO `wo_domain_resource` VALUES ('76422235884797960', 'static', '1542939849472524294', '1504618238889869317', '1520551727518629888', '1533544727530094592', '1', null, '1', '192.168.1.23', '2021-10-14 15:52:31', '1', '192.168.1.23', '2021-10-14 15:52:31', 'normal', '0');
@@ -2917,6 +3416,29 @@ INSERT INTO `wo_domain_resource` VALUES ('1542170368806666243', 'static', '15421
 INSERT INTO `wo_domain_resource` VALUES ('1542170368806666244', 'static', '1542170368806666244', '1504618238889869317', '0', '1', '1', '内容领域：文章类', '1', '192.168.1.23', '2021-08-26 13:54:28', '1', '192.168.1.23', '2021-09-07 16:04:10', 'normal', '0');
 INSERT INTO `wo_domain_resource` VALUES ('1542939849472524292', 'static', '1542939849472524294', '1504618238889869317', '0', '1532487189283913738', '1', '技术分享', '1', '192.168.1.23', '2021-08-28 16:52:07', '1', '192.168.1.23', '2021-09-16 09:15:20', 'normal', '0');
 INSERT INTO `wo_domain_resource` VALUES ('1544340805720391680', 'static', '1544340805720391680', '1504618238889869317', '0', '1', '1', null, '1', '192.168.1.23', '2021-09-01 13:39:01', '1', '192.168.1.23', '2021-09-01 13:39:01', 'normal', '0');
+
+-- ----------------------------
+-- Table structure for `wo_file`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_file`;
+CREATE TABLE `wo_file` (
+                           `id` bigint(20) unsigned NOT NULL,
+                           `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `path` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `mime_type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `create_by` bigint(20) unsigned DEFAULT NULL,
+                           `create_time` datetime DEFAULT NULL,
+                           `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `update_by` bigint(20) unsigned DEFAULT NULL,
+                           `update_time` datetime DEFAULT NULL,
+                           `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `versions` int(10) DEFAULT NULL,
+                           PRIMARY KEY (`id`),
+                           KEY `file_is_valid_del` (`is_valid`,`delete_flag`),
+                           KEY `file_mime_type` (`mime_type`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Records of wo_file
@@ -3408,6 +3930,28 @@ INSERT INTO `wo_file` VALUES ('1547701666350546953', '1.jpg', '/202109/10201352B
 INSERT INTO `wo_file` VALUES ('1547701709300219911', 'bg_corner_tr.png', '/202109/102014020rrgsZvG.png', 'image/png', '1', '1547698179520774144', '2021-09-10 20:14:02', '192.168.1.23', '1547698179520774144', '2021-09-10 20:14:02', '192.168.1.23', 'normal', '0');
 
 -- ----------------------------
+-- Table structure for `wo_mail`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_mail`;
+CREATE TABLE `wo_mail` (
+                           `id` bigint(20) NOT NULL,
+                           `from_addr` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `to_addr` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `content` text COLLATE utf8mb4_unicode_ci,
+                           `status` char(1) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `result` text COLLATE utf8mb4_unicode_ci,
+                           `create_by` bigint(20) unsigned DEFAULT '0',
+                           `create_time` datetime DEFAULT NULL,
+                           `create_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `update_by` bigint(20) unsigned DEFAULT NULL,
+                           `update_time` datetime DEFAULT NULL,
+                           `update_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `delete_flag` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `versions` int(10) DEFAULT NULL,
+                           PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------
 -- Records of wo_mail
 -- ----------------------------
 INSERT INTO `wo_mail` VALUES ('192743754746740744', 'wldos.com@88.com', 'yuanxi2@zhiletu.com', '<!DOCTYPE html> <html lang=\"zh\"><head><meta charset=\"UTF-8\"/><title>账户激活</title></head><body>您好，这是验证邮件，请点击下面的链接完成验证，</body></html><a href=\"/user/active/id=192743746152611843\">激活账号</a>', '1', null, '192743746152611843', '2022-08-31 15:32:42', '192.168.1.23', '192743746152611843', '2022-08-31 15:32:43', '192.168.1.23', 'normal', '0');
@@ -3438,10 +3982,50 @@ INSERT INTO `wo_mail` VALUES ('268929746314379268', 'wldos.com@88.com', '2902825
 INSERT INTO `wo_mail` VALUES ('269269459126632455', 'wldos.com@88.com', '2902825652@qq.com', '<!DOCTYPE html> <html lang=\"zh\"><head><meta charset=\"UTF-8\"/><title>账户激活</title></head><body>您好，这是验证邮件，请点击下面的链接完成验证，</body></html><a href=\"http://localhost:8000/user/active/verify=269269451643994119\" target=\"_blank\">激活账号http://localhost:8000/user/active/verify=269269451643994119</a><br/>如果以上链接无法点击，请将它复制到您的浏览器地址栏中进入访问，该链接24小时内有效。', '1', null, '269269451643994119', '2023-03-30 19:38:32', '127.0.0.1', '269269451643994119', '2023-03-30 19:38:34', '127.0.0.1', 'normal', '0');
 
 -- ----------------------------
+-- Table structure for `wo_oauth_login_user`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_oauth_login_user`;
+CREATE TABLE `wo_oauth_login_user` (
+                                       `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+                                       `user_id` bigint(20) unsigned DEFAULT NULL,
+                                       `oauth_type` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                       `open_id` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                       `union_id` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                       `create_by` bigint(20) unsigned DEFAULT NULL,
+                                       `create_time` datetime DEFAULT NULL,
+                                       `create_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                       `update_by` bigint(20) unsigned DEFAULT NULL,
+                                       `update_time` datetime DEFAULT NULL,
+                                       `update_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                       `delete_flag` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                       `versions` int(10) DEFAULT NULL,
+                                       PRIMARY KEY (`id`),
+                                       KEY `idx_user_id` (`user_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=214858324877426693 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------
 -- Records of wo_oauth_login_user
 -- ----------------------------
 INSERT INTO `wo_oauth_login_user` VALUES ('214132160290537481', '214132159892078601', 'wechat', 'oTKkX6BqkQWVx2YmBUUNQYZZuJh4', null, '214132159892078601', '2022-10-29 16:02:35', '192.168.1.23', '214132159892078601', '2022-10-29 16:02:35', '192.168.1.23', 'normal', '0');
 INSERT INTO `wo_oauth_login_user` VALUES ('214858324877426692', '214858324143423489', 'wechat', 'oTKkX6BmQvjm7dtnItBcCLHBAQdE', null, '214858324143423489', '2022-10-31 16:08:07', '192.168.1.23', '214858324143423489', '2022-10-31 16:08:07', '192.168.1.23', 'normal', '0');
+
+-- ----------------------------
+-- Table structure for `wo_options`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_options`;
+CREATE TABLE `wo_options` (
+                              `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+                              `option_key` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `option_name` varchar(256) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `option_value` longtext COLLATE utf8mb4_unicode_ci,
+                              `description` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              `option_type` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT 'no',
+                              `app_code` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                              PRIMARY KEY (`id`),
+                              UNIQUE KEY `option_name` (`option_key`) USING BTREE,
+                              KEY `options_app_type` (`option_type`) USING BTREE,
+                              KEY `opetions_app_code` (`app_code`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=269981894250774530 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of wo_options
@@ -3465,8 +4049,39 @@ INSERT INTO `wo_options` VALUES ('268507343847342087', 'spring_mail_username', n
 INSERT INTO `wo_options` VALUES ('268507343859924993', 'spring_mail_password', null, 'wiVQA8hEUhYX432E', null, 'auto_reload', 'sys_option');
 INSERT INTO `wo_options` VALUES ('268507343876702209', 'wldos_mail_fromMail_addr', null, 'wldos.com@88.com', null, 'auto_reload', 'sys_option');
 INSERT INTO `wo_options` VALUES ('268563415123542023', 'wldos_cms_comment_audit', null, 'true', null, 'auto_reload', 'sys_option');
-INSERT INTO `wo_options` VALUES ('268993001648996359', 'wldos_file_store_path', null, 'E:\\\\Temp', null, 'auto_reload', 'sys_option');
+INSERT INTO `wo_options` VALUES ('268993001648996359', 'wldos_file_store_path', null, '', null, 'auto_reload', 'sys_option');
 INSERT INTO `wo_options` VALUES ('269981894250774529', 'wldos_platform_adminEmail', null, '306991142@qq.com', null, 'auto_reload', 'sys_option');
+
+-- ----------------------------
+-- Table structure for `wo_org`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_org`;
+CREATE TABLE `wo_org` (
+                          `id` bigint(20) unsigned NOT NULL,
+                          `org_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `org_name` varchar(240) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `org_logo` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `org_type` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `arch_id` bigint(20) unsigned DEFAULT NULL,
+                          `com_id` bigint(20) unsigned DEFAULT NULL,
+                          `parent_id` bigint(20) unsigned DEFAULT NULL,
+                          `display_order` int(10) DEFAULT NULL,
+                          `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `create_by` bigint(20) unsigned DEFAULT NULL,
+                          `create_time` datetime DEFAULT NULL,
+                          `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `update_by` bigint(20) unsigned DEFAULT NULL,
+                          `update_time` datetime DEFAULT NULL,
+                          `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                          `versions` int(10) DEFAULT NULL,
+                          PRIMARY KEY (`id`),
+                          UNIQUE KEY `un_com_arch_org` (`org_code`,`arch_id`,`com_id`),
+                          KEY `org_type` (`org_type`),
+                          KEY `org_arch_id` (`arch_id`),
+                          KEY `org_com_id` (`com_id`),
+                          KEY `org_is_valid_del` (`is_valid`,`delete_flag`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Records of wo_org
@@ -3489,6 +4104,36 @@ INSERT INTO `wo_org` VALUES ('1508976067088138249', '10110123451201001', '套圈
 INSERT INTO `wo_org` VALUES ('1508976740328456200', '101101234512010011', '圈长', null, 'role_org', '100', '1508972831958548480', '1508976067088138249', '1', '1', '0', '2021-05-26 23:34:50', '127.0.0.1', '0', '2021-05-26 23:34:50', '127.0.0.1', 'normal', '1');
 INSERT INTO `wo_org` VALUES ('1525968690709446657', 'tadmin', '租户管理员', null, 'role_org', '0', '0', '0', '1', '1', '1', '2021-07-12 20:54:47', '192.168.1.23', '1', '2021-07-30 20:53:08', '192.168.1.23', 'normal', '1');
 INSERT INTO `wo_org` VALUES ('1526214941484957699', 'badmin', '二级管理员', null, 'platform', '0', '0', '1', '1', '1', '1', '2021-07-13 13:13:18', '192.168.1.23', '1', '2021-07-13 13:13:18', '192.168.1.23', 'normal', '1');
+
+-- ----------------------------
+-- Table structure for `wo_org_user`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_org_user`;
+CREATE TABLE `wo_org_user` (
+                               `id` bigint(20) unsigned NOT NULL,
+                               `user_id` bigint(20) unsigned DEFAULT NULL,
+                               `user_com_id` bigint(20) unsigned DEFAULT NULL,
+                               `org_id` bigint(20) unsigned DEFAULT NULL,
+                               `arch_id` bigint(20) unsigned DEFAULT NULL,
+                               `com_id` bigint(20) unsigned DEFAULT NULL,
+                               `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `create_by` bigint(20) unsigned DEFAULT NULL,
+                               `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `create_time` datetime DEFAULT NULL,
+                               `update_by` bigint(20) unsigned DEFAULT NULL,
+                               `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `update_time` datetime DEFAULT NULL,
+                               `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'normal',
+                               `versions` int(10) DEFAULT NULL,
+                               PRIMARY KEY (`id`),
+                               KEY `org_user_id` (`user_id`),
+                               KEY `org_id` (`org_id`),
+                               KEY `org_user_arch` (`arch_id`),
+                               KEY `org_user_com` (`com_id`),
+                               KEY `org_user_is_valid_del` (`is_valid`,`delete_flag`),
+                               KEY `org_user_arch_com` (`user_id`,`user_com_id`,`org_id`,`arch_id`,`com_id`) USING BTREE,
+                               KEY `org_u_com_id` (`user_com_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Records of wo_org_user
@@ -3543,6 +4188,33 @@ INSERT INTO `wo_org_user` VALUES ('1547693780165640200', '1547693779586826246', 
 INSERT INTO `wo_org_user` VALUES ('1547695225283723266', '1547695225065619462', null, '200', '0', '0', '1', '1547695225065619462', '192.168.1.23', '2021-09-10 19:48:16', '1547695225065619462', '192.168.1.23', '2021-09-10 19:48:16', 'normal', '0');
 INSERT INTO `wo_org_user` VALUES ('1547696559332442119', '1547696496472408073', null, '200', '0', '0', '1', '1547696496472408073', '192.168.1.23', '2021-09-10 19:53:37', '1547696496472408073', '192.168.1.23', '2021-09-10 19:53:37', 'normal', '0');
 INSERT INTO `wo_org_user` VALUES ('1547698181106221065', '1547698179520774144', null, '200', '0', '0', '1', '1547698179520774144', '192.168.1.23', '2021-09-10 20:00:01', '1547698179520774144', '192.168.1.23', '2021-09-10 20:00:01', 'normal', '0');
+
+-- ----------------------------
+-- Table structure for `wo_region`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_region`;
+CREATE TABLE `wo_region` (
+                             `id` bigint(20) unsigned NOT NULL,
+                             `region_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `level` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `parent_id` bigint(20) unsigned DEFAULT NULL,
+                             `display_order` int(10) DEFAULT NULL,
+                             `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `create_by` bigint(20) unsigned DEFAULT NULL,
+                             `create_time` datetime DEFAULT NULL,
+                             `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `update_by` bigint(20) unsigned DEFAULT NULL,
+                             `update_time` datetime DEFAULT NULL,
+                             `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                             `versions` int(10) DEFAULT NULL,
+                             PRIMARY KEY (`id`),
+                             UNIQUE KEY `region_code` (`region_code`),
+                             KEY `region_level` (`level`),
+                             KEY `region_parent_id` (`parent_id`),
+                             KEY `region_is_valid_del` (`is_valid`,`delete_flag`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Records of wo_region
@@ -3927,6 +4599,40 @@ INSERT INTO `wo_region` VALUES ('810000', '810000', '香港特别行政区', '1'
 INSERT INTO `wo_region` VALUES ('820000', '820000', '澳门特别行政区', '1', '0', '820000', '1', '1', '2021-06-07 13:03:41', '127.0.0.1', '1', '2021-06-07 13:03:41', '127.0.0.1', 'normal', '1');
 
 -- ----------------------------
+-- Table structure for `wo_resource`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_resource`;
+CREATE TABLE `wo_resource` (
+                               `id` bigint(20) unsigned NOT NULL,
+                               `resource_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `resource_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `resource_path` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `icon` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `resource_type` varchar(15) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `request_method` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `target` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `app_id` bigint(20) unsigned DEFAULT NULL,
+                               `parent_id` bigint(20) unsigned DEFAULT NULL,
+                               `display_order` int(10) DEFAULT NULL,
+                               `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `create_by` bigint(20) unsigned DEFAULT NULL,
+                               `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `create_time` datetime DEFAULT NULL,
+                               `update_by` bigint(20) unsigned DEFAULT NULL,
+                               `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `update_time` datetime DEFAULT NULL,
+                               `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `versions` int(10) DEFAULT NULL,
+                               PRIMARY KEY (`id`),
+                               UNIQUE KEY `un_app_res_code` (`resource_code`,`app_id`) USING BTREE,
+                               KEY `res_type` (`resource_type`) USING BTREE,
+                               KEY `res_app_id` (`app_id`) USING BTREE,
+                               KEY `res_parent_id` (`parent_id`) USING BTREE,
+                               KEY `res_is_valid_del` (`is_valid`,`delete_flag`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
 -- Records of wo_resource
 -- ----------------------------
 INSERT INTO `wo_resource` VALUES ('100', 'home', '首页', '/', 'home', 'menu', 'GET', '_self', '1506113043159498757', '0', '1', '1', '平台门户，内容中心', '0', '0', '2021-05-08 13:44:35', '1', '192.168.1.23', '2023-01-27 22:41:31', 'normal', '0');
@@ -4028,6 +4734,34 @@ INSERT INTO `wo_resource` VALUES ('1542170368806666244', 'article-blog', '分享
 INSERT INTO `wo_resource` VALUES ('1542939849472524294', 'a-jsfx', '技术分享', '/archives/category/jsfx', 'list', 'menu', 'GET', '_self', '1504618238889869317', '1542170368806666244', '1', '0', '技术分享', '1', '192.168.1.23', '2021-08-28 16:52:07', '1', '192.168.1.23', '2023-02-03 02:20:27', 'normal', '1');
 
 -- ----------------------------
+-- Table structure for `wo_role`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_role`;
+CREATE TABLE `wo_role` (
+                           `id` bigint(20) unsigned NOT NULL,
+                           `role_code` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `role_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `role_desc` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `role_type` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `parent_id` bigint(20) unsigned DEFAULT NULL,
+                           `display_order` int(10) DEFAULT NULL,
+                           `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `create_by` bigint(20) unsigned DEFAULT NULL,
+                           `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+                           `create_time` datetime DEFAULT NULL,
+                           `update_by` bigint(20) unsigned DEFAULT NULL,
+                           `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `update_time` datetime DEFAULT NULL,
+                           `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `versions` int(10) DEFAULT NULL,
+                           PRIMARY KEY (`id`),
+                           UNIQUE KEY `uni_role_code` (`role_code`),
+                           KEY `role_type` (`role_type`),
+                           KEY `role_parent_id` (`parent_id`),
+                           KEY `role_is_valid_del` (`is_valid`,`delete_flag`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
 -- Records of wo_role
 -- ----------------------------
 INSERT INTO `wo_role` VALUES ('1', 'guest', '游客', '未登录用户', 'sys_role', '0', '1', '1', '0', '0', '2021-05-08 11:20:34', '0', '127.0.0.1', '2021-05-20 15:30:23', 'normal', '1');
@@ -4046,6 +4780,32 @@ INSERT INTO `wo_role` VALUES ('1525946478916976648', 'tadmin', '租户管理员'
 INSERT INTO `wo_role` VALUES ('1526213891793272839', 'badmin', '二级管理员', '二级管理员集成超级管理员功能权限。', 'sys_role', '1509213016482824194', '1', '1', '1', '192.168.1.23', '2021-07-13 13:09:07', '1', '192.168.1.23', '2021-12-07 17:34:24', 'normal', '1');
 
 -- ----------------------------
+-- Table structure for `wo_role_org`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_role_org`;
+CREATE TABLE `wo_role_org` (
+                               `id` bigint(20) unsigned NOT NULL,
+                               `role_id` bigint(20) unsigned DEFAULT NULL,
+                               `org_id` bigint(20) unsigned DEFAULT NULL,
+                               `arch_id` bigint(20) unsigned DEFAULT NULL,
+                               `com_id` bigint(20) unsigned DEFAULT NULL,
+                               `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `create_by` bigint(20) unsigned DEFAULT NULL,
+                               `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `create_time` datetime DEFAULT NULL,
+                               `update_by` bigint(20) unsigned DEFAULT NULL,
+                               `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `update_time` datetime DEFAULT NULL,
+                               `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `versions` int(10) DEFAULT NULL,
+                               PRIMARY KEY (`id`),
+                               KEY `org_role_id` (`role_id`),
+                               KEY `org_role_org_id` (`org_id`),
+                               KEY `org_arch_com` (`org_id`,`arch_id`,`com_id`),
+                               KEY `org_is_valid_del` (`is_valid`,`delete_flag`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
 -- Records of wo_role_org
 -- ----------------------------
 INSERT INTO `wo_role_org` VALUES ('0', '1', '0', '0', '0', '1', '0', '0', '2021-05-08 12:10:41', '0', '0', '2021-05-08 12:10:47', 'normal', '1');
@@ -4057,8 +4817,164 @@ INSERT INTO `wo_role_org` VALUES ('1508573862422036488', '1508572257052180489', 
 INSERT INTO `wo_role_org` VALUES ('1525968743872249860', '1525946478916976648', '1525968690709446657', '0', '0', '1', '1', '192.168.1.23', '2021-07-12 20:55:00', '1', '192.168.1.23', '2021-07-12 20:55:00', 'normal', '0');
 
 -- ----------------------------
+-- Table structure for `wo_subject_association`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_subject_association`;
+CREATE TABLE `wo_subject_association` (
+                                          `id` bigint(20) unsigned NOT NULL,
+                                          `subject_type_id` bigint(20) unsigned DEFAULT NULL,
+                                          `role_id` bigint(20) unsigned DEFAULT NULL,
+                                          `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                          `create_by` bigint(20) unsigned DEFAULT NULL,
+                                          `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                          `create_time` datetime DEFAULT NULL,
+                                          `update_by` bigint(20) unsigned DEFAULT NULL,
+                                          `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                          `update_time` datetime DEFAULT NULL,
+                                          `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                          `versions` int(10) DEFAULT NULL,
+                                          PRIMARY KEY (`id`),
+                                          KEY `sub_type_id` (`subject_type_id`),
+                                          KEY `sub_role_id` (`role_id`),
+                                          KEY `sub_is_valid_del` (`is_valid`,`delete_flag`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
+-- Records of wo_subject_association
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `wo_subject_authentication`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_subject_authentication`;
+CREATE TABLE `wo_subject_authentication` (
+                                             `id` bigint(20) unsigned NOT NULL,
+                                             `subject_type_id` bigint(20) unsigned DEFAULT NULL,
+                                             `subject_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                             `subject_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                             `user_id` bigint(20) unsigned DEFAULT NULL,
+                                             `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                             `create_by` bigint(20) unsigned DEFAULT NULL,
+                                             `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                             `create_time` datetime DEFAULT NULL,
+                                             `update_by` bigint(20) unsigned DEFAULT NULL,
+                                             `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                             `update_time` datetime DEFAULT NULL,
+                                             `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                             `versions` int(10) DEFAULT NULL,
+                                             PRIMARY KEY (`id`),
+                                             KEY `sub_type_id` (`subject_type_id`),
+                                             KEY `sub_user_id` (`user_id`),
+                                             KEY `sub_is_valid_del` (`is_valid`,`delete_flag`),
+                                             KEY `sub_code` (`subject_code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
+-- Records of wo_subject_authentication
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `wo_subject_define`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_subject_define`;
+CREATE TABLE `wo_subject_define` (
+                                     `id` bigint(20) unsigned NOT NULL,
+                                     `subject_type_code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                     `subject_type_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                     `subject_type_desc` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                     `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                     `create_by` bigint(20) unsigned DEFAULT NULL,
+                                     `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                     `create_time` datetime DEFAULT NULL,
+                                     `update_by` bigint(20) unsigned DEFAULT NULL,
+                                     `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                     `update_time` datetime DEFAULT NULL,
+                                     `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                     `versions` int(10) DEFAULT NULL,
+                                     PRIMARY KEY (`id`),
+                                     UNIQUE KEY `uni_subject_type_code` (`subject_type_code`) USING BTREE,
+                                     KEY `sub_def_is_valid_del` (`is_valid`,`delete_flag`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
+-- Records of wo_subject_define
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `wo_subject_model_define`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_subject_model_define`;
+CREATE TABLE `wo_subject_model_define` (
+                                           `id` bigint(20) unsigned DEFAULT NULL,
+                                           `subject_type_id` bigint(20) unsigned NOT NULL,
+                                           `subject_model_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                           `subject_type_desc` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                           `is_valid` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                           `create_by` bigint(20) unsigned DEFAULT NULL,
+                                           `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                           `create_time` datetime DEFAULT NULL,
+                                           `update_by` bigint(20) unsigned DEFAULT NULL,
+                                           `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                           `update_time` datetime DEFAULT NULL,
+                                           `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                                           `versions` int(10) DEFAULT NULL,
+                                           PRIMARY KEY (`subject_type_id`),
+                                           KEY `sub_model_type_id` (`subject_type_id`),
+                                           KEY `sub_is_valid_del` (`is_valid`,`delete_flag`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
 -- Records of wo_subject_model_define
 -- ----------------------------
+
+-- ----------------------------
+-- Table structure for `wo_user`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_user`;
+CREATE TABLE `wo_user` (
+                           `id` bigint(20) unsigned NOT NULL,
+                           `login_name` varchar(240) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+                           `nickname` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `passwd` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `status` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `domain_id` bigint(20) unsigned DEFAULT NULL,
+                           `id_card` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `username` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `sex` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `birthday` datetime DEFAULT NULL,
+                           `mobile` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `telephone` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `title` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '注册会员',
+                           `company` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '网络用户',
+                           `address` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `qq` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `email` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `avatar` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `remark` varchar(230) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `display_order` bigint(20) DEFAULT NULL,
+                           `is_real` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `country` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `province` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `city` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `area` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `invite_code` varchar(6) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `recommend_code` varchar(6) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `register_ip` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `create_by` bigint(20) unsigned DEFAULT NULL,
+                           `create_time` datetime DEFAULT NULL,
+                           `create_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `update_by` bigint(20) unsigned DEFAULT NULL,
+                           `update_time` datetime DEFAULT NULL,
+                           `update_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `delete_flag` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                           `versions` int(10) DEFAULT NULL,
+                           PRIMARY KEY (`id`),
+                           UNIQUE KEY `uni_login` (`login_name`) USING BTREE,
+                           KEY `user_status` (`status`),
+                           KEY `user_sex` (`sex`),
+                           KEY `user_del` (`delete_flag`),
+                           KEY `user_prov_city_area_coun` (`province`,`city`,`area`,`country`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Records of wo_user
@@ -4104,6 +5020,20 @@ INSERT INTO `wo_user` VALUES ('1547693779586826246', 'test4@163.com', 'test4', '
 INSERT INTO `wo_user` VALUES ('1547695225065619462', 'test5@163.com', 'test5', 'jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=', 'normal', '1533544727530094592', null, null, null, null, null, null, '注册会员', '网络用户', null, null, 'test5@163.com', null, null, null, null, null, null, null, null, null, null, '192.168.1.23', '1547695225065619462', '2021-09-10 19:48:16', '192.168.1.23', '1547695225065619462', '2021-09-10 19:48:16', '192.168.1.23', 'normal', '0');
 INSERT INTO `wo_user` VALUES ('1547696496472408073', 'test6@163.com', 'test6', 'jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=', 'normal', '1533544727530094592', null, null, null, null, null, null, '注册会员', '网络用户', null, null, 'test6@163.com', null, null, null, null, null, null, null, null, null, null, '192.168.1.23', '1547696496472408073', '2021-09-10 19:53:20', '192.168.1.23', '1547696496472408073', '2021-09-10 19:53:20', '192.168.1.23', 'normal', '0');
 INSERT INTO `wo_user` VALUES ('1547698179520774144', 'test7@163.com', 'test7', 'jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=', 'normal', '1533544727530094592', null, null, null, null, null, '0533-19388888', '注册会员', '网络用户', '太原市', null, 'test7@163.com', '/202109/10201135YqsgC7J0.jpg', '个人简介', null, null, 'China', '140000', '140100', null, null, null, '192.168.1.23', '1547698179520774144', '2021-09-10 20:00:01', '192.168.1.23', '1547698179520774144', '2021-09-10 20:11:35', '192.168.1.23', 'normal', '0');
+
+-- ----------------------------
+-- Table structure for `wo_usermeta`
+-- ----------------------------
+DROP TABLE IF EXISTS `wo_usermeta`;
+CREATE TABLE `wo_usermeta` (
+                               `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+                               `user_id` bigint(20) unsigned NOT NULL DEFAULT '0',
+                               `meta_key` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                               `meta_value` longtext COLLATE utf8mb4_unicode_ci,
+                               PRIMARY KEY (`id`),
+                               KEY `user_id` (`user_id`),
+                               KEY `meta_key` (`meta_key`(191))
+) ENGINE=InnoDB AUTO_INCREMENT=269269458744950785 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of wo_usermeta
