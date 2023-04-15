@@ -1,9 +1,10 @@
 <p align="center">
- <img alt="KPayCMS" src="https://www.kpaycms.com/store/2023/02/23122613vILAeORu.svg" width="120" height="120" style="margin-bottom: 10px; background: deepskyblue; border-radius: 60px; ">
+ <img alt="WLDOS" src="https://www.wldos.com/store/wldos.svg" width="120" height="120" style="margin-bottom: 10px; background: deepskyblue; border-radius: 60px; ">
 </p>
-<h3 align="center" style="margin:30px 0 30px;font-weight:bold;font-size:30px;">内容付费系统 - 云物互联驱动</h3>
+<h3 align="center" style="margin:30px 0 30px;font-weight:bold;font-size:30px;">云应用支撑平台 - 云物互联驱动</h3>
+<h5 align="center" style="margin:30px 0 30px;font-size:20px;">让专业更有价值，聚焦、开放、管控你的应用生态</h5>
 <p align="center">
- <a href="https://www.kpaycms.com/" target="__blank"><img alt="KPayCMS-V1.9" src="https://img.shields.io/badge/KPayCMS-V1.9-deepskyblue.svg"></a>
+ <a href="https://wldos.com/" target="__blank"><img alt="WLDOS-V1.9" src="https://img.shields.io/badge/WLDOS-V1.9-deepskyblue.svg"></a>
  <a href="https://spring.io/projects/spring-boot#learn" target="__blank"><img alt="SpringBoot-2.7" src="https://img.shields.io/badge/SpringBoot-2.7-bluegreen.svg"></a>
  <a href="https://gitee.com/wldos/wldos/stargazers" target="__blank"><img alt="star" src="https://gitee.com/wldos/wldos/badge/star.svg?theme=dark"></a>
  <a href="https://gitee.com/wldos/wldos/members" target="__blank"><img alt="fork" src="https://gitee.com/wldos/wldos/badge/fork.svg?theme=dark"></a>
@@ -11,12 +12,14 @@
 
 ### 项目介绍
 
-KPayCMS内容付费系统，是基于WLDOS（音：汉['wou'da'si]，World Operating System）云物互联支撑平台开发的业务场景实践，是可以平台化和边缘化的云物互联支撑系统，面向社区开源、线上服务和业态孵化而生。<br/>  
-KPayCMS®寓意：知识付费内容管理系统，简称内容付费系统。现实当中，知识不是免费的，免费的是常识。<br/>
+元宇宙融合虚拟与现实的理念与作者所想不谋而合，WLDOS（音：汉['wou'da'si]，World Operating System）为了这种目标孵化，是可以平台化和边缘化的云物互联支撑系统，面向社区开源、线上服务和业态孵化而生。<br/>  
+WLDOS®寓意：面向世界的系统，面向未来的系统，我的系统。<br/>
 
-解决痛点：想利用网络化拓展业务，对如何拓展业务有困惑，需要一个可落地的软件搭建网络平台，同时不需要昂贵的容器化基础设施。
+解决痛点：想利用网络化拓展业务，对如何拓展业务有困惑，需要一个可落地的软件搭建平台，同时不需要昂贵的容器化基础设施。
 
-如果您觉得有前景，请<a href="https://gitee.com/wldos/kpaycms" style="color: red">star</a>我们!
+**适合个人建站、企业建站、搭建业务中台的基础、研发平台，适合技术在起步阶段或想在云物互联领域开发项目的团队。**
+
+如果您觉得有前景，请<a href="https://gitee.com/wldos/wldos" style="color: red">star</a>我们!
 
 ### 项目特点
 
@@ -35,17 +38,12 @@ QQ 群：830355512
 
 ![公众号：wldos](https://gitee.com/wldos/wldos/raw/master/wldos.jpg)
 
-**适合个人建站、企业建站。**
-
-关于发音  
-KPayCMS采用汉语拼音：[kai pei cms]。
-
 演示地址：<a href="http://www.wldos.com/user/login?redirect=http%3A%2F%2Fwldos.com%2Fadmin%2Fres%2Fapp">点击前往</a>（官网即演示环境）
 
 ### 功能说明
 
 WLDOS是个软件家族，目前由开发框架、支撑平台和内容付费三大板块构成，其中框架和支撑平台是通用支撑，内容付费是基于通用支撑展开的最佳实践。<br/>  
-输出两个项目：WLDOS云应用支撑平台（管理端）和KPayCMS内容付费系统（业务端）。应用功能结构如下：
+输出两个项目：WLDOS云应用支撑平台（管理端）和WLDOS内容付费系统（业务端）。应用功能结构如下：
 ![WLDOS支撑平台](https://gitee.com/wldos/wldos/raw/master/zone/dev/wldos.jpeg)
 ![WLDOS内容付费](https://gitee.com/wldos/wldos/raw/master/zone/dev/KPayCMS.jpeg)
 
@@ -97,20 +95,19 @@ wldos-web：项目入口模块，资源配置，打war包或可执行jar从这�
   2.执行npm start启动前端项目。前端访问路径：http://localhost:8000  <br/>
   3.登录。超级管理员admin，密码同名称。
 
-#### 部署到服务器: <br/>  
-   1.在服务器上安装好mysql5.7、tomcat9、apache2.4，数据库配置好DBA权限的用户，并更新到platform/application*.properties中；  
-   2.把上面第5布安装生成的war包部署到tomcat，可以解压后配置虚拟主机，也可以直接配置war包到虚拟主机；
-   3.启动tomcat，系统自动完成数据库的创建和初始化；
-   4.部署前端dist到服务器，配置好静态资源服务器apache或nginx的虚拟主机和对tomcat的反向代理；
-   5.浏览器访问服务器解析的域名打开首页表示安装成功。
+#### 部署到服务器: <br/>
+    1.在服务器上安装好mysql5.7、tomcat9、apache2.4，数据库配置好DBA权限的用户，并更新到platform/application*.properties中；  
+    2.把上面第5步安装生成的war包部署到tomcat，可以解压后配置虚拟主机，也可以直接配置war包到虚拟主机；
+    3.启动tomcat，系统自动完成数据库的创建和初始化；
+    4.部署前端dist到服务器，配置好静态资源服务器apache或nginx的虚拟主机和对tomcat的反向代理；
+    5.浏览器访问服务器解析的域名打开首页表示安装成功。
 
 ### 开源协议与商用许可
 
 WLDOS平台已申请软件著作权证书，开放出的源代码以及软件可以商用(无需魔改^0^)，与商业版代码完全一致。   
 商业合作qq：306991142。
 
-WLDOS官网：https://www.wldos.com  
-KPayCMS官网：https://www.kpaycms.com
+官网：https://www.wldos.com
 
 *附：*
 #### 项目结构
