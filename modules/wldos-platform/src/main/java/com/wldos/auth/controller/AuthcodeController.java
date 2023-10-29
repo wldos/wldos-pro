@@ -13,7 +13,7 @@ import java.util.Map;
 import com.wldos.auth.service.AuthCodeService;
 import com.wldos.auth.vo.CaptchaVO;
 import com.wldos.auth.vo.PasswdResetParams;
-import com.wldos.base.NoRepoController;
+import com.wldos.framework.controller.NoRepoController;
 import com.wldos.common.res.Result;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -76,7 +76,7 @@ public class AuthcodeController extends NoRepoController<AuthCodeService> {
 		boolean isExists = this.service.checkEmail(email.getEmail());
 
 		if (!isExists) {
-			getLog().info("不存在的邮箱校验尝试：{}", email);
+			getLog().warn("不存在的邮箱校验尝试：{}", email);
 			res.put(status, "error");
 		}
 		else

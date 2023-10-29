@@ -9,9 +9,8 @@ package com.wldos.cms.controller;
 
 import java.util.Map;
 
-import com.wldos.base.RepoController;
+import com.wldos.framework.controller.RepoController;
 import com.wldos.cms.entity.KPubs;
-import com.wldos.cms.enums.PubStatusEnum;
 import com.wldos.cms.service.PubService;
 import com.wldos.cms.vo.SPub;
 import com.wldos.common.res.PageQuery;
@@ -46,9 +45,7 @@ public class FrontPubController extends RepoController<PubService, KPubs> {
 			return new PageableResult<>();
 		//查询列表数据
 		PageQuery pageQuery = new PageQuery(params);
-		pageQuery.pushParam("pubTitle", wd); // 暂时以标题为查询标的，后期作全文检索实现
-		pageQuery.pushParam("pubStatus", PubStatusEnum.PUBLISH.toString());
 
-		return this.service.searchPubs(this.getDomain(), pageQuery);
+		return this.service.searchPubs(this.getDomainId(), pageQuery, wd);
 	}
 }
