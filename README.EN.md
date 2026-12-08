@@ -1,5 +1,5 @@
 <div align="center">
-  <img alt="WLDOS" src="http://gitee.com/wldos/wldos/raw/master/modules/wldos-platform/src/main/resources/resources/store/logo.png" width="100" height="100">
+  <img alt="WLDOS-CMS" src="http://gitee.com/wldos/wldos-cms/raw/master/modules/wldos-platform/src/main/resources/resources/store/logo.png" width="100" height="100">
   <h1>WLDOS Cloud Application Platform</h1>
   <p><strong>Build Enterprise Multi-Tenant SaaS in 5 Minutes</strong></p>
   <p>
@@ -9,10 +9,10 @@
     <a href="README.md">中文</a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/WLDOS-V3.0.6.0-deepskyblue.svg" alt="version">
+    <img src="https://img.shields.io/badge/WLDOS-cms-V3.0.6.0-deepskyblue.svg" alt="version">
     <img src="https://img.shields.io/badge/SpringBoot-2.7-green.svg" alt="springboot">
     <img src="https://img.shields.io/badge/React-17-blue.svg" alt="react">
-    <a href="https://gitee.com/wldos/wldos/stargazers"><img src="https://gitee.com/wldos/wldos/badge/star.svg?theme=dark" alt="star"></a>
+    <a href="https://gitee.com/wldos/wldos-cms/stargazers"><img src="https://gitee.com/wldos/wldos-cms/badge/star.svg?theme=dark" alt="star"></a>
   </p>
 </div>
 
@@ -44,7 +44,7 @@ WLDOS aims to support distributed "federated" systems through two principles: ca
 
 ```bash
 # 1. Clone the project
-git clone https://gitee.com/wldos/wldos.git
+git clone https://gitee.com/wldos/wldos-cms.git
 cd wldos
 
 # 2. Initialize database (MySQL 5.7+)
@@ -73,9 +73,9 @@ Download the desktop installer, double-click to run. [Download](http://www.wldos
 <details>
 <summary>Click to expand</summary>
 
-![System Management](https://gitee.com/wldos/wldos/raw/master/wldos-web/store/dev/wldos.jpeg)
-![Content Payment](https://gitee.com/wldos/wldos/raw/master/wldos-web/store/dev/KPayCMS.jpeg)
-![Dynamic Monolithic](https://gitee.com/wldos/wldos/raw/master/wldos-web/store/dev/wldos2.0.jpeg)
+![System Management](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/wldos.jpeg)
+![Content Payment](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/KPayCMS.jpeg)
+![Dynamic Monolithic](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/wldos2.0.jpeg)
 
 </details>
 

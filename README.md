@@ -1,6 +1,6 @@
 <div align="center">
-  <img alt="WLDOS" src="http://gitee.com/wldos/wldos/raw/master/modules/wldos-platform/src/main/resources/resources/store/logo.png" width="100" height="100">
-  <h1>WLDOS 云应用支撑平台</h1>
+  <img alt="WLDOS-CMS" src="http://gitee.com/wldos/wldos-cms/raw/master/modules/wldos-platform/src/main/resources/resources/store/logo.png" width="100" height="100">
+  <h1>WLDOS-CMS 内容付费系统</h1>
   <p><strong>5分钟构建企业级多租户 SaaS 应用</strong></p>
   <p>
     <a href="http://www.wldos.com">🎬 在线演示</a> •
@@ -9,10 +9,10 @@
     <a href="README.EN.md">English</a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/WLDOS-V3.0.6.0-deepskyblue.svg" alt="version">
+    <img src="https://img.shields.io/badge/WLDOS-CMS-V3.0.6.0-deepskyblue.svg" alt="version">
     <img src="https://img.shields.io/badge/SpringBoot-2.7-green.svg" alt="springboot">
     <img src="https://img.shields.io/badge/React-17-blue.svg" alt="react">
-    <a href="https://gitee.com/wldos/wldos/stargazers"><img src="https://gitee.com/wldos/wldos/badge/star.svg?theme=dark" alt="star"></a>
+    <a href="https://gitee.com/wldos/wldos-cms/stargazers"><img src="https://gitee.com/wldos/wldos-cms/badge/star.svg?theme=dark" alt="star"></a>
   </p>
 </div>
 
@@ -44,8 +44,8 @@ WLDOS 的核心目标是让“能力按需装卸、协作按协议自洽”，�
 
 ```bash
 # 1. 克隆项目
-git clone https://gitee.com/wldos/wldos.git
-cd wldos
+git clone https://gitee.com/wldos/wldos-cms.git
+cd wldos-cms
 
 # 2. 初始化数据库（MySQL 5.7+）
 # 执行 wldos-web/db/init.sql
@@ -73,9 +73,9 @@ yarn install && yarn start
 <details>
 <summary>点击展开截图</summary>
 
-![系统管理](https://gitee.com/wldos/wldos/raw/master/wldos-web/store/dev/wldos.jpeg)
-![内容付费](https://gitee.com/wldos/wldos/raw/master/wldos-web/store/dev/KPayCMS.jpeg)
-![动态单体架构](https://gitee.com/wldos/wldos/raw/master/wldos-web/store/dev/wldos2.0.jpeg)
+![系统管理](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/wldos.jpeg)
+![内容付费](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/KPayCMS.jpeg)
+![动态单体架构](https://gitee.com/wldos/wldos-cm/raw/master/wldos-web/store/dev/wldos2.0.jpeg)
 
 </details>
 
@@ -87,7 +87,7 @@ yarn install && yarn start
 | 公众号 | 元悉世界（id: yuanxiyuzhou） |
 | 开源站 | [www.wldos.org](http://www.wldos.org) |
 
-![元悉世界公众号](https://gitee.com/wldos/wldos/raw/master/wldos-web/store/dev/元悉世界公众号.jpg)
+![元悉世界公众号](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/元悉世界公众号.jpg)
 
 ---
 
@@ -101,10 +101,10 @@ yarn install && yarn start
 WLDOS是个软件家族，目前由开发框架、支撑平台和内容付费三大板块构成，其中框架和支撑平台是通用支撑，内容付费是基于通用支撑展开的最佳实践。<br/>  
 输出两个项目：WLDOS云应用支撑平台（管理端）和WLDOS内容付费系统（业务端），2.0版本推出动态单体架构融合了前后端分离架构和微服务架构。应用功能结构如下：
 #### 1.0前后端分离架构
-![WLDOS支撑平台](https://gitee.com/wldos/wldos/raw/master/wldos-web/store/dev/wldos.jpeg)
-![WLDOS内容付费](https://gitee.com/wldos/wldos/raw/master/wldos-web/store/dev/KPayCMS.jpeg)
+![WLDOS支撑平台](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/wldos.jpeg)
+![WLDOS内容付费](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/KPayCMS.jpeg)
 #### 2.0动态单体架构
-![WLDOS2.0动态单体](https://gitee.com/wldos/wldos/raw/master/wldos-web/store/dev/wldos2.0.jpeg)
+![WLDOS2.0动态单体](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/wldos2.0.jpeg)
 
 ### 技术说明
 **语言：** Java8、ReactJs17。  
