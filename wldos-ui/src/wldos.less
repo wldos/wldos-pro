@@ -1,0 +1,343 @@
+@import '~antd/es/style/themes/default.less';
+
+/*
+ * 本文件用于定制wldos前端样式。 顶部导航栏限制宽度，并居中对齐
+ */
+.topNavWldos {
+  :global {
+    .ant-pro-top-nav-header-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 0;
+
+      /* 小于1200px时 logo左边距24px */
+      @media screen and (max-width: @screen-xl) {
+        padding-left: 24px;
+      }
+    }
+
+    // 修正面包屑局域与内容不等宽
+    .ant-pro-basicLayout-content > .ant-pro-page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+  }
+}
+
+.topNavContent {
+  :global {
+    // 修正面包屑局域与内容不等宽
+    .ant-pro-page-container-children-content {
+      margin: 24px auto;
+    }
+  }
+}
+
+.topNavContentNoBread {
+  :global {
+    // 关闭面包屑时，覆盖面包屑区域
+    .ant-pro-page-container-children-content {
+      margin: 0 auto;
+    }
+  }
+}
+
+/* 首页沉浸式全宽：取消顶层内容区 max-width/margin，由首页组件自身控制内容宽度 */
+.homeLayout {
+  :global {
+    .ant-pro-basicLayout-content {
+      margin: 0;
+      padding: 0;
+    }
+    .ant-pro-basicLayout-content > .ant-pro-page-container {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+    }
+    .ant-pro-page-container-children-content {
+      margin: 0;
+      padding: 0;
+      max-width: none;
+      width: 100%;
+    }
+  }
+}
+
+/* 修复菜单选中状态：只让完全匹配的菜单项显示选中背景 */
+:global {
+  // 当访问子路径时，移除父路径菜单项的选中背景
+  .ant-pro-sider-menu {
+    // 只让完全匹配的菜单项显示选中背景
+    .ant-menu-item {
+      // 如果菜单项不是完全匹配（是父路径），移除选中背景和字体颜色
+      &:has(a[data-is-exact-match="false"]) {
+        &.ant-menu-item-selected {
+          background-color: transparent !important;
+          color: rgba(0, 0, 0, 0.65) !important; // 恢复默认字体颜色
+          &::after {
+            display: none !important;
+          }
+          a {
+            color: rgba(0, 0, 0, 0.65) !important; // 恢复链接默认颜色
+          }
+        }
+      }
+    }
+  }
+
+  .ant-pro-global-header-logo a img {
+    @media screen and (max-width: @screen-sm) {
+      content: var(--mobile-logo);
+    }
+  }
+  .ant-pro-top-nav-header-logo img {
+    background-color: #fff !important;
+  }
+}
+
+/*
+ * 用于管理端：图2 风格 - 内容区白底，左侧菜单灰色，内容块边框；顶部 logo+导航 白色通栏
+ */
+.slideNavWldos {
+  :global {
+    .ant-pro-top-nav-header-main {
+      margin: 0 auto;
+      padding-left: 0;
+
+      /* 小于1200px时 logo左边距24px */
+      @media screen and (max-width: @screen-xl) {
+        padding-left: 24px;
+      }
+    }
+
+    /* 顶部通栏：logo 区与导航区完全融合为一条白带，无中间竖线分隔 */
+    .ant-pro-sider.ant-layout-sider {
+      border-right: none !important;
+      box-shadow: none !important;
+    }
+    .ant-pro-sider .ant-pro-sider-logo,
+    .ant-pro-sider .ant-layout-sider-children > div:first-child {
+      background: #fff !important;
+      height: 48px !important;
+      min-height: 48px !important;
+      display: flex !important;
+      align-items: center !important;
+      padding-left: 16px;
+      padding-right: 16px;
+      border-bottom: 1px solid #e8e8e8;
+      border-right: none !important;
+      box-shadow: none !important;
+    }
+    /* 导航区：与 logo 同高、同色、去掉左侧任何分隔线/阴影，与 logo 无缝衔接 */
+    .ant-pro-global-header,
+    .ant-layout-header.ant-pro-global-header {
+      background: #fff !important;
+      height: 48px !important;
+      min-height: 48px !important;
+      padding: 0 24px 0 0 !important;
+      border-bottom: 1px solid #e8e8e8;
+      border-left: none !important;
+      box-shadow: none !important;
+    }
+    .ant-pro-basicLayout .ant-layout-header {
+      border-left: none !important;
+      box-shadow: none !important;
+    }
+
+    /* 内容区背景：白色 */
+    .ant-layout {
+      background: #fff !important;
+    }
+    main.ant-layout-content.ant-pro-basicLayout-content {
+      background: #fff !important;
+    }
+
+    /* 左侧：整体灰色，logo 已在上面单独设为白底 */
+    .ant-pro-sider {
+      background: #f0f2f5 !important;
+    }
+    .ant-pro-sider .ant-layout-sider-children {
+      background: transparent !important;
+    }
+    .ant-pro-sider .ant-menu,
+    .ant-pro-sider .ant-menu-sub,
+    .ant-pro-sider .ant-pro-sider-menu {
+      background: #f0f2f5 !important;
+    }
+
+    /* 内容区标题：字重减轻，更严肃、与后台管理风格一致 */
+    .ant-pro-page-container .ant-page-header-heading-title,
+    .ant-pro-page-container .ant-pro-page-container-title,
+    .ant-pro-table-header .ant-pro-table-title,
+    .ant-pro-table .ant-pro-table-header h3 {
+      font-weight: 500 !important;
+    }
+
+    /* 列表页 compact：无 PageContainer 标题时去掉顶距与空 header 占位 */
+    .adminPageContainerCompact.ant-pro-page-container {
+      .ant-pro-page-container-warp-page-header {
+        display: none;
+      }
+      .ant-pro-page-container-children-content {
+        padding-top: 0;
+      }
+    }
+
+    /* ProTable compact：查询区与工具栏左对齐 */
+    .adminListProTable.ant-pro-table {
+      .ant-pro-table-search {
+        padding: 12px 0 0;
+        margin: 0 0 12px;
+        background: transparent;
+      }
+      .ant-pro-table-search .ant-form {
+        padding: 0;
+      }
+    }
+  }
+
+  :global(:root) {
+    --wldos-admin-chrome-top: 88px;
+  }
+
+  :global {
+    .wldos-pro-table-x-wrap .ant-table-body {
+      overscroll-behavior-y: auto;
+    }
+
+    .wldos-pro-table-x-wrap .ant-table-sticky-holder {
+      z-index: 8;
+      background: #fff;
+    }
+
+    /* 查询收起/展开与 sticky 重算同步，避免高度动画期间留白 */
+    .wldos-pro-table-x-wrap .ant-pro-table-search .ant-pro-form-query-filter {
+      transition: none !important;
+    }
+
+    /* 横向滚动时的 ping 阴影（书脊/曲面感），管理端列表改为平面 */
+    .wldos-pro-table-x-wrap .ant-table-container::before,
+    .wldos-pro-table-x-wrap .ant-table-container::after,
+    .wldos-pro-table-x-wrap .ant-table-ping-left .ant-table-cell-fix-left-last::after,
+    .wldos-pro-table-x-wrap .ant-table-ping-right .ant-table-cell-fix-right-first::after,
+    .wldos-pro-table-x-wrap .ant-table-cell-fix-left-last::after,
+    .wldos-pro-table-x-wrap .ant-table-cell-fix-right-first::after {
+      box-shadow: none !important;
+    }
+  }
+
+  /* 内容区白色 div：左、右、下 1px 实线边框，灰色 #f0f2f5，边界清晰 */
+  .adminContentCard {
+    border-left: 1px solid #f0f2f5;
+    border-right: 1px solid #f0f2f5;
+    border-bottom: 1px solid #f0f2f5;
+  }
+}
+.docRouteLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #fff;
+}
+
+.docLayout {
+  // 通过完整的DOM路径定位到main元素
+  :global(.ant-layout .ant-layout main.ant-layout-content.ant-pro-basicLayout-content) {
+    margin: 0;
+  }
+  // 文档模块防横向滚动
+  :global {
+    .ant-layout {
+      overflow-x: hidden;
+    }
+
+    .ant-layout-content {
+      overflow-x: hidden;
+    }
+  }
+  // 文档模块左侧菜单区域背景为默认白色（覆盖 slideNavWldos 的灰色）
+  :global {
+    .ant-pro-sider,
+    .ant-pro-sider .ant-layout-sider-children,
+    .ant-pro-sider .ant-menu,
+    .ant-pro-sider .ant-menu-sub,
+    .ant-pro-sider .ant-pro-sider-menu {
+      background: #fff !important;
+    }
+  }
+  // 左侧菜单：与右侧目录一致，悬停灰色背景+左侧竖线，无下划线
+  :global {
+    .ant-pro-sider-menu .ant-menu {
+      .ant-menu-item {
+        color: #666 !important;
+        font-weight: 400;
+        background-color: #fff !important;
+        font-size: 15px !important;
+        border-left: 3px solid transparent;
+        transition: background-color 0.2s ease, border-left-color 0.2s ease;
+        &:hover {
+          background-color: #f5f5f5 !important;
+          color: #333 !important;
+          border-left-color: @primary-color;
+        }
+        &.ant-menu-item-selected {
+          background-color: #e6f7ff !important; // 与右侧目录 .active 一致，浅蓝背景高亮
+          color: #000 !important;
+          font-weight: 700 !important;
+          border-left: 3px solid #1890ff;
+          border-right: none;
+        }
+      }
+      .ant-menu-item a {
+        display: block;
+        color: inherit !important;
+        text-decoration: none !important;
+        &:hover, &:focus, &:active, &:visited {
+          text-decoration: none !important;
+          color: inherit !important;
+        }
+      }
+      .ant-menu-item-selected a {
+        color: #000 !important;
+        font-weight: 700 !important;
+      }
+      .ant-menu-submenu .ant-menu-submenu-title {
+        color: #666 !important;
+        background-color: #fff !important;
+        &:hover {
+          background-color: #f0f0f0 !important;
+          color: #333 !important;
+        }
+      }
+      .ant-menu-sub .ant-menu-item {
+        color: #888 !important;
+        padding-left: 32px !important;
+        background-color: #fff !important;
+        border-left: 3px solid transparent;
+        transition: background-color 0.2s ease, border-left-color 0.2s ease;
+        &:hover {
+          background-color: #f5f5f5 !important;
+          color: #333 !important;
+          border-left-color: @primary-color;
+        }
+        &.ant-menu-item-selected {
+          background-color: #e6f7ff !important; // 与右侧目录 .active 一致，浅蓝背景高亮
+          color: #000 !important;
+          font-weight: 600 !important;
+          border-left: 3px solid #1890ff;
+        }
+        a {
+          display: block;
+          color: inherit !important;
+          text-decoration: none !important;
+          &:hover, &:focus, &:active, &:visited {
+            text-decoration: none !important;
+            color: inherit !important;
+          }
+        }
+      }
+    }
+  }
+}

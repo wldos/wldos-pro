@@ -1,0 +1,143 @@
+# plugin.yml 模板（复制到插件工程根目录后改名、改值；安装时随 zip 打包）
+# 可运行样例见 plugin-demo/plugin.yml；字段校验规则以平台安装时的校验为准。
+
+# ==================== 基本信息（安装必填）====================
+code: your-plugin-code                    # 插件编码，全局唯一；勿用 pluginCode / id
+name: 你的插件名称
+version: 1.0.0                            # x.y.z，可带 -标识符
+description: 插件功能描述
+author: 插件作者
+mainClass: com.wldos.plugin.your.YourPlugin  # 与 main: 二选一即可
+# main: com.wldos.plugin.your.YourPlugin
+autoStart: false                          # 可选：安装后是否自动启动
+
+# ==================== 菜单与按钮（menus）====================
+# 管理端菜单路径建议：/admin/{与 code 一致的片段}/...
+# 用户端菜单路径建议：/{与 code 一致的片段}/...
+# resourceType 仅允许以下四种（勿写 adminMenu、menu 等其它写法）：
+#   admin_plugin_menu | admin_plugin_button | plugin_menu | plugin_button
+#
+# 层级约定（与 plugin-demo 一致）：
+# - 顶级项可有 children；有 children 时可不写 component，仅作分组
+# - 无 children 的菜单项须写 component，且与前端 config/routes.js、src/pages 对齐
+# - 按钮项写在对应页面的 children 下，须写 method（GET / POST / DELETE 等），不写 component
+# - 同级 path 不可重复；子菜单 path 建议在顶级 path 下延展
+menus:
+  - code: your-main-menu
+    name: 主菜单
+    path: /admin/your-plugin-code
+    icon: YourIcon
+    sort: 100
+    resourceType: admin_plugin_menu
+    children:
+      - code: your-home
+        name: 首页
+        path: /admin/your-plugin-code/home
+        component: /home                    # 对应 src/pages/home/index.jsx
+        sort: 0
+        resourceType: admin_plugin_menu
+
+      - code: your-sub-menu
+        name: 子菜单
+        path: /admin/your-plugin-code/sub
+        icon: SubIcon
+        component: /sub
+        sort: 1
+        resourceType: admin_plugin_menu
+        children:
+          - code: your:module:view
+            name: 查看
+            path: /admin/your-plugin-code/sub/view
+            sort: 1
+            resourceType: admin_plugin_button
+            method: GET
+          - code: your:module:create
+            name: 创建
+            path: /admin/your-plugin-code/sub/create
+            sort: 2
+            resourceType: admin_plugin_button
+            method: POST
+          - code: your:module:edit
+            name: 编辑
+            path: /admin/your-plugin-code/sub/edit
+            sort: 3
+            resourceType: admin_plugin_button
+            method: POST
+          - code: your:module:delete
+            name: 删除
+            path: /admin/your-plugin-code/sub/delete
+            sort: 4
+            resourceType: admin_plugin_button
+            method: DELETE
+
+# 用户侧菜单示例（按需取消注释，path 勿用 /admin 前缀）：
+#  - code: your-portal-root
+#    name: 用户功能
+#    path: /your-plugin-code
+#    sort: 10
+#    resourceType: plugin_menu
+#    children:
+#      - code: your-portal-page
+#        name: 功能页
+#        path: /your-plugin-code/page
+#        component: /page
+#        resourceType: plugin_menu
+
+# ==================== 钩子（hooks，可选）====================
+hooks:
+  - extName: your.plugin.init
+    type: INVOKE                           # INVOKE 或 HANDLER
+    priority: 10
+    description: 插件初始化
+    method: initPlugin
+  - extName: your.plugin.cleanup
+    type: INVOKE
+    priority: 10
+    description: 插件清理
+    method: cleanupPlugin
+
+# ==================== 展示信息（可选，插件列表/市场用）====================
+category: 工具
+icon:
+  small: icon-16.png
+  medium: icon-32.png
+  large: icon-64.png
+tags: [标签1, 标签2]
+screenshots: [screenshot1.png]
+banner: banner.png
+documentation: https://docs.example.com
+changelog: https://changelog.example.com
+
+# ==================== 数据库脚本（目录约定，勿在 yml 写 database 节）====================
+# 脚本放在 src/main/database/，打包进 zip 的 database/；命名示例：
+#   create-tables.sql、drop-tables.sql、init-data.sql、upgrade-1.1.0.sql
+
+# ==================== 前端依赖 ====================
+# 不在 plugin.yml 声明。在 src/main/ui 的 pluginConfig、webpack externals 等配置，
+# 见 wldos-plugins/README.md「前端插件配置 pluginConfig」。
+
+# ==================== 字段格式速查 ====================
+# code：字母开头，可含字母数字、连字符、点、冒号；勿用 pluginCode
+# version：x.y.z 或 x.y.z-标识符
+# mainClass / main：合法 Java 类名，至少填其一
+# menus[].path：小写路径；管理端以 /admin/ 开头；用户端勿以 /admin/ 开头
+# menus[].component：/页面名 → src/pages/页面名/index.jsx，并与 routes.js 的 path 一致
+# menus[].method：按钮资源必填；菜单项一般不需要
+# menus[].target：可选，链接打开方式，默认 _self
+# hooks[].extName、hooks[].method：格式与 code 类似；type 仅 HANDLER / INVOKE
+
+# ==================== 常见错误 ====================
+# ❌ pluginCode / pluginName / pluginVersion / id（根或菜单）
+# ✅ code、name、version
+#
+# ❌ resourceType: adminMenu 或 menu
+# ✅ admin_plugin_menu | admin_plugin_button | plugin_menu | plugin_button
+#
+# ❌ 子菜单（非按钮）缺少 component
+# ✅ 与 plugin-demo 一样为非按钮菜单配置 component
+#
+# ❌ 按钮项写了 component
+# ✅ 按钮只写 code、name、path、resourceType、method
+#
+# ❌ 在 plugin.yml 增加 database: 配置块
+# ✅ 仅使用 src/main/database/ 下的 SQL 文件

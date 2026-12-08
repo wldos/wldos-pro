@@ -1,19 +1,20 @@
 /*
- * Copyright (c) 2020 - 2023 wldos.com. All rights reserved.
+ * Copyright (c) 2020 yuanxiyuzhou. All rights reserved.
+ * Created by Yuanxi Universe (306991142@qq.com)
  * Licensed under the Apache License, Version 2.0 or a commercial license.
  * For Apache License Version 2.0 see License in the project root for license information.
- * For commercial licenses see term.md or https://www.wldos.com
+ * For commercial licenses see term.md or contact 306991142@qq.com
  */
 
 package com.wldos.gateway;
 
-import com.wldos.common.Constants;
-import com.wldos.common.exception.BaseException;
+import io.github.wldos.common.Constants;
+import io.github.wldos.common.exception.BaseException;
 
 /**
  * 非法域名请求异常。
  *
- * @author 树悉猿
+ * @author Yuanxi Universe
  * @date 2021/8/6
  * @version 1.0
  */

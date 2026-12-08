@@ -1,8 +1,9 @@
 /*
- * Copyright (c) 2020 - 2023 wldos.com. All rights reserved.
+ * Copyright (c) 2020 yuanxiyuzhou. All rights reserved.
+ * Created by Yuanxi Universe (306991142@qq.com)
  * Licensed under the Apache License, Version 2.0 or a commercial license.
  * For Apache License Version 2.0 see License in the project root for license information.
- * For commercial licenses see term.md or https://www.wldos.com
+ * For commercial licenses see term.md or contact 306991142@qq.com
  */
 
 package com.wldos.gateway;
@@ -10,13 +11,13 @@ package com.wldos.gateway;
 import java.util.List;
 import java.util.Objects;
 
-import com.wldos.common.utils.ObjectUtils;
+import io.github.wldos.common.utils.ObjectUtils;
 import lombok.extern.slf4j.Slf4j;
 
 /**
  * 网关操作。
  *
- * @author 树悉猿
+ * @author Yuanxi Universe
  * @date 2023/4/8
  * @version 1.0
  */

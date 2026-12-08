@@ -1,13 +1,16 @@
 /*
- * Copyright (c) 2020 - 2023 wldos.com. All rights reserved.
+ * Copyright (c) 2020 yuanxiyuzhou. All rights reserved.
+ * Created by Yuanxi Universe (306991142@qq.com)
  * Licensed under the Apache License, Version 2.0 or a commercial license.
  * For Apache License Version 2.0 see License in the project root for license information.
- * For commercial licenses see term.md or https://www.wldos.com
+ * For commercial licenses see term.md or contact 306991142@qq.com
  */
 
 package com.wldos.gateway;
 
 import java.util.List;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
@@ -22,7 +25,7 @@ import org.springframework.web.client.RestTemplate;
 /**
  * rest模板相关配置。
  *
- * @author 树悉猿
+ * @author Yuanxi Universe
  * @date 2021/5/8
  * @version 1.0
  */
@@ -38,11 +41,12 @@ public class RestTemplateConfig {
 
 	@Bean
 	//@LoadBalanced
-	public RestTemplate restTemplate(ClientHttpRequestFactory simleClientHttpRequestFactory) {
+	public RestTemplate restTemplate(ClientHttpRequestFactory simleClientHttpRequestFactory,
+			ObjectMapper objectMapper) {
 		RestTemplate restTemplate = new RestTemplate();
 		//配置自定义的message转换器
 		List<HttpMessageConverter<?>> messageConverters = restTemplate.getMessageConverters();
-		MappingJackson2HttpMessageConverter jsonConverter = new CustomMessageConverter();
+		MappingJackson2HttpMessageConverter jsonConverter = new CustomMessageConverter(objectMapper);
 
 		messageConverters.add(jsonConverter);
 		restTemplate.setMessageConverters(messageConverters);

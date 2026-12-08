@@ -186,7 +186,11 @@
       same "printed page" as the copyright notice for easier
       identification within third-party archives.
 
-   Copyright 2023 山东元悉智能科技有限公司
+   Copyright (c) 2020-2026 yuanxiyuzhou (Yuanxi Universe)
+   Contact: yuanxiuniverse@outlook.com | 306991142@qq.com
+
+   WLDOS® is a trademark, fully licensed to the author via written contract.
+   All rights reserved.
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -199,3 +203,10 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+NOTICE: This project contains non-open-source modules.
+- The open-source code is licensed under Apache License, Version 2.0.
+- The non-open-source modules are licensed under WLDOS® Commercial License.
+- For the community version published to open-source repositories:
+  Free for personal and commercial use; redistribution requires authorization.
+- See term.md for commercial licensing terms.

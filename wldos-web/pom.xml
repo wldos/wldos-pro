@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  ~ Copyright (c) 2020 - 2023 wldos.com. All rights reserved.
-  ~ Licensed under the Apache License Version 2.0 or a commercial license.
+  ~ Copyright (c) 2020 yuanxiyuzhou. All rights reserved.
+  ~ Created by Yuanxi Universe (306991142@qq.com)
+  ~ Licensed under the Apache License, Version 2.0 or a commercial license.
   ~ For Apache License Version 2.0 see License in the project root for license information.
-  ~ For commercial licenses see term.md or https://www.wldos.com
-  ~
+  ~ For commercial licenses see term.md or contact 306991142@qq.com
   -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -14,37 +14,192 @@
 	<parent>
 		<artifactId>wldos-parent</artifactId>
 		<groupId>com.wldos</groupId>
-		<version>1.9</version>
+		<version>3.0.6.0</version>
 	</parent>
 	<artifactId>wldos-web</artifactId>
-	<packaging>war</packaging>
+	<packaging>jar</packaging>
 	<properties>
 		<maven.compiler.source>8</maven.compiler.source>
 		<maven.compiler.target>8</maven.compiler.target>
 		<projectName>wldos</projectName>
 	</properties>
+
+	<!-- 分环境依赖：通过 Maven Profile 切换，避免手动注释记混
+		 构建命令：mvn clean install -pl com.wldos:wldos-web -am -DskipTests "-Dspring.profiles.active=dev" -P dev
+		 如果构建清理后调试启动提示找不到包，idea整个项目reload mvn 注意多个ide之间文件锁
+	-->
+	<profiles>
+		<!-- dev/prod：全量依赖 -->
+		<profile>
+			<id>dev</id>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
+			<properties>
+				<spring.profiles.active>dev</spring.profiles.active>
+			</properties>
+			<dependencies>
+				<dependency>
+					<groupId>com.wldos</groupId>
+					<artifactId>wldos-platform</artifactId>
+					<version>${project.parent.version}</version>
+				</dependency>
+				<dependency>
+					<groupId>com.wldos</groupId>
+					<artifactId>wldos-cms</artifactId>
+					<version>${project.parent.version}</version>
+				</dependency>
+			</dependencies>
+		</profile>
+		<!-- prod：与 dev 依赖一致 -->
+		<profile>
+			<id>prod</id>
+			<properties>
+				<spring.profiles.active>prod</spring.profiles.active>
+			</properties>
+			<dependencies>
+				<dependency>
+					<groupId>com.wldos</groupId>
+					<artifactId>wldos-platform</artifactId>
+					<version>${project.parent.version}</version>
+				</dependency>
+				<dependency>
+					<groupId>com.wldos</groupId>
+					<artifactId>wldos-cms</artifactId>
+					<version>${project.parent.version}</version>
+				</dependency>
+				<!-- 生产连 MySQL 时打入官方驱动（父 POM 为 MariaDB 驱动；本 profile 额外带上 mysql-connector-j，与 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver 一致）
+					打包命令行：mvn clean install -pl com.wldos:wldos-web -am -DskipTests "-Dspring.profiles.active=prod" -P prod
+				-->
+				<dependency>
+					<groupId>com.mysql</groupId>
+					<artifactId>mysql-connector-j</artifactId>
+					<scope>runtime</scope>
+				</dependency>
+			</dependencies>
+		</profile>
+		<profile>
+			<!-- 社区版：仅 cms，不含消息中间件等商业模块，用户需要购买商业插件本地安装 -->
+			<id>community</id>
+			<properties>
+				<spring.profiles.active>community</spring.profiles.active>
+			</properties>
+			<dependencies>
+				<dependency>
+					<groupId>com.wldos</groupId>
+					<artifactId>wldos-cms</artifactId>
+					<version>${project.parent.version}</version>
+				</dependency>
+			</dependencies>
+		</profile>
+	</profiles>
+
 	<dependencies>
-		<!-- wldos支撑平台
+		<!-- 基础依赖（所有 profile 共享，cms 已包含在 profile 中） -->
+		<!-- 注意：desktop/community 仅含 cms，dev/prod 含全量 -->
+
+		<!--
+			Tomcat（与上方 <packaging> 一致；父 POM 中 spring-boot-starter-tomcat 为 provided）：
+			- 所有 profile 均为瘦 WAR（wldos.spring-boot.repackage.skip=true），部署到外置 Tomcat；本地调试请 spring-boot:run / IDE。
+			- 若需可执行 WAR：单次构建加 -Dwldos.spring-boot.repackage.skip=false（不推荐量产）。
+			- packaging=jar：须将 <packaging> 改为 jar，并取消下面 dependency 注释，否则缺少内嵌 Tomcat。-->
 		<dependency>
-			<groupId>com.wldos</groupId>
-			<artifactId>wldos-platform</artifactId>
-			<version>${project.parent.version}</version>
-		</dependency> -->
-		<!-- wldos内容付费系统 -->
-		<dependency>
-			<groupId>com.wldos</groupId>
-			<artifactId>wldos-kpaycms</artifactId>
-			<version>${project.parent.version}</version>
-		</dependency>
-		<!-- wldos OAuth2 -->
-		<dependency>
-			<groupId>com.wldos</groupId>
-			<artifactId>wldos-oauth2</artifactId>
-			<version>${project.parent.version}</version>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-tomcat</artifactId>
 		</dependency>
 	</dependencies>
 	<build><!-- 构建不带版本号的包 -->
 		<finalName>${projectName}</finalName>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+				<filtering>true</filtering>
+				<includes>
+					<include>application.properties</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/main/resources</directory>
+				<filtering>false</filtering>
+				<excludes>
+					<exclude>application.properties</exclude>
+				</excludes>
+			</resource>
+		</resources>
+		<plugins>
+			<!-- 使用springboot打包时，主应用模块启用 repackage，覆盖父 POM 的 skip=true（库模块需跳过 repackage） -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<skip>false</skip>
+					<!-- 解决 Windows 控制台中文乱码 -->
+					<jvmArguments>-Dfile.encoding=UTF-8</jvmArguments>
+				</configuration>
+			</plugin>
+			<!-- 配置资源过滤插件，使用 @property@ 格式 -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<version>3.3.1</version>
+				<configuration>
+					<encoding>UTF-8</encoding>
+					<delimiters>
+						<delimiter>@</delimiter>
+					</delimiters>
+					<useDefaultDelimiters>false</useDefaultDelimiters>
+				</configuration>
+			</plugin>
+			
+			<!-- 清理 plugin-packages 目录下的非 ZIP 文件（文件夹），避免与安装插件冲突 -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-antrun-plugin</artifactId>
+				<version>3.1.0</version>
+				<executions>
+					<execution>
+						<id>clean-plugin-packages-directories</id>
+						<phase>process-resources</phase>
+						<goals>
+							<goal>run</goal>
+						</goals>
+						<configuration>
+							<target>
+								<echo message="清理 plugin-packages 目录下的非 ZIP 文件（文件夹）..." />
+								<mkdir dir="${basedir}/plugin-packages" />
+								<delete includeemptydirs="true">
+									<fileset dir="${basedir}/plugin-packages">
+										<exclude name="*.zip" />
+									</fileset>
+								</delete>
+							</target>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			
+			<!-- 保留现有的 assembly 插件 -->
+			<plugin>
+				<artifactId>maven-assembly-plugin</artifactId>
+				<version>3.6.0</version>
+				<configuration>
+					<descriptors>
+						<descriptor>src/assembly/release.xml</descriptor>
+					</descriptors>
+					<finalName>${projectName}</finalName>
+					<appendAssemblyId>false</appendAssemblyId>
+				</configuration>
+				<executions>
+					<execution>
+						<id>make-release</id>
+						<phase>package</phase>
+						<goals>
+							<goal>single</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
 	</build>
 	<repositories>
 		<repository>
@@ -62,4 +217,5 @@
 			<snapshots><enabled>false</enabled></snapshots>
 		</pluginRepository>
 	</pluginRepositories>
+
 </project>
