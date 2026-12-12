@@ -1,141 +1,170 @@
 <div align="center">
-  <img alt="WLDOS-CMS" src="http://gitee.com/wldos/wldos-cms/raw/master/modules/wldos-platform/src/main/resources/resources/store/logo.png" width="100" height="100">
-  <h1>WLDOS Cloud Application Platform</h1>
-  <p><strong>Build Enterprise Multi-Tenant SaaS in 5 Minutes</strong></p>
+  <img alt="WLDOS" src="http://gitee.com/wldos/wldos-cms/raw/master/modules/wldos-platform/src/main/resources/resources/store/logo.png" width="100" height="100">
+  <h1>WLDOS-CMS Content Management</h1>
+  <p><strong>Multi-site content authoring, publishing, and portal operations</strong></p>
   <p>
-    <a href="http://www.wldos.com">🎬 Live Demo</a> •
-    <a href="#-quick-start">🚀 Quick Start</a> •
-    <a href="#-community">💬 Community</a> •
+    <a href="https://demo.wldos.com/product/trial?scenario=cms-portal">Live Demo</a> ·
+    <a href="#quick-start">Quick Start</a> ·
+    <a href="#community">Community</a> ·
     <a href="README.md">中文</a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/WLDOS-cms-V3.0.6.0-deepskyblue.svg" alt="version">
+    <img src="https://img.shields.io/badge/WLDOS--CMS-V3.0.6.0-deepskyblue.svg" alt="version">
     <img src="https://img.shields.io/badge/SpringBoot-2.7-green.svg" alt="springboot">
     <img src="https://img.shields.io/badge/React-17-blue.svg" alt="react">
-    <a href="https://gitee.com/wldos/wldos-cms/stargazers"><img src="https://gitee.com/wldos/wldos-cms/badge/star.svg?theme=dark" alt="star"></a>
+    <img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="license">
+    <a href="https://gitee.com/wldos/wldos-cms/stargazers"><img src="https://gitee.com/wldos/wldos-cms/badge/star.svg?theme=dark" alt="gitee star"></a>
+    <a href="https://github.com/wldos/wldos-cms/stargazers"><img src="https://img.shields.io/github/stars/wldos/wldos-cms?style=flat&logo=github" alt="github star"></a>
   </p>
 </div>
 
 ---
 
-## 🌍 Vision & Value
+## Vision & Value
 
-WLDOS aims to support distributed "federated" systems through two principles: capability can be installed/removed at runtime, and cooperation can converge to a consistent outcome via protocol-level negotiation.
+WLDOS-CMS on the WLDOS support platform provides a creator workbench, publishing governance, and portal presentation, with multi-tenant sites and pluggable extensions.
 
-- Single instance: Dynamic monolith + hot-pluggable modules/plugins to continuously gain capabilities without restart
-- Multi instance: service-mesh/sidecar-oriented collaboration to achieve division of responsibilities and cover the same class of needs
-- Outcome-driven: engineering mechanisms that turn orchestration into a long-lived, compounding capability network
+- **Single instance**: Dynamic monolith + hot-pluggable plugins
+- **Multi instance**: Service-mesh / sidecar-oriented scale-out
+- **Outcome-driven**: A sustainable content capability network
 
-## ✨ Core Features
+## Core Features
 
 | Feature | Description |
 |---------|-------------|
-| 🏢 **Multi-Tenant** | One codebase serves multiple customers with complete data isolation |
-| 🌐 **Multi-Domain** | Different domains display different content, independent brand operation |
-| 🔌 **Hot-Pluggable Plugins** | Business modules plug and play, no restart required |
-| 🔗 **Federated Collaboration (Multi-instance)** | Support multi-instance distributed collaboration (service mesh/sidecar), covering the same class of needs after self-consistent negotiation |
-| 🔐 **Complete Permissions** | RBAC + Data permissions + Multi-level organization |
-| 📱 **Full-Stack Fusion** | Spring Boot + React, Dynamic Monolithic Architecture |
-| 💰 **Content Payment** | Built-in payment system, ready to use |
+| **Creator workbench** | `/space` — works & chapters, drafts, ordering, publish workflow, policy limits |
+| **Content governance** | Admin APIs for books / chapters / info, visibility scope, review, data permissions |
+| **Portal & search** | Site home, taxonomy, hybrid search, doc center `/doc` |
+| **Engagement** | Comments and favorites (portal + admin moderation) |
+| **Ingestion** | Collector lists & rules tied to the CMS pub model |
+| **Multi-tenant · multi-site** | Via `wldos-platform` |
+| **System admin** | Users, orgs, RBAC, resources (`wldos-platform`) |
 
-## 🚀 Quick Start
+<a id="quick-start"></a>
 
-### Option 1: Maven (Recommended)
+## Quick Start
+
+**Dev environment**: JDK 8+, Maven 3.6+, MySQL 5.7+ / MariaDB (8.0+ recommended), Node.js + Yarn.
+
+### Maven (recommended)
 
 ```bash
-# 1. Clone the project
+# 1. Clone (either mirror)
 git clone https://gitee.com/wldos/wldos-cms.git
-cd wldos
+# git clone https://github.com/wldos/wldos-cms.git
+cd wldos-cms
 
-# 2. Initialize database (MySQL 5.7+)
-# Execute wldos-web/db/init.sql
-
-# 3. Configure database
+# 2. Configure database (required)
 # Edit wldos-web/src/main/resources/application-dev.properties
+# Set at least: database_host, database name, username, password
+# Default driver: MariaDB JDBC (MySQL-compatible)
 
-# 4. Start backend
+# 3. Start backend (first run auto-loads classpath:db/init.sql)
+# Default -P dev: wldos-platform + wldos-cms
 mvn clean install -pl com.wldos:wldos-web -am -DskipTests "-Dspring.profiles.active=dev" -P dev
 mvn -pl com.wldos:wldos-web spring-boot:run "-Dspring.profiles.active=dev" -P dev
 
-# 5. Start frontend
+# 4. Start frontend (Yarn; yarn.lock)
 cd wldos-ui
-yarn install && npm start
+yarn && yarn start
 
-# 6. Visit http://localhost:8000  Account: admin / admin
+# 5. Visit http://localhost:8000  Account: admin / admin
 ```
 
-### Option 2: Desktop Installation (Windows)
-
-Download the desktop installer, double-click to run. [Download](http://www.wldos.org)
-
-## 📸 Screenshots
+## Screenshots
 
 <details>
 <summary>Click to expand</summary>
 
-![System Management](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/wldos.jpeg)
-![Content Payment](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/KPayCMS.jpeg)
-![Dynamic Monolithic](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/wldos2.0.jpeg)
+![CMS portal and admin](wldos-web/store/dev/wldos-cms-portal.jpeg)
+![System management](wldos-web/store/dev/wldos.jpeg)
+![Dynamic monolith](wldos-web/store/dev/wldos2.0.jpeg)
 
 </details>
 
-## 💬 Community
+<a id="community"></a>
+
+## Community
 
 | Channel | Info |
 |---------|------|
-| QQ Group | 830355512 |
-| WeChat | Yuanxi World (id: yuanxiyuzhou) |
-| Site | [www.wldos.org](http://www.wldos.org) |
+| QQ Group | Group 1: 792559964 · Group 2: 830355512 |
+| WeChat Official Account | Yuanxi World (id: yuanxiyuzhou) |
+| Site | [www.wldos.org](https://www.wldos.org) |
+| Repositories | [Gitee](https://gitee.com/wldos/wldos-cms) · [GitHub](https://github.com/wldos/wldos-cms) |
+| Feedback | Prefer Gitee / GitHub Issues |
+
+![Yuanxi World WeChat](wldos-web/store/dev/元悉世界公众号.jpg)
 
 ---
 
-## 📖 Documentation
+## Documentation
 
 <details>
 <summary>Function Description</summary>
 
 ### Function Description
 
-WLDOS is a software family consisting of: development framework, support platform, and content payment system.
+WLDOS is a software family: framework, cloud support platform, and business systems. **This repo ships open-source WLDOS-CMS**, including `wldos-cms` and dependency `wldos-platform` — build and run together.
 
-Outputs two projects:
-- **WLDOS Cloud Application Support Platform** (Management)
-- **WLDOS Content Payment System** (Business)
+**Open-source scope**: CMS authoring, publishing, portal, and search.**Not included**: orders, payments, settlement, or other commercial plugin modules (commercial edition or plugins). Some admin menu entries (media, page, appearance, etc.) are placeholder routes in OSS — trust the pages and APIs in this repo.
 
-Version 2.0 introduces Dynamic Monolithic Architecture combining frontend-backend separation and microservices.
+#### CMS portal and admin
+![WLDOS CMS](wldos-web/store/dev/wldos-cms-portal.jpeg)
 
-</details>
+#### Support platform
+![WLDOS Support Platform](wldos-web/store/dev/wldos.jpeg)
 
-<details>
-<summary>Technical Stack</summary>
+#### Dynamic monolithic architecture
+![WLDOS Dynamic Monolith](wldos-web/store/dev/wldos2.0.jpeg)
 
 ### Technical Stack
 
-| Category | Technology |
-|----------|------------|
-| Language | Java 8, React 17 |
-| Framework | Spring Boot 2.7.18 |
-| ORM | Spring Data JDBC 2.4.17 |
-| Frontend | React 17, Ant Design Pro V4.5 |
-| Middleware | Tomcat 9, Apache/Nginx |
-| Auth | JWT, Stateless |
+**Language:** Java 8, React 17  
+**Framework:** Spring Boot 2.7.18  
+**ORM:** Spring Data JDBC 2.4.17; Hikari  
+**Frontend:** React 17, Ant Design Pro V4.5  
+**Middleware:** Tomcat 9, Apache / Nginx  
+**Built-in:** cache, JWT, file service  
 
-</details>
+**Architecture:** JWT stateless API; Spring Cloud–compatible; service mesh ready.
 
-<details>
-<summary>Module Introduction</summary>
+**Implemented in open-source CMS (code-aligned):**
+
+| Layer | Capabilities |
+|-------|----------------|
+| **`wldos-cms` backend** | Admin pub: `/admin/cms/pub` (book, chapter, info); workbench `SpaceController` (`space/*`); portal `ProductController` (`content-*` routes); supply/demand `InfoController`; docs `DocController` (`/doc`); comments; search ops `/admin/cms/search`; domain content clone; `visibility_scope` discovery |
+| **`wldos-ui` frontend** | Authoring `book/`, `/space/book`; portal `home/`, `search/`, read/detail routes; `doc/`; admin `sys/book`, `sys/article`, `sys/info`, `sys/comment`, `sys/collector` |
+| **Via platform** | Tenants, domains, RBAC, taxonomy/tags, file storage |
+
+Work types include books, posts, media, info, pages, docs, and more (`PubTypeEnum`). The info module is documented as **offline trade**, not an online payment flow.
+
+### Open source vs commercial
+
+| Capability | This repo (open CMS) | Commercial / plugins |
+|------------|----------------------|----------------------|
+| Workbench, publishing, portal, search, docs | ✅ in `wldos-cms` / `wldos-ui` | ✅ |
+| Comments, favorites, collector, domain content clone | ✅ | ✅ |
+| Multi-tenant, multi-site, RBAC (`wldos-platform`) | ✅ built with CMS | ✅ |
+| Online pay, orders, settlement, paywall & delivery | ❌ not shipped here | ✅ (store/order modules, etc.) |
+| Publish assistant, multi-channel distribution | ❌ UI stubs | ✅ |
+| Admin menus: media, pages, topics, appearance, some plugin settings | ⚠️ placeholder routes (`./sys/category`) | ✅ full UI |
+| Cloud interconnect, software factory (3.0) | ❌ not open / commercial only | per product line |
+
+> Screenshot `wldos-cms-portal.jpeg` (legacy name `KPayCMS`) shows **CMS portal & admin**, not in-repo payment checkout.
+
+**2.0 direction:** Integration, plugins, ad-hoc service-mesh style support.
+
+**3.0 direction:** Software factory (not open) · cloud–device interconnect (commercial) · intelligent modeling & robotics (not open).
 
 ### Module Introduction
 
-```
-wldos-sdk-api     SDK Contract Module
-wldos-framework   Development Framework (Maven Central)
-wldos-platform    Support Platform
-wldos-kpaycms     Content Payment CMS
-wldos-web         Project Entry Module
-```
+- **wldos-sdk-api** / **wldos-framework**: Maven Central
+- **wldos-platform**: Support platform (tenants, sites, RBAC)
+- **wldos-cms**: Content management CMS (main business module)
+- **wldos-web**: Entry / packaging
+- **wldos-plugins**: Plugin demos
 
-Maven dependency:
 ```xml
 <dependency>
    <groupId>com.wldos</groupId>
@@ -144,54 +173,68 @@ Maven dependency:
 </dependency>
 ```
 
-</details>
+### Installation
 
-<details>
-<summary>Project Structure</summary>
+#### Backend
 
-### 2.0 Dynamic Monolithic Structure
+1. Clone and open in IDE.
+2. MySQL / MariaDB; **no manual SQL** — first start runs `classpath:db/init.sql`.
+3. Configure `application-dev.properties`.
+4. Build and run:
+
+```bash
+mvn clean install -pl com.wldos:wldos-web -am -DskipTests "-Dspring.profiles.active=dev" -P dev
+mvn -pl com.wldos:wldos-web spring-boot:run "-Dspring.profiles.active=dev" -P dev
+```
+
+5. Package: `mvn clean package -pl com.wldos:wldos-web -am -DskipTests "-Dspring.profiles.active=prod" -P prod`
+
+#### Frontend
+
+`cd wldos-ui` → `yarn install` → `yarn start` → http://localhost:8000 · `admin` / `admin`
+
+#### Server deployment
+
+Package, deploy jar, deploy `dist` behind reverse proxy, verify via your domain.
+
+### License & Commercial Terms
+
+Dual-license: Apache 2.0 for open parts; non-open portions in `wldos-platform` under WLDOS® commercial terms.
+
+**Contact**: 306991142@qq.com · [Gitee](https://gitee.com/wldos/wldos-cms) · [GitHub](https://github.com/wldos/wldos-cms) · https://www.wldos.org
+
+See [LICENSE](LICENSE) and [term.md](term.md).
+
+#### Project structure
 
 ```
 wldos/
 ├── modules/
-│   ├── wldos-kpaycms/          Content Payment CMS
-│   ├── wldos-oauth2/           Social Login
-│   ├── wldos-platform/         Support Platform
-│   └── wldos-store/            App Store
-├── wldos-framework/            Development Framework
-├── wldos-plugins/              Plugin Module
-│   ├── plugin-demo/            Full Stack Plugin Demo
-│   └── wldos-plugin-demo/      Backend Plugin Demo
-├── wldos-ui/                   Frontend
-└── wldos-web/                  Entry Module
+│   ├── wldos-platform/
+│   └── wldos-cms/
+├── wldos-integration-demo/
+├── wldos-plugins/
+├── wldos-ui/
+└── wldos-web/
 ```
 
-</details>
+> `wldos-framework` / `wldos-sdk-api` from Maven Central only.
 
-<details>
-<summary>License</summary>
+#### Frontend pages (excerpt)
 
-### License
+```
+wldos-ui/src/pages/
+├── book/          # Workbench & portal reading
+├── doc/           # Doc center
+├── home/          # Portal
+├── search/        # Search
+├── sys/book|article|info|comment|collector
+└── user/          # Login & account
+```
 
-**Dual-License Model**:
+### Version & license notes
 
-#### Open Source (Apache 2.0)
-- ✅ Source code open, commercial use allowed
-- ✅ Same as commercial version
-- ✅ Full functionality
-
-#### Commercial License
-- ⚠️ Non-pure open source parts in wldos-platform
-- ⚠️ Commercial support available
-
-**Contact**: yuanxiuniverse@outlook.com | 306991142@qq.com
-
-See [LICENSE](LICENSE) and [term.md](term.md) for details.
-
-### Version Notes
-- v2.4.1.0+: Apache 2.0, no GPL dependencies
-- v2.3.7 and below: Contains GPL dependencies
-
+- wldos 3.0.6.0+: Apache License 2.0
 </details>
 
 ---

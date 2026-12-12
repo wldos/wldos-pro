@@ -1,175 +1,216 @@
 <div align="center">
-  <img alt="WLDOS-CMS" src="http://gitee.com/wldos/wldos-cms/raw/master/modules/wldos-platform/src/main/resources/resources/store/logo.png" width="100" height="100">
-  <h1>WLDOS-CMS 内容付费系统</h1>
-  <p><strong>5分钟构建企业级多租户 SaaS 应用</strong></p>
+  <img alt="WLDOS" src="http://gitee.com/wldos/wldos-cms/raw/master/modules/wldos-platform/src/main/resources/resources/store/logo.png" width="100" height="100">
+  <h1>WLDOS-CMS 内容管理系统</h1>
+  <p><strong>多站点内容创作、发布与门户运营</strong></p>
   <p>
-    <a href="http://www.wldos.com">🎬 在线演示</a> •
-    <a href="#-快速开始">🚀 快速开始</a> •
-    <a href="#-技术交流">💬 加入社区</a> •
+    <a href="https://demo.wldos.com/product/trial?scenario=cms-portal">在线演示</a> ·
+    <a href="#quick-start">快速开始</a> ·
+    <a href="#community">加入社区</a> ·
     <a href="README.EN.md">English</a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/WLDOS-CMS-V3.0.6.0-deepskyblue.svg" alt="version">
+    <img src="https://img.shields.io/badge/WLDOS--CMS-V3.0.6.0-deepskyblue.svg" alt="version">
     <img src="https://img.shields.io/badge/SpringBoot-2.7-green.svg" alt="springboot">
     <img src="https://img.shields.io/badge/React-17-blue.svg" alt="react">
-    <a href="https://gitee.com/wldos/wldos-cms/stargazers"><img src="https://gitee.com/wldos/wldos-cms/badge/star.svg?theme=dark" alt="star"></a>
+    <img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="license">
+    <a href="https://gitee.com/wldos/wldos-cms/stargazers"><img src="https://gitee.com/wldos/wldos-cms/badge/star.svg?theme=dark" alt="gitee star"></a>
+    <a href="https://github.com/wldos/wldos-cms/stargazers"><img src="https://img.shields.io/github/stars/wldos/wldos-cms?style=flat&logo=github" alt="github star"></a>
   </p>
 </div>
 
 ---
 
-## 🌍 愿景与价值
+## 愿景与价值
 
-WLDOS 的核心目标是让“能力按需装卸、协作按协议自洽”，从而支撑分布式一体化系统的长期运行。
+WLDOS-CMS 在 WLDOS 支撑平台之上，提供内容创作工作台、发布治理与门户展示能力，并继承多租户、多站点与插件扩展体系。
 
-- 单实例：动态单体架构 + 模块插件热插拔，让系统在运行期持续获得新能力
-- 多实例：通过服务网格/sidecar 方向的协同机制，让多个副本实例进行自洽协商与能力分工
-- 结果导向：用工程化的方式把系统编排变成可持续受益的能力网络
+- **单实例**：动态单体架构 + 插件热插拔，业务与运营能力可运行期扩展
+- **多实例**：服务网格 / sidecar 方向的协同机制，支撑规模化部署与分工
+- **结果导向**：用工程化方式把内容业务做成可持续演进的能力网络
 
-## ✨ 核心能力
+## 核心能力
 
 | 能力 | 说明 |
 |------|------|
-| 🏢 **多租户** | 一套代码服务多个客户，数据完全隔离 |
-| 🌐 **多域名** | 不同域名展示不同内容，独立品牌运营 |
-| 🔌 **插件热插拔** | 业务模块即插即用，无需重启 |
-| 🔗 **联邦协作（多实例）** | 支持多实例分布式协同（服务网格/sidecar 方向），能力分工协同后覆盖同类需求 |
-| 🔐 **完整权限** | RBAC + 数据权限 + 多级组织 |
-| 📱 **前后端融合** | Spring Boot + React，动态单体架构 |
-| 💰 **内容付费** | 内置付费系统，开箱即用 |
+| **创作工作台** | `/space` 作品与章节编辑、草稿、排序、发布与权益配额 |
+| **内容治理** | 管理端维护作品 / 章节 / 信息，可发现性、审核与数据权限 |
+| **门户与检索** | 站点首页、分类、全文/混合检索、文档库 `/doc` |
+| **互动** | 评论、收藏（前端门户与管理端审核） |
+| **采集入库** | 采集内容与规则管理（对接 CMS 发布模型） |
+| **多租户 · 多站点** | 依托支撑平台隔离租户与域名站点 |
+| **系统管理** | 用户 / 组织 / 权限 / 资源等（`wldos-platform`） |
 
-## 🚀 快速开始
+<a id="quick-start"></a>
 
-### 方式一：Maven 启动（推荐）
+## 快速开始
+
+**开发环境**：JDK 8+、Maven 3.6+、MySQL 5.7+ / MariaDB（建议 8.0+）、Node.js + Yarn。
+
+### Maven 启动（推荐）
 
 ```bash
-# 1. 克隆项目
+# 1. 克隆（任选其一）
 git clone https://gitee.com/wldos/wldos-cms.git
+# git clone https://github.com/wldos/wldos-cms.git
 cd wldos-cms
 
-# 2. 初始化数据库（MySQL 5.7+）
-# 执行 wldos-web/db/init.sql
-
-# 3. 修改数据库配置
+# 2. 配置数据库（必改）
 # 编辑 wldos-web/src/main/resources/application-dev.properties
+# 至少设置：database_host（如 localhost）、库名、username、password
+# 默认驱动为 MariaDB JDBC（兼容 MySQL）
 
-# 4. 启动后端
-mvn clean install -pl com.wldos:wldos-web -am -DskipTests "-Dspring.profiles.active=dev"
-mvn -pl com.wldos:wldos-web spring-boot:run "-Dspring.profiles.active=dev"
+# 3. 启动后端（首次启动会自动执行 classpath:db/init.sql 初始化）
+# 默认 -P dev：wldos-platform + wldos-cms
+mvn clean install -pl com.wldos:wldos-web -am -DskipTests "-Dspring.profiles.active=dev" -P dev
+mvn -pl com.wldos:wldos-web spring-boot:run "-Dspring.profiles.active=dev" -P dev
 
-# 5. 启动前端（与 wldos-ui/pom.xml 一致：frontend-maven-plugin 使用 Yarn，锁文件为 yarn.lock）
+# 4. 启动前端（Yarn；锁文件为 yarn.lock。Node 21+ 已在 .yarnrc 设置 ignore-engines）
 cd wldos-ui
-yarn install && yarn start
+yarn && yarn start
 
-# 6. 访问 http://localhost:8000  账号：admin / admin
+# 5. 访问 http://localhost:8000  账号：admin / admin
 ```
 
-### 方式二：桌面版安装（Windows）
-
-下载桌面安装包，双击运行，开箱即用。
-
-## 📸 功能截图
+## 功能截图
 
 <details>
 <summary>点击展开截图</summary>
 
-![系统管理](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/wldos.jpeg)
-![内容付费](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/KPayCMS.jpeg)
-![动态单体架构](https://gitee.com/wldos/wldos-cm/raw/master/wldos-web/store/dev/wldos2.0.jpeg)
+![CMS 门户与管理](wldos-web/store/dev/wldos-cms-portal.jpeg)
+![系统管理](wldos-web/store/dev/wldos.jpeg)
+![动态单体架构](wldos-web/store/dev/wldos2.0.jpeg)
 
 </details>
 
-## 💬 技术交流
+<a id="community"></a>
+
+## 技术交流
 
 | 渠道 | 信息 |
 |------|------|
-| QQ群 | 830355512（群一已满） |
+| QQ 群 | 群一 792559964 · 群二 830355512 |
 | 公众号 | 元悉世界（id: yuanxiyuzhou） |
-| 开源站 | [www.wldos.org](http://www.wldos.org) |
+| 开源站 | [www.wldos.org](https://www.wldos.org) |
+| 仓库 | [Gitee](https://gitee.com/wldos/wldos-cms) · [GitHub](https://github.com/wldos/wldos-cms) |
+| 问题反馈 | 请优先在 Gitee / GitHub Issues 提问 |
 
-![元悉世界公众号](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/元悉世界公众号.jpg)
+![元悉世界公众号](wldos-web/store/dev/元悉世界公众号.jpg)
 
 ---
 
-## 📖 详细文档
+## 详细文档
 
 <details>
 <summary>功能说明</summary>
 
 ### 功能说明
 
-WLDOS是个软件家族，目前由开发框架、支撑平台和内容付费三大板块构成，其中框架和支撑平台是通用支撑，内容付费是基于通用支撑展开的最佳实践。<br/>  
-输出两个项目：WLDOS云应用支撑平台（管理端）和WLDOS内容付费系统（业务端），2.0版本推出动态单体架构融合了前后端分离架构和微服务架构。应用功能结构如下：
-#### 1.0前后端分离架构
-![WLDOS支撑平台](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/wldos.jpeg)
-![WLDOS内容付费](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/KPayCMS.jpeg)
-#### 2.0动态单体架构
-![WLDOS2.0动态单体](https://gitee.com/wldos/wldos-cms/raw/master/wldos-web/store/dev/wldos2.0.jpeg)
+WLDOS 是软件家族：开发框架、云应用支撑平台，以及基于平台的业务系统。**本仓库为 WLDOS-CMS 开源代码**，包含 `wldos-cms` 与所依赖的 `wldos-platform`，需一并构建运行。
+
+**开源版说明**：提供内容管理、创作发布与门户展示等 CMS 能力；**不包含**订单、支付、结算等商业插件模块（相关能力需商业版或插件扩展）。后台菜单中部分项（如媒体/页面/外观等）在开源版为占位路由，以本仓库实际页面与 API 为准。
+
+动态单体架构（3.0）融合前后端分离与可扩展插件体系。示意：
+
+#### CMS 门户与管理
+![WLDOS CMS](wldos-web/store/dev/wldos-cms-portal.jpeg)
+
+#### 支撑平台（系统管理）
+![WLDOS支撑平台](wldos-web/store/dev/wldos.jpeg)
+
+#### 动态单体架构
+![WLDOS2.0动态单体](wldos-web/store/dev/wldos2.0.jpeg)
 
 ### 技术说明
-**语言：** Java8、ReactJs17。  
-**框架：** springboot2.7.18（支持Java17，后期版本支持Java25）。  
-**ORM：** spring-data-jdbc2.4.17，spring-data是介于spring-data-jpa与jdbc之间的一个友好框架，兼有二者优点，连接池采用boot自带hikari。  
-**前端：** ReactJs17，AntD ProV4.5。（后期版本支持React18，antd pro v5）  
-**中间件：** tomcat9（支持换成其他），apache2或nginx。  
-**辅助：** 自带cache、自带JWT、自带文件服务。  
-**兼容性：** 后端jdk1.8，前端IE11+、Google Chrome、Edge等。
 
-**应用架构：** 前后端分离，前端ReactJs，后端springMVC(2.0推出webflux架构版)，JWT认证，无状态，原生兼容springCloud，支持融入serviceMesh。
+**语言：** Java 8、React 17  
+**框架：** Spring Boot 2.7.18（支持 Java 17，后期版本支持 Java 25）  
+**ORM：** Spring Data JDBC 2.4.17；连接池 Hikari  
+**前端：** React 17，Ant Design Pro V4.5（后期支持 React 18 / Ant Design Pro V5）  
+**中间件：** Tomcat 9（可替换），Apache 或 Nginx  
+**辅助：** 自带 cache、JWT、文件服务  
+**兼容性：** 后端 JDK 1.8；前端现代浏览器（Chrome、Edge 等）
 
-**1.0核心功能：** 系统管理（应用、资源、权限、用户、组织、租户、多域、分类），内容管理，信息发布，内容创作、内容付费（在线付费、在线交付）。
+**应用架构：** 前后端分离，JWT 无状态认证；原生兼容 Spring Cloud，支持融入 service mesh。
 
-**2.0规划功能：** 服务集成与开放能力、插件扩展管理能力、类serviceMesh Ad-hoc架构支撑能力。
+**开源 CMS 已落地能力（对照代码）：**
 
-**3.0规划功能：** 软件工厂、云物互联支撑能力、智能建模与机器人系统。
+| 层级 | 能力 |
+|------|------|
+| **后端 `wldos-cms`** | 管理端发布：`/admin/cms/pub`（作品 book、章节 chapter、信息 info）；创作工作台 `SpaceController`（`space/*`）；门户内容路由 `ProductController`（`content-*` 等）；供求信息 `InfoController`；文档库 `DocController`（`/doc`）；评论与审核；检索运维 `/admin/cms/search`；站点内容克隆 `DomainCloneAdminController`；可发现性 `visibility_scope` |
+| **前端 `wldos-ui`** | 创作 `book/`、`/space/book`；门户 `home/`、`search/`、`book/detail`、`book/read`；文档 `doc/`；管理 `sys/book`、`sys/article`、`sys/info`、`sys/comment`、`sys/collector` |
+| **依托 platform** | 租户、多域、RBAC、分类标签、文件服务等系统管理能力 |
+
+作品类型覆盖文集、文章、图片、音视频、信息、页面、文档及多种扩展主类型（见 `PubTypeEnum`）。供求信息模块注明为**线下交易**，非在线支付链路。
+
+### 开源版与商业版差异
+
+| 能力 | 本仓库（开源 CMS） | 商业版 / 商业插件 |
+|------|-------------------|------------------|
+| 创作工作台、发布治理、门户展示、检索、文档库 | ✅ 源码在 `wldos-cms` / `wldos-ui` | ✅ |
+| 评论、收藏、采集入库、站点内容克隆 | ✅ | ✅ |
+| 多租户、多站点、RBAC（`wldos-platform`） | ✅ 随 CMS 依赖一并构建 | ✅ |
+| 在线支付、订单、结算、付费墙与交付闭环 | ❌ 未随仓发布 | ✅（如商店/订单等商业模块） |
+| 发布助手、多渠道一键分发等扩展 | ❌ 前端为占位/stub | ✅ |
+| 后台菜单：媒体中心、单页、话题、外观、部分插件配置等 | ⚠️ 路由占位（`./sys/category`），无独立开源页 | ✅ 完整后台 |
+| 云物互联、软件工厂等 3.0 扩展 | ❌ 未开放或仅商业版 | 按产品线提供 |
+
+> 截图 `wldos-cms-portal.jpeg` 源自历史文件名 `KPayCMS`，内容为 **CMS 门户与管理**，不代表本仓含在线付费交易。
+
+**2.0 能力方向：** 服务集成与开放、插件扩展、类 serviceMesh 协同。
+
+**3.0 能力方向：** 软件工厂（未开放）、云物互联（商业版）、智能建模与机器人（未开放）。
 
 ### 模块介绍
 
-wldos-sdk-api：sdk契约模块  
-wldos-framework：wldos开发框架，已经连同common包发布到maven中央仓库，建议在项目中直接依赖，防止与官方版本产生分歧
-````
-<dependencies>
-   <dependency>
-      <groupId>com.wldos</groupId>
-      <artifactId>wldos-framework</artifactId> <!-- framework默认依赖了common包 无需单独引入common包的依赖 -->
-      <version>${project.parent.version}</version>
-      <scope>compile</scope>
-   </dependency>
-</dependencies>
-````
-wldos-platform: wldos支撑平台，整个系统管理功能全在这一模块实现。       
-wldos-cms: 为支撑平台基础上开发的内容付费管理系统，如果只需要支撑平台，可以仅运行wldos-platform模块，启动后在系统管理后台-资源管理清除cms的菜单；    
-wldos-web：项目入口模块，资源配置，打war包或可执行jar从这里开始。
+- **wldos-sdk-api**：SDK 契约模块（Maven 中央仓库）
+- **wldos-framework**：开发框架，已发布到 Maven 中央仓库，建议直接依赖
+
+```xml
+<dependency>
+   <groupId>com.wldos</groupId>
+   <artifactId>wldos-framework</artifactId>
+   <version>${project.parent.version}</version>
+</dependency>
+```
+
+- **wldos-platform**：云应用支撑平台，系统管理、租户、多站点等基础能力
+- **wldos-cms**：内容管理 CMS，本仓库业务主模块（依赖 `wldos-platform`）
+- **wldos-web**：项目入口模块，资源配置与打包（默认 `packaging=jar`，本地 `spring-boot:run`）
+- **wldos-plugins**：插件示例（全栈 / 纯后端 demo）
 
 ### 安装教程
 
-#### 启动后端：
-1. 后端工程下载到本地，用idea打开项目。<br/>
-2. 安装mysql数据库脚本，生成数据库。 <br/>
-   数据库脚本在wldos-web/db下，mysql5.7+（建议8.0+），数据库用户名、密码见wldos-web/resources/application-dev.properties。 <br/><br/>
+#### 启动后端
 
-3. 设置文件存储位置。  <br/>
-   默认:${project-root}\\wldos-web\\Temp，如要修改，在wldos-platform下找properties中相应选项配置  <br/><br/>
-4. 项目更新maven库。服务器端口号默认8080。<br/><br/>
-5. 安装项目；  <br/>
-   mvn clean install -pl com.wldos:wldos-web -am -DskipTests "-Dspring.profiles.active=dev" -P dev <br/><br/>
-   启动项目：    
-   mvn -pl com.wldos:wldos-web spring-boot:run "-Dspring.profiles.active=dev" -P dev。<br/><br/>
-6. 项目打包：<br/>
-   mvn clean package -pl com.wldos:wldos-web -am -DskipTests "-Dspring.profiles.active=prod" -P prod
+1. 克隆工程，用 IDEA 打开项目。
+2. 准备 MySQL 5.7+ / MariaDB（建议 8.0+）。**无需手动执行 SQL**：首次启动自动加载 `classpath:db/init.sql`（源码在 `modules/wldos-platform/src/main/resources/db/`）。
+3. 修改 `wldos-web/src/main/resources/application-dev.properties` 中的数据库连接。
+4. 文件存储默认 `${project-root}/wldos-web/Temp`，可在 platform 相关 properties 中调整。
+5. 安装并启动（默认端口 8080）：
 
-#### 启动前端： <br/>
-1. 下载前端代码到本地，进入 `wldos-ui`，执行 `yarn install`（与 `wldos-ui/pom.xml` 一致）。本地 Node 若为 21+，项目内 `.yarnrc` 已设 `ignore-engines`。<br/>
-2. 执行 `yarn start`。访问地址与端口以终端输出为准（常见为 http://localhost:8000）。<br/>
-3. 登录：超级管理员 admin，密码与用户名相同。<br/>
+```bash
+mvn clean install -pl com.wldos:wldos-web -am -DskipTests "-Dspring.profiles.active=dev" -P dev
+mvn -pl com.wldos:wldos-web spring-boot:run "-Dspring.profiles.active=dev" -P dev
+```
 
-#### 部署到服务器: <br/>
-    1.在服务器上安装好mysql5.7、tomcat9、apache2.4，数据库配置好DBA权限的用户，更新配置到platform/application*.properties中；  
-    2.把上面第5步安装生成的war包部署到tomcat，可以解压后配置虚拟主机，也可以直接配置war包到虚拟主机；
-    3.启动tomcat，系统自动完成数据库的创建和初始化；
-    4.部署前端dist到服务器，配置好静态资源服务器apache或nginx的虚拟主机和对tomcat的反向代理；
-    5.浏览器访问服务器解析的域名打开首页表示安装成功。
-    6.后续推出本地安装版，支持Windows系统本地安装部署。
+6. 打包：
+
+```bash
+mvn clean package -pl com.wldos:wldos-web -am -DskipTests "-Dspring.profiles.active=prod" -P prod
+```
+
+#### 启动前端
+
+1. 进入 `wldos-ui`，执行 `yarn install`。Node 20+ 时 `.yarnrc` 已设 `ignore-engines`。
+2. 执行 `yarn start`，访问地址以终端输出为准（常见 http://localhost:8000）。
+3. 登录：`admin` / `admin`。
+
+#### 部署到服务器
+
+1. 安装 MySQL / MariaDB 与 Nginx 或 Apache，配置 `application-*.properties`。
+2. 打包后使用可执行 jar 部署（或按 profile 调整 WAR / 外置 Tomcat）。
+3. 首次启动自动建库初始化；部署前端 `dist` 并配置反向代理。
+4. 通过域名访问验证安装成功。
 
 ### 开源协议与商用许可
 
@@ -177,154 +218,70 @@ wldos-web：项目入口模块，资源配置，打war包或可执行jar从这�
 
 #### 开源部分（Apache 2.0）
 
-- ✅ 源代码已开放，可商用（无需魔改）
-- ✅ 基础框架和sdk与商业版一致
-- ✅ 功能不受限
+- 源代码已开放，可商用（无需魔改）
+- 基础框架和 SDK 与商业版一致
+- 功能不受限
 
 **许可证**：Apache License 2.0
 
 #### 非开源部分
 
-- ⚠️ wldos-platform 模块中的非开源部分
+- `wldos-platform` 模块中的非开源部分
 
-**许可**：WLDOS®商业授权协议
+**许可**：WLDOS® 商业授权协议
 
 **说明**：不论主体，可免费用，分发需授权。
 
 #### 版本说明
 
-**社区开源版**：
-- ✅ 功能完整
-- ✅ 契约一致的扩展能力
-- ✅ 提供社区技术支持
+**社区开源版**：功能完整 · 契约一致的扩展能力 · 社区技术支持
 
-**商业版**：
-- ✅ 功能完整
-- ✅ 包含商业能力
-- ✅ 提供线上技术支持
+**商业版**：功能完整 · 包含商业能力 · 提供线上技术支持
 
 #### 如何选择许可证
 
-**使用开源许可证（Apache 2.0）**：
-- ✅ 个人学习和研究
-- ✅ 开源项目使用
-- ✅ 使用社区开源版
+**Apache 2.0**：个人学习与研究 · 开源项目使用 · 社区开源版
 
-**使用商业许可证**：
-- ✅ 商业项目使用
-- ✅ 需要商业支持
+**商业许可证**：商业项目使用 · 需要商业支持
 
 #### 联系方式
 
 - 商业联系：306991142@qq.com
-- 开源社区：GitHub/Gitee
-- 开源官网：http://wldos.org
+- 开源社区：[Gitee](https://gitee.com/wldos/wldos-cms) / [GitHub](https://github.com/wldos/wldos-cms)
+- 开源官网：https://www.wldos.org
 
 详细条款请参见 [LICENSE](LICENSE) 和 [term.md](term.md)
 
-*附：*
-#### 项目后端结构(以实际为准)
+#### 项目结构（以实际为准）
 
-````
-wldos根目录
-├─wldos-sdk-api----------------------------------------wldos契约SDK-API模块（依赖maven中央仓库）
-|——wldos-framework----------------------------------wldos framework框架
-├─modules---------------------------------------功能模块目录
-│  ├─wldos-cms------------------------------------wldos内容付费管理系统
-│  └─wldos-platform-----------------------------------wldos云应用支撑平台
-├─wldos-web-------------------------------------项目web入口模块
-````
+```
+wldos/
+├── modules/
+│   ├── wldos-platform/            # 云应用支撑平台（CMS 依赖）
+│   └── wldos-cms/                 # 内容管理 CMS
+├── wldos-integration-demo/        # 框架集成 demo
+├── wldos-plugins/                 # 插件模块
+├── wldos-ui/                      # 前端
+└── wldos-web/                     # 入口模块
+```
 
-#### 项目前端结构(以实际为准)
+> `wldos-framework` / `wldos-sdk-api` 通过 Maven 中央仓库依赖，不再随仓发布源码。
 
-````
-wldos-ui根目录
-├─config--------------------------------------------配置目录
-├─src
-│  ├─assets-----------------------------------------静态资源
-│  ├─components-------------------------------------全局组件
-│  ├─layouts----------------------------------------布局组件
-│  ├─locales----------------------------------------国际化资源
-│  ├─models-----------------------------------------models组件
-│  ├─pages------------------------------------------页面组件
-│  │  ├─account-------------------------------------用户中心
-│  │  ├─book----------------------------------------内容付费
-│  │  ├─doc-----------------------------------------文档中心
-│  │  ├─exception-----------------------------------异常处理
-│  │  ├─home----------------------------------------门户组件
-│  │  ├─search--------------------------------------全文检索
-│  │  ├─sys-----------------------------------------系统管理
-│  │  └─user----------------------------------------用户登录
-│  ├─services---------------------------------------全局API
-│  └─utils------------------------------------------工具类
+#### 前端页面（wldos-ui 摘录）
 
-
-````
-#### 2.0动态单体项目结构
-````
-wldos根目录
-├── modules---------------------------------多模块子项目
-│   ├── wldos-cms-----------------------内容付费CMS系统
-│   │   ├── pom.xml
-│   │   └── src
-│   ├── wldos-oauth2------------------------社会化登录（未开放）
-│   │   ├── pom.xml
-│   │   └── src
-│   ├── wldos-platform----------------------WLDOS支撑平台
-│   │   ├── pom.xml
-│   │   └── src
-│   └── wldos-store-------------------------应用商店（未开放）
-│       ├── pom.xml
-│       └── src
-├── wldos-framework-------------------------WLDOS开发框架
-│   ├── pom.xml
-│   └── src
-├── wldos-installer-------------------------桌面版（未开放）
-│   ├── pom.xml
-│   ├── src
-├── wldos-integration-demo------------------框架集成demo
-│   ├── frontend-demo-----------------------前端集成demo
-│   ├── pom.xml
-│   ├── src
-├── wldos-plugins---------------------------插件模块
-│   ├── plugin-config-template.yml----------插件配置模板
-│   ├── plugin-demo-------------------------全栈插件demo
-│   │   ├── CHANGELOG.md
-│   │   ├── README.md
-│   │   ├── build-ui.bat
-│   │   ├── build-ui.sh
-│   │   ├── plugin.yml-----------------------插件配置
-│   │   ├── pom.xml
-│   │   └── src------------------------------插件源码（后端+前端）
-│   ├── pom.xml
-│   └── wldos-plugin-demo-------------------纯后端插件demo
-│       ├── plugin.properties
-│       ├── plugin.yml
-│       ├── pom.xml
-│       └── src
-├── wldos-ui--------------------------------前端（动态单体）
-│   ├── config
-│   ├── node--------------------------------内置node（开发时依赖）
-│   ├── package.json
-│   ├── src
-├── wldos-web-------------------------------项目web入口模块
-│   ├── plugins-----------------------------内置插件目录
-│   │   ├── plugin-demo---------------------已安装插件目录（全栈插件demo）
-│   │   ├── plugin-demo.zip-----------------全栈插件demo安装包
-│   │   ├── wldos-plugin-demo---------------后端插件demo安装目录
-│   │   └── wldos-plugin-demo.zip-----------后端插件demo安装包
-│   ├── pom.xml
-│   ├── src---------------------------------源码目录
-│   └── store-------------------------------附件目录（本地存储服务）
-│       ├── 2025----------------------------随机附件文件目录
-│       ├── plugins-------------------------内置插件目录（插件市场）
-│       └── dev-----------------------------README图片
-└── 开发日志.txt
-
-````
+```
+wldos-ui/src/pages/
+├── book/          # 创作工作台与门户阅读
+├── doc/           # 文档库
+├── home/          # 站点门户
+├── search/        # 检索
+├── sys/book|article|info|comment|collector  # CMS 管理端
+└── user/          # 登录与账号
+```
 
 ### 版本协议说明
-- wldos 3.0.6.0+ 版本：开源协议为 Apache License 2.0，可自由分发、闭源商用；
+
+- wldos 3.0.6.0+：开源协议为 Apache License 2.0，可自由分发、闭源商用
 </details>
 
 ---
