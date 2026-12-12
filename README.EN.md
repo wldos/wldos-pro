@@ -36,7 +36,6 @@ WLDOS-CMS on the WLDOS support platform provides a creator workbench, publishing
 | **Content governance** | Admin APIs for books / chapters / info, visibility scope, review, data permissions |
 | **Portal & search** | Site home, taxonomy, hybrid search, doc center `/doc` |
 | **Engagement** | Comments and favorites (portal + admin moderation) |
-| **Ingestion** | Collector lists & rules tied to the CMS pub model |
 | **Multi-tenant · multi-site** | Via `wldos-platform` |
 | **System admin** | Users, orgs, RBAC, resources (`wldos-platform`) |
 
@@ -134,7 +133,7 @@ WLDOS is a software family: framework, cloud support platform, and business syst
 | Layer | Capabilities |
 |-------|----------------|
 | **`wldos-cms` backend** | Admin pub: `/admin/cms/pub` (book, chapter, info); workbench `SpaceController` (`space/*`); portal `ProductController` (`content-*` routes); supply/demand `InfoController`; docs `DocController` (`/doc`); comments; search ops `/admin/cms/search`; domain content clone; `visibility_scope` discovery |
-| **`wldos-ui` frontend** | Authoring `book/`, `/space/book`; portal `home/`, `search/`, read/detail routes; `doc/`; admin `sys/book`, `sys/article`, `sys/info`, `sys/comment`, `sys/collector` |
+| **`wldos-ui` frontend** | Authoring `book/`, `/space/book`; portal `home/`, `search/`, read/detail routes; `doc/`; admin `sys/book`, `sys/article`, `sys/info`, `sys/comment` |
 | **Via platform** | Tenants, domains, RBAC, taxonomy/tags, file storage |
 
 Work types include books, posts, media, info, pages, docs, and more (`PubTypeEnum`). The info module is documented as **offline trade**, not an online payment flow.
@@ -144,7 +143,7 @@ Work types include books, posts, media, info, pages, docs, and more (`PubTypeEnu
 | Capability | This repo (open CMS) | Commercial / plugins |
 |------------|----------------------|----------------------|
 | Workbench, publishing, portal, search, docs | ✅ in `wldos-cms` / `wldos-ui` | ✅ |
-| Comments, favorites, collector, domain content clone | ✅ | ✅ |
+| Comments, favorites, domain content clone | ✅ | ✅ |
 | Multi-tenant, multi-site, RBAC (`wldos-platform`) | ✅ built with CMS | ✅ |
 | Online pay, orders, settlement, paywall & delivery | ❌ not shipped here | ✅ (store/order modules, etc.) |
 | Publish assistant, multi-channel distribution | ❌ UI stubs | ✅ |
@@ -228,7 +227,7 @@ wldos-ui/src/pages/
 ├── doc/           # Doc center
 ├── home/          # Portal
 ├── search/        # Search
-├── sys/book|article|info|comment|collector
+├── sys/book|article|info|comment
 └── user/          # Login & account
 ```
 

@@ -36,7 +36,6 @@ WLDOS-CMS 在 WLDOS 支撑平台之上，提供内容创作工作台、发布治
 | **内容治理** | 管理端维护作品 / 章节 / 信息，可发现性、审核与数据权限 |
 | **门户与检索** | 站点首页、分类、全文/混合检索、文档库 `/doc` |
 | **互动** | 评论、收藏（前端门户与管理端审核） |
-| **采集入库** | 采集内容与规则管理（对接 CMS 发布模型） |
 | **多租户 · 多站点** | 依托支撑平台隔离租户与域名站点 |
 | **系统管理** | 用户 / 组织 / 权限 / 资源等（`wldos-platform`） |
 
@@ -137,7 +136,7 @@ WLDOS 是软件家族：开发框架、云应用支撑平台，以及基于平�
 | 层级 | 能力 |
 |------|------|
 | **后端 `wldos-cms`** | 管理端发布：`/admin/cms/pub`（作品 book、章节 chapter、信息 info）；创作工作台 `SpaceController`（`space/*`）；门户内容路由 `ProductController`（`content-*` 等）；供求信息 `InfoController`；文档库 `DocController`（`/doc`）；评论与审核；检索运维 `/admin/cms/search`；站点内容克隆 `DomainCloneAdminController`；可发现性 `visibility_scope` |
-| **前端 `wldos-ui`** | 创作 `book/`、`/space/book`；门户 `home/`、`search/`、`book/detail`、`book/read`；文档 `doc/`；管理 `sys/book`、`sys/article`、`sys/info`、`sys/comment`、`sys/collector` |
+| **前端 `wldos-ui`** | 创作 `book/`、`/space/book`；门户 `home/`、`search/`、`book/detail`、`book/read`；文档 `doc/`；管理 `sys/book`、`sys/article`、`sys/info`、`sys/comment` |
 | **依托 platform** | 租户、多域、RBAC、分类标签、文件服务等系统管理能力 |
 
 作品类型覆盖文集、文章、图片、音视频、信息、页面、文档及多种扩展主类型（见 `PubTypeEnum`）。供求信息模块注明为**线下交易**，非在线支付链路。
@@ -147,7 +146,7 @@ WLDOS 是软件家族：开发框架、云应用支撑平台，以及基于平�
 | 能力 | 本仓库（开源 CMS） | 商业版 / 商业插件 |
 |------|-------------------|------------------|
 | 创作工作台、发布治理、门户展示、检索、文档库 | ✅ 源码在 `wldos-cms` / `wldos-ui` | ✅ |
-| 评论、收藏、采集入库、站点内容克隆 | ✅ | ✅ |
+| 评论、收藏、站点内容克隆 | ✅ | ✅ |
 | 多租户、多站点、RBAC（`wldos-platform`） | ✅ 随 CMS 依赖一并构建 | ✅ |
 | 在线支付、订单、结算、付费墙与交付闭环 | ❌ 未随仓发布 | ✅（如商店/订单等商业模块） |
 | 发布助手、多渠道一键分发等扩展 | ❌ 前端为占位/stub | ✅ |
@@ -275,7 +274,7 @@ wldos-ui/src/pages/
 ├── doc/           # 文档库
 ├── home/          # 站点门户
 ├── search/        # 检索
-├── sys/book|article|info|comment|collector  # CMS 管理端
+├── sys/book|article|info|comment  # CMS 管理端
 └── user/          # 登录与账号
 ```
 
